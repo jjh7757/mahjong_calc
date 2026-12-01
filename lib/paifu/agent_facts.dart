@@ -12,6 +12,11 @@
 ///
 /// v3(2026-11-23, `docs/review_agent_foldspot_scores_design_1123.md` 2절): 판 2 와 다른 곳은 둘 —
 /// `defense.fold_spot`(보통 접는 자리 사실, [TurnReview.pushFold] 가 있을 때만)과 `game.scores`(국 시작 점수 · 순위 · 공탁).
+///
+/// v4(2026-11-24, `docs/review_agent_value_design_1124.md` 2절): 판 3 과 다른 곳은 하나 — `turns[i].options[j].value`.
+/// 버린 뒤 텐파이(`shanten == 0`)이고 재료(버리기 전 손패 · 엔진 묶음으로 바꿀 수 있는 hero 울기 · 국 이름의 장풍)가 다 있는
+/// 후보에만 객체(대기별 다마 · 리치 × 론 · 쯔모 점수 · 판 · 부 · 역 · 도라, 후리텐, 이미 리치 · 리치 가능), 그 밖은 칸 자체가 없다.
+/// 계산은 `tenpai_value.dart`(앱 엔진 `findWaits` · `calculate`). 뒷도라 · 일발 · 해저 · 본장 · 공탁은 넣지 않는다.
 library;
 
 import '../engine/efficiency.dart';
@@ -19,9 +24,10 @@ import '../engine/shanten.dart';
 import '../engine/tile.dart';
 import 'paifu.dart';
 import 'paifu_review.dart';
+import 'tenpai_value.dart';
 
 /// 사실표 판. 서버가 `facts.version` 으로 검사한다.
-const agentFactsVersion = 3;
+const agentFactsVersion = 4;
 
 // ── 방총 위험 단계(설계서 1122 1절) ──
 //
@@ -152,12 +158,15 @@ Map<String, dynamic>? _scores(Paifu p) {
 ///
 /// 설계서 2절 예시의 `[{"tile", "left"}]` 목록 대신 순서 있는 맵으로 둔다: 예시 11판 중 두 판(r15 · r16)이 목록 꼴로
 /// 압축 60.8 · 63.3KB 라 목표(60KB)를 넘었다. 서버 도구가 LLM 에 보일 때는 목록 꼴로 되돌린다.
-Map<String, dynamic> _option(DiscardOption o) => {
+///
+/// v4: [value] 가 있으면(텐파이 후보 · 재료 있음, [tenpaiValues]) 맨 뒤에 `value`, 없으면 칸을 넣지 않는다(크기).
+Map<String, dynamic> _option(DiscardOption o, Map<String, dynamic>? value) => {
       'discard': _code(o.tile),
       'shanten': o.shanten,
       'total': o.ukeire.total,
       'kinds': o.ukeire.liveKinds,
       'tiles': {for (final u in o.ukeire.tiles) _code(u.tile): u.left},
+      'value': ?value,
     };
 
 /// 최선과 샹텐 · 유효패 장수가 같은 후보 전부(options 순서). 숫자 없는 차례는 빈 목록.
@@ -183,6 +192,7 @@ int? _shantenPrev(TurnReview t) {
 Map<String, dynamic> _turn(Paifu p, TurnReview t) {
   final before = t.before;
   final numbers = t.actual != null && t.options.isNotEmpty;
+  final values = tenpaiValues(p, t);
   return {
     'turn': t.turn,
     'step': t.eventIndex + 1,
@@ -203,7 +213,7 @@ Map<String, dynamic> _turn(Paifu p, TurnReview t) {
     'shanten_before': t.shantenBefore,
     'shanten_loss': t.shantenLoss,
     'ukeire_loss': t.ukeireLoss,
-    'options': [for (final o in t.options) _option(o)],
+    'options': [for (final o in t.options) _option(o, values[o.tile])],
     'actual': numbers ? _code(t.actual!.tile) : null,
     'best': _bestCodes(t),
     'riichi_winds': [for (final s in t.riichiSeats) _wind(p, s)],

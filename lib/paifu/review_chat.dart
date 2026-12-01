@@ -12,6 +12,7 @@ import 'agent_facts.dart' show riskLevels;
 import 'paifu.dart';
 import 'paifu_review.dart';
 import 'review_sentence.dart' show gradeName, withEul;
+import 'tenpai_value.dart' show tenpaiValueOf;
 
 // ── 서버 한도(mahjong-recognizer `app/review_agent.py` 의 같은 이름 상수, `validate_request` 가 검사) ──
 //
@@ -121,10 +122,14 @@ List<String> _gameQuestions(Paifu p) {
   ];
 }
 
+/// 텐파이 점수 질문(설계서 `docs/review_agent_value_design_1124.md` 4절 · 5절 V): 실제 버림 뒤 텐파이이고 사실표 4 의
+/// `value` 가 있는 차례에만.
+String tenpaiValueQuestion(int turn) => '$turn순 텐파이는 몇 점짜리였어?';
+
 /// 지금 걸음의 추천 질문(차례 질문은 최대 3개, 판 전체 질문은 최대 4개). [t] 는 지금 걸음의 내 버림 평가(내 버림 걸음이 아니면 null).
 ///
 /// 문구는 평가 세트(`experiments/paifu_review/agent_questions_*.json`)의 꼴 그대로다 — 새 꼴을 지어내면 평가한 범위를
-/// 벗어난다. 패 이름은 대괄호 없이, 적5 도 "5만"(서버 표기). 순서: 수비 질문 → 등급 질문, 합쳐 3개까지,
+/// 벗어난다. 패 이름은 대괄호 없이, 적5 도 "5만"(서버 표기). 순서: 수비 질문 → 등급 질문 → 텐파이 점수 질문, 합쳐 3개까지,
 /// 하나도 없으면 판 전체 질문. 손패를 모르는 차례는 그 차례 질문을 내지 않는다(물으면 에이전트가 "모른다" 고 답함).
 /// [r] 은 화면이 가진 리뷰 그대로 받는다(지금은 [t] 만 보면 되지만 판 전체 질문을 리뷰로 고를 자리).
 List<String> suggestedQuestions(Paifu p, PaifuReview r, TurnReview? t) {
@@ -144,6 +149,8 @@ List<String> suggestedQuestions(Paifu p, PaifuReview r, TurnReview? t) {
     final b = t.best;
     if (b != null && b.tile != t.discard.tile) out.add('$n순에 ${withEul(Tiles.name(b.tile))} 버렸으면 어떻게 됐어?');
   }
+  // 텐파이 점수(V): 실제 버림 뒤 텐파이이고 사실표 4 의 value 가 있을 때(같은 함수로 셈). 상한 3개 안에서 맨 뒤.
+  if (t.actual?.shanten == 0 && tenpaiValueOf(p, t, t.discard.tile) != null) out.add(tenpaiValueQuestion(n));
   if (out.isEmpty) return _gameQuestions(p);
   return out.length > 3 ? out.sublist(0, 3) : out;
 }

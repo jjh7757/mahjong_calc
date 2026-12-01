@@ -92,7 +92,7 @@ void main() {
         final text = jsonEncode(f);
         expect(jsonDecode(text), f);
         expect(utf8.encode(text).length, lessThanOrEqualTo(maxBytes), reason: '$id 압축 크기');
-        expect(f['version'], 3);
+        expect(f['version'], 4); // 사실표 4(11-24 value) — 이 시험이 보는 칸은 판 3 그대로
         // 2반장 예시 11판에는 국 시작 점수가 없다 → game.scores 는 칸은 있고 null(v3).
         expect((f['game'] as Map).containsKey('scores'), isTrue);
         expect((f['game'] as Map)['scores'], isNull);
@@ -382,7 +382,7 @@ void main() {
       });
       final f = agentFacts(p, reviewPaifu(p));
       expect(jsonDecode(jsonEncode(f)), f);
-      expect(f['version'], 3);
+      expect(f['version'], 4); // 사실표 4(11-24 value) — 이 시험이 보는 칸은 판 3 그대로
       return (f['game'] as Map<String, dynamic>)['scores'] as Map<String, dynamic>?;
     }
 
@@ -526,7 +526,7 @@ void main() {
         // ignore: avoid_print
         print('$id 엔진 켠 사실표 압축 $bytes bytes');
         expect(bytes, lessThanOrEqualTo(maxBytes), reason: '$id 압축 크기');
-        expect(f['version'], 3);
+        expect(f['version'], 4); // 사실표 4(11-24 value) — 이 시험이 보는 칸은 판 3 그대로
 
         // 엔진 켠 리뷰 · 끈 리뷰의 다른 칸은 같다(defense 만 다름).
         final plain = agentFacts(p, reviewPaifu(p));
@@ -688,7 +688,7 @@ void main() {
         final direct = agentFacts(p, engineReview(p, id));
         final ex = toTenhou6(p);
         final viaT6 = t6.tenhouAgentFacts(jsonDecode(jsonEncode(ex.json)) as Map<String, dynamic>, 0, ex.heroIndex);
-        expect(viaT6['version'], 3);
+        expect(viaT6['version'], 4); // 사실표 4(11-24)
         final g1 = direct['game'] as Map<String, dynamic>, g2 = viaT6['game'] as Map<String, dynamic>;
         for (final k in ['round', 'honba', 'hero_wind']) {
           expect(g2[k], g1[k], reason: k);

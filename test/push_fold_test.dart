@@ -313,7 +313,7 @@ void main() {
         final r = reviewPaifu(p, withEngine: true);
         final pf = r.turns.last.pushFold!;
         final f = agentFacts(p, r);
-        expect(f['version'], 3);
+        expect(f['version'], 4); // 사실표 4(11-24 value) — 이 시험이 보는 칸은 판 3 그대로
         final d = ((f['turns'] as List).last as Map<String, dynamic>)['defense'] as Map<String, dynamic>;
         expect(d.keys, ['threat_winds', 'tiles', 'actual', 'safest', 'efficient', 'stance', 'fold_spot']);
         expect(d['fold_spot'], {'shanten': pf.shantenBefore, 'ai_fold_pct': pushFoldAiFoldPct}, reason: dis);
