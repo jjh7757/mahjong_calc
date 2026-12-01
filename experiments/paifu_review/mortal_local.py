@@ -42,6 +42,10 @@ def split_call(s: str):
 
 
 def to_mjai(log: list, hero: int) -> list[dict]:
+    """깡(2026-12-01): 대명깡은 뽑기 목록의 'm' 문자열 + 버림 목록의 0, 안깡 · 가깡은 버림 목록의 'a' · 'k' 문자열.
+    셋 다 같은 자리가 영상패를 뽑는다(tsumo). 새 도라(dora 이벤트)는 tenhou6 dora 목록 두 번째부터 깡 순서대로 쓰고,
+    때는 mjai-reviewer convlog(Mortal 학습 자료 변환기)와 같게 — 안깡은 깡 바로 뒤, 대명깡 · 가깡은 영상패 뒤 버림(또는 다음 안깡) 바로 앞,
+    가깡 뒤 또 가깡이면 그 다음 뽑기 앞."""
     (kidx, honba, kyotaku), scores, doras, _ura = log[0], log[1], log[2], log[3]
     hai = [log[4 + 3 * p] for p in range(4)]
     takes = [log[5 + 3 * p] for p in range(4)]
@@ -51,6 +55,15 @@ def to_mjai(log: list, hero: int) -> list[dict]:
           {'type': 'start_kyoku', 'bakaze': 'ESWN'[kidx // 4], 'dora_marker': tile(doras[0]),
            'kyoku': kidx % 4 + 1, 'honba': honba, 'kyotaku': kyotaku, 'oya': oya, 'scores': scores,
            'tehais': [[tile(t) for t in hai[p]] if p == hero else ['?'] * 13 for p in range(4)]}]
+    dora_feed = iter(doras[1:])
+    need_at_discard = need_at_tsumo = False
+
+    def new_dora():
+        try:
+            ev.append({'type': 'dora', 'dora_marker': tile(next(dora_feed))})
+        except StopIteration:
+            raise ValueError('깡 도라 표시패가 모자람(tenhou6 dora 목록)') from None
+
     ti, di = [0] * 4, [0] * 4
     actor, called_in = oya, False
     while True:
@@ -60,24 +73,55 @@ def to_mjai(log: list, hero: int) -> list[dict]:
                 break  # 유국 등
             t = takes[actor][ti[actor]]
             ti[actor] += 1
-            if isinstance(t, str):
-                raise ValueError(f'순서 어긋남: 자리 {actor} 의 뽑기 자리에 울기 {t}')
+            if isinstance(t, str) or t in (0, 60):
+                raise ValueError(f'순서 어긋남: 자리 {actor} 의 뽑기 자리에 {t}')
+            if need_at_tsumo:
+                new_dora()
+                need_at_tsumo = False
             drawn = t
             ev.append({'type': 'tsumo', 'actor': actor, 'pai': tile(t) if actor == hero else '?'})
         if di[actor] >= len(discs[actor]):
             break  # 쯔모 화료
         d = discs[actor][di[actor]]
         di[actor] += 1
+        if isinstance(d, str) and ('a' in d or 'k' in d):
+            # 안깡 · 가깡 → 같은 자리가 영상패를 뽑는다
+            if called_in or drawn is None:
+                raise ValueError(f'자리 {actor} 가 뽑지 않고 깡 {d}')
+            letter, pos, tiles_, called = split_call(d)
+            if letter == 'a':
+                if need_at_discard:
+                    new_dora()
+                    need_at_discard = False
+                ev.append({'type': 'ankan', 'actor': actor, 'consumed': [tile(x) for x in tiles_]})
+                new_dora()
+            else:
+                if need_at_discard:
+                    need_at_tsumo = True
+                consumed = list(tiles_)
+                consumed.remove(called)  # 'k' 바로 뒤가 더한 패
+                ev.append({'type': 'kakan', 'actor': actor, 'pai': tile(called),
+                           'consumed': [tile(x) for x in consumed]})
+                need_at_discard = True
+            if ti[actor] >= len(takes[actor]):
+                break  # 창깡 론 등으로 끝남
+            called_in = False
+            continue
+        if d == 0:
+            raise ValueError(f'자리 {actor}: 대명깡 뒤가 아닌데 버림 0')
         reach = False
         if isinstance(d, str):
             if not d.startswith('r'):
-                raise ValueError(f'지원 안 하는 버림 표기 {d}(깡)')
+                raise ValueError(f'모르는 버림 표기 {d}')
             reach, d = True, int(d[1:])
             ev.append({'type': 'reach', 'actor': actor})
         if d == 60:
             pai, tg = drawn, True
         else:
             pai, tg = d, False
+        if need_at_discard:
+            new_dora()
+            need_at_discard = False
         ev.append({'type': 'dahai', 'actor': actor, 'pai': tile(pai), 'tsumogiri': tg})
         # 울기 찾기(퐁 · 깡이 치보다 먼저)
         caller = None
@@ -101,8 +145,18 @@ def to_mjai(log: list, hero: int) -> list[dict]:
             consumed = list(tiles_)
             consumed.remove(called)
             kind = {'c': 'chi', 'p': 'pon', 'm': 'daiminkan'}[letter]
+            if kind == 'daiminkan' and need_at_discard:
+                new_dora()  # 앞 깡의 도라(convlog 와 같게, 깡 플래그는 다시 선다)
             ev.append({'type': kind, 'actor': p, 'target': actor, 'pai': tile(called),
                        'consumed': [tile(x) for x in consumed]})
+            if kind == 'daiminkan':
+                # 버림 목록의 빈 자리(0)를 넘기고 같은 자리가 영상패를 뽑는다
+                if di[p] >= len(discs[p]) or discs[p][di[p]] != 0:
+                    raise ValueError(f'자리 {p} 대명깡 {takes[p][ti[p] - 1]} 뒤 버림 목록이 0 이 아님')
+                di[p] += 1
+                need_at_discard = True
+                actor, called_in = p, False
+                continue
             actor, called_in = p, True
             continue
         nxt = (actor + 1) % 4
@@ -131,8 +185,8 @@ def actual_of(trigger: dict, after: list[dict], hero: int) -> str:
             return e['pai']
         if t == 'reach':
             return 'Riichi'
-        if t in ('pon', 'chi', 'daiminkan'):
-            return {'pon': 'Pon', 'daiminkan': 'Kan'}.get(t, 'Chi')
+        if t in ('pon', 'chi', 'daiminkan', 'ankan', 'kakan'):
+            return {'pon': 'Pon', 'chi': 'Chi'}.get(t, 'Kan')
         if t == 'tsumo':
             return 'Pass'
     return 'Hora'  # 사건이 끝났는데 hero 결정이 남음 = 화료(론 · 쯔모)

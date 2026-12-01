@@ -48,6 +48,23 @@ int tenhouTileNumber(PaifuTile t) {
   return (suit + 1) * 10 + Tiles.number(t.tile);
 }
 
+/// 깡이 있는 국의 가정 7(도라). 표시패는 첫 장 + 깡마다 한 장(천봉 dora 목록 순서 = 깡 순서).
+String _kanDoraNote(List<String> kanKinds, List<PaifuTile> dora, List<PaifuTile> filled, List<PaifuTile> ura, int seed) {
+  String codes(List<PaifuTile> ts) => ts.map((t) => t.code).join(' ');
+  const ko = {'ankan': '안깡', 'kakan': '가깡', 'minkan': '대명깡'};
+  final k = kanKinds.length;
+  final kinds = '깡 $k번(${kanKinds.map((x) => ko[x]).join(' · ')})';
+  final u = '뒷도라 [${codes(ura)}] 그대로';
+  if (dora.isEmpty) return '7. 도라: 표시패 기록 없음 — $kinds 인데 깡 도라 표시패도 없어 비워 둠. $u';
+  if (filled.isNotEmpty) {
+    return '7. 도라: 표시패 [${codes(dora)}] — $kinds 라 표시패가 ${1 + k}장이어야 하는데 ${filled.length}장이 패보에 없어 '
+        '안 보인 패에서 시드 $seed 로 지어 채움 [${codes(filled)}](깡 도라 표시패는 지어낸 값). $u';
+  }
+  if (dora.length == 1 + k) return '7. 도라: 표시패 [${codes(dora)}] 그대로 — 첫 장이 도라, 다음 $k장이 깡 도라($kinds). $u';
+  return '7. 도라: 표시패 [${codes(dora)}] 그대로 — 첫 장이 도라, 다음 $k장이 깡 도라($kinds), 나머지 ${dora.length - 1 - k}장은 안 쓰임'
+      '(도라 + 뒷도라가 섞여 적혔을 수 있음). $u';
+}
+
 /// 패 정렬 순서: 종류 순, 같은 종류면 보통 패 → 적5.
 int _cmp(PaifuTile a, PaifuTile b) => a.tile != b.tile ? a.tile - b.tile : (a.red ? 1 : 0) - (b.red ? 1 : 0);
 
@@ -74,12 +91,21 @@ class _Draw extends _Step {
   _Draw(this.tile);
 }
 
+/// 남의 버림을 가져가는 울기(천봉 뽑기 목록에 적힌다). 대명깡(minkan)은 버림 목록에 0 을 하나 두고, 다음 뽑기가 영상패.
 class _Call extends _Step {
-  final String kind; // pon · chi
+  final String kind; // pon · chi · minkan
   final PaifuTile taken;
-  final List<PaifuTile> own;
+  final List<PaifuTile> own; // 퐁 · 치 2장, 대명깡 3장
   final int from; // 우리 자리
   _Call(this.kind, this.taken, this.own, this.from);
+}
+
+/// 제 차례의 깡(천봉 버림 목록에 적힌다). 다음 뽑기가 영상패.
+class _SelfKan extends _Step {
+  final String kind; // ankan · kakan
+  final List<PaifuTile> tiles; // 안깡 4장, 가깡은 더한 1장
+  final _Call? pon; // 가깡: 앞서 한 퐁
+  _SelfKan(this.kind, this.tiles, [this.pon]);
 }
 
 class _Discard extends _Step {
@@ -132,7 +158,11 @@ class _Exporter {
     // ── 사건을 앞에서부터: 자리별 걸음 쌓기 · hero 손패 검사 ──
     final afterCall = [false, false, false, false];
     final riichiDone = [false, false, false, false];
-    final callCount = [0, 0, 0, 0];
+    final callCount = [0, 0, 0, 0]; // 퐁 · 치 · 대명깡 · 안깡 수(가깡은 퐁을 바꿀 뿐)
+    final pons = [for (var s = 0; s < 4; s++) <_Call>[]]; // 가깡할 수 있는 퐁
+    final otherPending = List<_Draw?>.filled(4, null); // 다른 자리: 깡 뒤 영상패를 뽑고 아직 안 버림
+    final kanKinds = <String>[]; // 깡 순서대로(도라 표시패 장수 · 가정 글)
+    var heroKanPending = false; // hero 가 깡하고 아직 영상패를 안 뽑음
     (int, PaifuTile)? lastDiscard; // 울 수 있는 직전 버림(자리, 패)
 
     List<PaifuTile>? heroHand = p.startHand == null ? null : [...p.startHand!];
@@ -175,11 +205,13 @@ class _Exporter {
           heroDrawStep = _Draw(e.tile);
           steps[s].add(heroDrawStep);
           heroDrawn = true;
+          heroKanPending = false;
 
         case PaifuEventType.discard:
           final d = e.tile!;
           if (riichiDone[s] && e.riichi) fail('$at: 리치를 두 번 선언함');
           if (s == hero) {
+            if (heroKanPending) fail('$at: hero 가 깡 뒤 영상패 뽑기 없이 버림');
             if (!heroDrawn && !afterCall[s]) {
               // 뽑기 사건 없이 버림 → 뽑기가 있었다.
               if (heroHand != null) fail('$at: 손패가 적힌 뒤 hero 뽑기 사건이 빔');
@@ -239,16 +271,90 @@ class _Exporter {
               tg = unknownAs == UnknownDiscard.tsumogiri;
               oNullPolicy++;
             }
-            if (!afterCall[s]) steps[s].add(_Draw(null));
+            if (otherPending[s] != null) {
+              otherPending[s] = null; // 깡 뒤 영상패를 뽑아 둠
+            } else if (!afterCall[s]) {
+              steps[s].add(_Draw(null));
+            }
             steps[s].add(_Discard(d, riichi: e.riichi, tsumogiri: tg));
           }
           if (e.riichi) riichiDone[s] = true;
           afterCall[s] = false;
           lastDiscard = (s, d);
 
+        case PaifuEventType.call when (e.callKind ?? 'call').contains('kan') || (e.callKind == 'call' && e.callTiles.length == 4):
+          // ── 깡: 대명깡(남의 버림) · 안깡 · 가깡(제 차례). 셋 다 뒤에 영상패 뽑기가 하나 온다. ──
+          final raw = e.callKind ?? 'call';
+          final tiles = e.callTiles;
+          if (tiles.length != 4 || tiles.any((x) => x.tile != tiles.first.tile)) fail('$at: 깡 묶음이 같은 패 4장이 아님 [${_codes(tiles)}]');
+          final self = e.from == null || e.from == s;
+          final kind = switch (raw) {
+            'ankan' => 'ankan',
+            'kakan' => 'kakan',
+            'minkan' || 'daiminkan' => 'minkan',
+            // 종류를 안 적은 깡: 남에게서면 대명깡, 제 것이면 같은 패 퐁이 있을 때 가깡 · 없으면 안깡.
+            'kan' || 'call' => self ? (pons[s].any((c) => c.taken.tile == tiles.first.tile) ? 'kakan' : 'ankan') : 'minkan',
+            _ => fail('$at: 모르는 깡 종류 "$raw"'),
+          };
+          if (kind == 'minkan' && self) fail('$at: 대명깡의 from 이 잘못됨: ${e.from}');
+          if (kind != 'minkan' && !self) fail('$at: ${kind == 'ankan' ? '안깡' : '가깡'}인데 from 이 다른 자리: ${e.from}');
+          if (s == hero && heroHand == null) fail('$at: 손패가 적히기 전 hero 깡(지원 안 함)');
+          if (afterCall[s]) fail('$at: 울기 바로 뒤 깡');
+          List<PaifuTile> fromHand; // 손(뽑은 패 포함)에서 나가는 패
+          if (kind == 'minkan') {
+            final from = e.from!;
+            if (from < 0 || from > 3) fail('$at: 깡의 from 이 잘못됨: $from');
+            final ld = lastDiscard;
+            if (ld == null || ld.$1 != from) fail('$at: 직전 버림이 자리 $from 의 것이 아님(깡할 패 없음)');
+            if (riichiDone[s]) fail('$at: 리치한 자리가 대명깡');
+            if (s == hero && heroDrawn) fail('$at: hero 가 뽑은 뒤 대명깡');
+            if (s != hero && otherPending[s] != null) fail('$at: 깡 뒤 영상패를 안 버리고 대명깡');
+            final own = [...tiles];
+            if (!own.remove(ld.$2)) fail('$at: 깡 묶음 [${_codes(tiles)}] 에 가져간 패 ${ld.$2.code} 가 없음');
+            fromHand = own;
+            steps[s].add(_Call('minkan', ld.$2, own, from));
+            callCount[s]++;
+          } else {
+            if (s == hero && !heroDrawn) fail('$at: hero 가 뽑지 않고 ${kind == 'ankan' ? '안깡' : '가깡'}');
+            if (s != hero && otherPending[s] == null) steps[s].add(_Draw(null)); // 깡 앞 뽑기(영상패 뒤 또 깡이면 그 영상패)
+            if (kind == 'ankan') {
+              fromHand = [...tiles];
+              steps[s].add(_SelfKan('ankan', fromHand));
+              callCount[s]++;
+            } else {
+              final i = pons[s].indexWhere((c) => c.taken.tile == tiles.first.tile);
+              if (i < 0) fail('$at: 가깡인데 자리 $s 의 ${tiles.first.code} 퐁이 없음');
+              final pon = pons[s].removeAt(i);
+              final rest = [...tiles];
+              for (final x in [pon.taken, ...pon.own]) {
+                if (!rest.remove(x)) fail('$at: 가깡 묶음 [${_codes(tiles)}] 이 앞선 퐁 [${_codes([pon.taken, ...pon.own])}] + 한 장이 아님');
+              }
+              fromHand = rest;
+              steps[s].add(_SelfKan('kakan', rest, pon));
+            }
+          }
+          if (s == hero) {
+            final before = [...heroHand!, if (heroDrawn) heroDrawStep!.tile!];
+            for (final o in fromHand) {
+              if (!before.remove(o)) fail('$at: hero 손에 깡에 쓸 ${o.code} 가 없음');
+            }
+            if (e.hand == null) fail('$at: 손패가 적힌 뒤 hero 깡 손패가 빔');
+            if (!_sameTiles(e.hand!, before)) {
+              fail('$at: hero 깡 뒤 손패가 다름 — 적힌 [${_codes(e.hand!)}] / 계산 [${_codes(before)}]');
+            }
+            heroHand = before;
+            heroDrawn = false;
+            heroKanPending = true;
+          } else {
+            final r = _Draw(null); // 영상패
+            steps[s].add(r);
+            otherPending[s] = r;
+          }
+          kanKinds.add(kind);
+          lastDiscard = null; // 창깡은 지원하지 않음
+
         case PaifuEventType.call:
           final raw = e.callKind ?? 'call';
-          if (raw.contains('kan')) fail('$at: 깡($raw)은 지원하지 않음');
           final tiles = e.callTiles;
           if (raw == 'call' && tiles.length == 1) fail('$at: 종류 모르는 울기에 가져간 한 장만 적힘');
           if (tiles.length != 3) fail('$at: 울기 묶음이 ${tiles.length}장(3장이어야 함)');
@@ -285,7 +391,10 @@ class _Exporter {
             }
             heroHand = after;
           }
-          steps[s].add(_Call(kind, ld.$2, own, from));
+          if (s != hero && otherPending[s] != null) fail('$at: 깡 뒤 영상패를 안 버리고 울음');
+          final call = _Call(kind, ld.$2, own, from);
+          steps[s].add(call);
+          if (kind == 'pon') pons[s].add(call);
           callCount[s]++;
           afterCall[s] = true;
           lastDiscard = null;
@@ -293,6 +402,7 @@ class _Exporter {
     }
     if (heroHand == null || heroStart == null) fail('hero(자리 $hero) 손패가 적힌 뽑기가 없음 — 배패를 정할 수 없음');
     if (afterCall.any((x) => x)) fail('울기 뒤 버림 없이 끝남');
+    if (heroKanPending) fail('hero 깡 뒤 영상패 뽑기 없이 끝남');
 
     // ── 결과 ──
     final r = p.result;
@@ -315,18 +425,26 @@ class _Exporter {
           if (r.winTile != null && r.winTile != heroDrawStep!.tile) fail('쯔모 화료패 ${r.winTile!.code} ≠ hero 가 마지막에 뽑은 ${heroDrawStep.tile!.code}');
         } else {
           if (heroDrawn) fail('자리 $winner 쯔모로 끝났는데 hero 가 뽑고 안 버림');
-          steps[winner].add(_Draw(r.winTile));
+          final rinshan = otherPending[winner];
+          if (rinshan != null) {
+            rinshan.tile = r.winTile; // 영상패로 화료(린샨)
+            otherPending[winner] = null;
+          } else {
+            steps[winner].add(_Draw(r.winTile));
+          }
         }
       }
       if (winner == hero && r.hand != null && !_sameTiles(r.hand!, heroHand)) {
         fail('결과의 hero 끝 손패 [${_codes(r.hand!)}] ≠ 사건으로 계산한 손패 [${_codes(heroHand)}]');
       }
-      if (r.melds.any((x) => x.kind.contains('kan'))) fail('결과 울기에 깡이 있음(지원 안 함)');
       if (r.melds.length != callCount[winner]) fail('결과 울기 ${r.melds.length}개 ≠ 사건의 화료자 울기 ${callCount[winner]}개');
     } else if (rType == 'draw') {
       if (heroDrawn) fail('유국인데 hero 가 뽑고 안 버림');
     } else {
       fail('모르는 결과 종류: $rType');
+    }
+    for (var s = 0; s < 4; s++) {
+      if (otherPending[s] != null) fail('자리 $s 가 깡 뒤 영상패를 뽑고 버리지 않은 채 끝남');
     }
 
     // ── 안 보인 패 더미(B-2 의 6) ──
@@ -348,6 +466,7 @@ class _Exporter {
       for (final st in steps[s]) {
         if (st is _Discard) use([st.tile]);
         if (st is _Call) use(st.own);
+        if (st is _SelfKan) use(st.tiles); // 안깡 4장 · 가깡 더한 1장
         if (st is _Draw && st.tile != null) use([st.tile!]); // 다른 자리 쯔모 화료패
       }
     }
@@ -386,6 +505,18 @@ class _Exporter {
       return from.removeAt(rng.nextInt(from.length));
     }
 
+    // 도라 표시패: 첫 장 + 깡마다 한 장. 첫 장은 있는데 깡 도라 표시패가 모자라면 안 보인 패에서 지어 채운다.
+    final kans = kanKinds.length;
+    final doraOut = [...p.doraIndicators];
+    final doraFilled = <PaifuTile>[];
+    if (kans > 0 && doraOut.isNotEmpty) {
+      while (doraOut.length < 1 + kans) {
+        final t = pick(pile);
+        doraFilled.add(t);
+        doraOut.add(t);
+      }
+    }
+
     final haipai = <int, List<PaifuTile>>{hero: _sorted(heroStart)};
     final endInfo = <String>[];
     for (var s = 0; s < 4; s++) {
@@ -407,13 +538,17 @@ class _Exporter {
             h.add(x.tile);
             next = x;
           case _Draw():
-            if (next == null) {
-              // 쯔모 화료의 마지막 뽑기 — 손에 넣지 않는다.
-              assert(j == st.length - 1);
+            if (j == st.length - 1) {
+              // 쯔모 화료의 마지막 뽑기(영상패 화료 포함) — 손에 넣지 않는다.
+              assert(next == null);
               continue;
             }
-            assert(h.length == 14 - 3 * melds);
-            if (next.tsumogiri) {
+            if (next == null) {
+              // 안깡 · 가깡 앞의 뽑기: 깡을 되돌린 손에서 아무 패나.
+              final c = h[rng.nextInt(h.length)];
+              h.remove(c);
+              x.tile = c;
+            } else if (next.tsumogiri) {
               final ok = h.remove(next.tile);
               assert(ok);
               x.tile = next.tile;
@@ -427,10 +562,14 @@ class _Exporter {
             }
             next = null;
           case _Call():
-            assert(h.length == 14 - 3 * melds);
-            // 울기 뒤 버림은 이미 되돌렸다. 울기를 되돌리면 내 패 둘이 손으로.
+            // 울기 뒤 버림(대명깡이면 영상패 뽑기까지)은 이미 되돌렸다. 울기를 되돌리면 내 패(퐁 · 치 2장, 대명깡 3장)가 손으로.
             h.addAll(x.own);
             melds--;
+            next = null;
+          case _SelfKan():
+            // 깡 뒤 영상패 뽑기는 이미 되돌렸다. 안깡은 4장, 가깡은 더한 1장이 손으로.
+            h.addAll(x.tiles);
+            if (x.kind == 'ankan') melds--;
             next = null;
         }
       }
@@ -443,12 +582,31 @@ class _Exporter {
       final taken = tenhouTileNumber(c.taken);
       final own = _sorted(c.own).map(tenhouTileNumber).toList();
       if (c.kind == 'chi') return 'c$taken${own[0]}${own[1]}';
+      if (c.kind == 'minkan') {
+        // 대명깡: 'm' 자리가 가져온 쪽 — 윗자리 0 · 맞은편 2 · 아랫자리 6(예 "m39393939" · "26m262626" · "131313m13").
+        return switch ((c.from - s) % 4) {
+          3 => 'm$taken${own[0]}${own[1]}${own[2]}',
+          2 => '${own[0]}m$taken${own[1]}${own[2]}',
+          1 => '${own[0]}${own[1]}${own[2]}m$taken',
+          _ => fail('대명깡 방향이 잘못됨'),
+        };
+      }
       return switch ((c.from - s) % 4) {
         3 => 'p$taken${own[0]}${own[1]}',
         2 => '${own[0]}p$taken${own[1]}',
         1 => '${own[0]}${own[1]}p$taken',
         _ => fail('퐁 방향이 잘못됨'),
       };
+    }
+
+    /// 안깡 · 가깡(버림 목록에 적힘). 안깡은 'a' 가 늘 6번째 자리("424242a42"),
+    /// 가깡은 앞선 퐁 문자열의 'p' 를 'k' + 더한 패로 바꾼 꼴("p161616" → "k16161616", "4646p46" → "4646k4646").
+    String selfKanString(int s, _SelfKan k) {
+      if (k.kind == 'ankan') {
+        final t = _sorted(k.tiles).map(tenhouTileNumber).toList();
+        return '${t[0]}${t[1]}${t[2]}a${t[3]}';
+      }
+      return callString(s, k.pon!).replaceFirst('p', 'k${tenhouTileNumber(k.tiles.single)}');
     }
 
     final draws = List<List<Object>>.generate(4, (_) => []);
@@ -463,6 +621,9 @@ class _Exporter {
             draws[t].add(tenhouTileNumber(x.tile!));
           case _Call():
             draws[t].add(callString(s, x));
+            if (x.kind == 'minkan') discards[t].add(0); // 대명깡 자리의 빈 버림(다음 뽑기가 영상패)
+          case _SelfKan():
+            discards[t].add(selfKanString(s, x));
           case _Discard():
             final v = x.tsumogiri ? 60 : tenhouTileNumber(x.tile);
             discards[t].add(x.riichi ? 'r$v' : v);
@@ -481,7 +642,7 @@ class _Exporter {
     final log = <Object>[
       [kyoku, p.honba, sticks],
       scoresT,
-      p.doraIndicators.map(tenhouTileNumber).toList(),
+      doraOut.map(tenhouTileNumber).toList(),
       p.uraIndicators.map(tenhouTileNumber).toList(),
       for (var t = 0; t < 4; t++) ...[hands[t], draws[t], discards[t]],
       resultJson,
@@ -532,9 +693,12 @@ class _Exporter {
           '나머지 $oNullPolicy장은 정책 unknownAs=${unknownAs.name} 로 ${unknownAs == UnknownDiscard.tedashi ? '손에서 냄(수)' : '쯔모기리(60)'}',
       '6. 다른 자리 배패 · 뽑은 패: 안 보인 패 $pileSize장에서 시드 $seed 로 지어 채움(${endInfo.join(' · ')}). '
           '사건을 거꾸로 되감아 배패를 만들었고, 손에서 낸 차례의 뽑은 패는 버린 패와 다른 종류를 우선으로 고름',
-      p.doraIndicators.length > 1
-          ? '7. 도라: 표시패 [${p.doraIndicators.map((t) => t.code).join(' ')}] 그대로 — 첫 장 ${p.doraIndicators.first.code} 만 도라 표시패로 쓰이고 나머지는 깡이 없어 안 쓰임(도라 + 뒷도라가 섞여 적혔을 수 있음, 구분이 없어 첫 장을 도라로 봄). 뒷도라 [${p.uraIndicators.map((t) => t.code).join(' ')}]'
-          : '7. 도라: 표시패 [${p.doraIndicators.map((t) => t.code).join(' ')}] · 뒷도라 [${p.uraIndicators.map((t) => t.code).join(' ')}] 그대로',
+      if (kans > 0)
+        _kanDoraNote(kanKinds, p.doraIndicators, doraFilled, p.uraIndicators, seed)
+      else if (p.doraIndicators.length > 1)
+        '7. 도라: 표시패 [${p.doraIndicators.map((t) => t.code).join(' ')}] 그대로 — 첫 장 ${p.doraIndicators.first.code} 만 도라 표시패로 쓰이고 나머지는 깡이 없어 안 쓰임(도라 + 뒷도라가 섞여 적혔을 수 있음, 구분이 없어 첫 장을 도라로 봄). 뒷도라 [${p.uraIndicators.map((t) => t.code).join(' ')}]'
+      else
+        '7. 도라: 표시패 [${p.doraIndicators.map((t) => t.code).join(' ')}] · 뒷도라 [${p.uraIndicators.map((t) => t.code).join(' ')}] 그대로',
       '결과: ${winner == null ? '流局(${r == null ? '패보에 결과 없음' : '유국'})' : '和了 — 화료 천봉 자리 ${ts(winner)}, ${rType == 'ron' ? '방총 천봉 자리 ${ts(loser!)}' : '쯔모'}'}, 점수 변화는 0 으로 둠',
       if (orderDiff > 0)
         '재생 순서: 천봉 재생의 버림 차례가 패보 사건 순서와 $orderDiff곳 다름(첫 곳: 패보 ${firstDiff + 1}번째 버림, 천봉 자리 ${paifuOrder[firstDiff]}) — 자리별 버림 · 울기 순서는 그대로',
@@ -544,13 +708,16 @@ class _Exporter {
   }
 
   /// B-1 규칙대로 돌려 본다. 버림이 일어난 자리 순서를 돌려준다.
+  /// 깡: 대명깡은 뽑기 목록의 'm' 문자열 + 버림 목록의 0, 안깡 · 가깡은 버림 목록의 'a' · 'k' 문자열 — 셋 다 다음 뽑기가 영상패.
   List<int> _selfReplay(List<List<int>> hands, List<List<Object>> draws, List<List<Object>> discards, int oya, String rType) {
     final hand = [for (final h in hands) [...h]];
+    final pons = [for (var t = 0; t < 4; t++) <int>[]]; // 퐁한 패 종류(가깡 검사)
     final di = [0, 0, 0, 0], xi = [0, 0, 0, 0];
     final order = <int>[];
     for (var t = 0; t < 4; t++) {
       if (hand[t].length != 13) fail('재생: 자리 $t 배패가 ${hand[t].length}장');
     }
+    int kind(int n) => n >= 51 ? (n - 50) * 10 + 5 : n;
     bool allDone() => [for (var t = 0; t < 4; t++) di[t] == draws[t].length && xi[t] == discards[t].length].every((x) => x);
     var actor = oya;
     (int, int)? last; // (자리, 패)
@@ -559,7 +726,7 @@ class _Exporter {
       final take = draws[actor][di[actor]++];
       int? drawn;
       if (take is int) {
-        if (take == 60) fail('재생: 뽑기 목록에 60');
+        if (take == 60 || take == 0) fail('재생: 뽑기 목록에 $take');
         hand[actor].add(take);
         drawn = take;
       } else {
@@ -568,12 +735,30 @@ class _Exporter {
         for (final o in c.$3) {
           if (!hand[actor].remove(o)) fail('재생: 천봉 자리 $actor 손에 울기에 쓸 $o 가 없음');
         }
+        last = null;
+        if (take.contains('m')) {
+          // 대명깡: 버림 목록의 빈 자리(0)를 넘기고 같은 자리가 영상패를 뽑는다.
+          if (xi[actor] >= discards[actor].length || discards[actor][xi[actor]] != 0) fail('재생: 천봉 자리 $actor 대명깡 $take 뒤 버림 목록이 0 이 아님');
+          xi[actor]++;
+          continue;
+        }
+        if (take.contains('p')) pons[actor].add(kind(c.$2));
       }
       if (xi[actor] == discards[actor].length) {
         if (allDone() && rType == 'tsumo' && drawn != null) return order;
         fail('재생: 천봉 자리 $actor 버림 목록이 먼저 다 씀');
       }
       final dv = discards[actor][xi[actor]++];
+      if (dv is String && (dv.contains('a') || dv.contains('k'))) {
+        // 안깡 · 가깡: 손에서 패를 빼고 같은 자리가 영상패를 뽑는다.
+        if (drawn == null) fail('재생: 천봉 자리 $actor 가 뽑지 않고 깡 $dv');
+        for (final t in _parseSelfKan(dv, pons[actor])) {
+          if (!hand[actor].remove(t)) fail('재생: 천봉 자리 $actor 손에 깡 $dv 에 쓸 $t 가 없음');
+        }
+        last = null;
+        continue;
+      }
+      if (dv == 0) fail('재생: 천봉 자리 $actor 대명깡이 아닌데 버림 0');
       final s = dv is String ? dv.substring(1) : '$dv';
       var tile = int.parse(s);
       if (tile == 60) {
@@ -603,7 +788,7 @@ class _Exporter {
     fail('재생: 끝나지 않음');
   }
 
-  /// 울기 문자열 → (가져온 자리, 가져온 패, 내 패 둘).
+  /// 울기 문자열 → (가져온 자리, 가져온 패, 내 패 — 퐁 · 치 둘, 대명깡 셋).
   (int, int, List<int>) _parseCall(String s, int me) {
     int at(int i) => int.parse(s.substring(i, i + 2));
     if (s.length == 7 && s[0] == 'c') return ((me + 3) % 4, at(1), [at(3), at(5)]);
@@ -613,6 +798,33 @@ class _Exporter {
       if (k == 2) return ((me + 2) % 4, at(3), [at(0), at(5)]);
       if (k == 4) return ((me + 1) % 4, at(5), [at(0), at(2)]);
     }
+    if (s.length == 9) {
+      final k = s.indexOf('m');
+      if (k == 0) return ((me + 3) % 4, at(1), [at(3), at(5), at(7)]);
+      if (k == 2) return ((me + 2) % 4, at(3), [at(0), at(5), at(7)]);
+      if (k == 6) return ((me + 1) % 4, at(7), [at(0), at(2), at(4)]);
+    }
     fail('재생: 모르는 울기 문자열 $s');
+  }
+
+  /// 안깡 · 가깡 문자열 → 손에서 나가는 패(안깡 4장, 가깡은 더한 1장). 가깡은 그 종류 퐁이 [pons] 에 있어야 하고, 쓰면 뺀다.
+  List<int> _parseSelfKan(String s, List<int> pons) {
+    int at(int i) => int.parse(s.substring(i, i + 2));
+    int kind(int n) => n >= 51 ? (n - 50) * 10 + 5 : n;
+    if (s.length == 9 && s.indexOf('a') == 6) {
+      final ts = [at(0), at(2), at(4), at(7)];
+      if (ts.map(kind).toSet().length != 1) fail('재생: 안깡 $s 이 같은 패 4장이 아님');
+      return ts;
+    }
+    final k = s.indexOf('k');
+    if (s.length == 9 && (k == 0 || k == 2 || k == 4)) {
+      final added = at(k + 1);
+      final pon = s.substring(0, k) + s.substring(k + 3); // 'k' + 더한 패를 뺀 퐁 세 장
+      final ponTiles = [for (var i = 0; i < 6; i += 2) int.parse(pon.substring(i, i + 2))];
+      if ({kind(added), ...ponTiles.map(kind)}.length != 1) fail('재생: 가깡 $s 이 같은 패 4장이 아님');
+      if (!pons.remove(kind(added))) fail('재생: 가깡 $s 인데 그 퐁이 없음');
+      return [added];
+    }
+    fail('재생: 모르는 깡 문자열 $s');
   }
 }

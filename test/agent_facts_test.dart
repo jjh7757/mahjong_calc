@@ -254,7 +254,7 @@ void main() {
     expect(game['round'], '남4국');
     // dealer 3, hero 1 → (1 − 3) % 4 = 2 → 서.
     expect(game['hero_wind'], '서');
-    expect(game['dora_indicators'], ['3z', '2m']);
+    expect(game['dora_indicators'], ['2m']); // 12-01 3z 는 뒷도라(영상 확인)
 
     final x = turnsOf(f)[5];
     expect(x['turn'], 6);

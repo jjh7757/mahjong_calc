@@ -24,10 +24,10 @@ bool _validTile(int n) =>
     (n >= 11 && n <= 19) || (n >= 21 && n <= 29) || (n >= 31 && n <= 39) || (n >= 41 && n <= 47) || (n >= 51 && n <= 53);
 
 class _CallRec {
-  final String kind; // pon · chi
-  final int from; // 천봉 자리
-  final int taken;
-  final List<int> own; // 정렬
+  final String kind; // pon · chi · minkan · ankan · kakan
+  final int from; // 천봉 자리(안깡은 자기 자리)
+  final int taken; // 안깡은 0
+  final List<int> own; // 정렬(퐁 · 치 2장, 대명깡 3장, 안깡 4장, 가깡은 퐁 2장 + 더한 1장)
   _CallRec(this.kind, this.from, this.taken, this.own);
   @override
   String toString() => '$kind<$from:$taken+$own';
@@ -57,6 +57,7 @@ class _Sim {
   final rawOut = List.generate(4, (_) => <Object>[]);
   final riichiIdx = List.generate(4, (_) => <int>[]);
   final calls = List.generate(4, (_) => <_CallRec>[]);
+  final kans = List.generate(4, (_) => <String>[]); // 안깡 · 가깡 문자열
   final handsBeforeDraw = List.generate(4, (_) => <List<int>>[]);
   final order = <int>[]; // 버린 자리 순
   late String end; // tsumo · discard
@@ -113,6 +114,13 @@ class _Sim {
   static final _ponL = RegExp(r'^p(\d\d)(\d\d)(\d\d)$');
   static final _ponM = RegExp(r'^(\d\d)p(\d\d)(\d\d)$');
   static final _ponR = RegExp(r'^(\d\d)(\d\d)p(\d\d)$');
+  static final _minL = RegExp(r'^m(\d\d)(\d\d)(\d\d)(\d\d)$');
+  static final _minM = RegExp(r'^(\d\d)m(\d\d)(\d\d)(\d\d)$');
+  static final _minR = RegExp(r'^(\d\d)(\d\d)(\d\d)m(\d\d)$');
+  static final _an = RegExp(r'^(\d\d)(\d\d)(\d\d)a(\d\d)$');
+  static final _kaL = RegExp(r'^k(\d\d)(\d\d)(\d\d)(\d\d)$');
+  static final _kaM = RegExp(r'^(\d\d)k(\d\d)(\d\d)(\d\d)$');
+  static final _kaR = RegExp(r'^(\d\d)(\d\d)k(\d\d)(\d\d)$');
 
   /// 울기 문자열을 읽는다(내 자리 me 기준).
   static _CallRec parse(String s, int me) {
@@ -127,7 +135,14 @@ class _Sim {
     }
     late int from, taken;
     late List<int> own;
-    if ((m = _ponL.firstMatch(s)) != null) {
+    var kind = 'pon';
+    if ((m = _minL.firstMatch(s)) != null) {
+      (kind, from, taken, own) = ('minkan', (me + 3) % 4, g(1), [g(2), g(3), g(4)]);
+    } else if ((m = _minM.firstMatch(s)) != null) {
+      (kind, from, taken, own) = ('minkan', (me + 2) % 4, g(2), [g(1), g(3), g(4)]);
+    } else if ((m = _minR.firstMatch(s)) != null) {
+      (kind, from, taken, own) = ('minkan', (me + 1) % 4, g(4), [g(1), g(2), g(3)]);
+    } else if ((m = _ponL.firstMatch(s)) != null) {
       (from, taken, own) = ((me + 3) % 4, g(1), [g(2), g(3)]);
     } else if ((m = _ponM.firstMatch(s)) != null) {
       (from, taken, own) = ((me + 2) % 4, g(2), [g(1), g(3)]);
@@ -136,8 +151,39 @@ class _Sim {
     } else {
       fail('모르는 울기 문자열 $s');
     }
-    expect({_kind(taken), ...own.map(_kind)}, hasLength(1), reason: '퐁 $s 같은 패 아님');
-    return _CallRec('pon', from, taken, own..sort());
+    expect({_kind(taken), ...own.map(_kind)}, hasLength(1), reason: '$kind $s 같은 패 아님');
+    return _CallRec(kind, from, taken, own..sort());
+  }
+
+  /// 버림 목록의 안깡 · 가깡 문자열을 읽어 손에서 빼고 울기 목록을 고친다(내 자리 me).
+  void _selfKan(String s, int me) {
+    RegExpMatch? m;
+    int g(int i) => int.parse(m!.group(i)!);
+    if ((m = _an.firstMatch(s)) != null) {
+      final ts = [g(1), g(2), g(3), g(4)];
+      expect(ts.map(_kind).toSet(), hasLength(1), reason: '안깡 $s 같은 패 아님');
+      for (final t in ts) {
+        expect(hand[me].remove(t), isTrue, reason: '안깡 $s: 손에 $t 없음');
+      }
+      calls[me].add(_CallRec('ankan', me, 0, ts..sort()));
+      return;
+    }
+    late _CallRec pon;
+    late int added;
+    if ((m = _kaL.firstMatch(s)) != null) {
+      (added, pon) = (g(1), _CallRec('pon', (me + 3) % 4, g(2), [g(3), g(4)]..sort()));
+    } else if ((m = _kaM.firstMatch(s)) != null) {
+      (added, pon) = (g(2), _CallRec('pon', (me + 2) % 4, g(3), [g(1), g(4)]..sort()));
+    } else if ((m = _kaR.firstMatch(s)) != null) {
+      (added, pon) = (g(3), _CallRec('pon', (me + 1) % 4, g(4), [g(1), g(2)]..sort()));
+    } else {
+      fail('모르는 깡 문자열 $s');
+    }
+    final i = calls[me].indexOf(pon);
+    expect(i, greaterThanOrEqualTo(0), reason: '가깡 $s: 앞선 퐁 $pon 없음(${calls[me]})');
+    expect(_kind(added), _kind(pon.taken), reason: '가깡 $s 같은 패 아님');
+    expect(hand[me].remove(added), isTrue, reason: '가깡 $s: 손에 $added 없음');
+    calls[me][i] = _CallRec('kakan', pon.from, pon.taken, [...pon.own, added]..sort());
   }
 
   bool get _allUsed {
@@ -163,6 +209,7 @@ class _Sim {
       int? drew;
       if (item is int) {
         expect(item, isNot(60), reason: '뽑기 목록에 60');
+        expect(item, isNot(0), reason: '뽑기 목록에 0');
         handsBeforeDraw[turn].add([...hand[turn]]..sort());
         hand[turn].add(item);
         drew = item;
@@ -174,6 +221,12 @@ class _Sim {
           expect(hand[turn].remove(o), isTrue, reason: '울기 $item: 손에 $o 없음');
         }
         calls[turn].add(c);
+        if (c.kind == 'minkan') {
+          // 대명깡: 버림 목록의 빈 자리 0, 같은 자리가 영상패를 뽑는다.
+          expect(_oi[turn], lessThan(outs[turn].length), reason: '대명깡 $item 뒤 버림 목록 끝');
+          expect(outs[turn][_oi[turn]++], 0, reason: '대명깡 $item 뒤 버림 목록이 0 이 아님');
+          continue;
+        }
       }
       expect(hand[turn].length, 14 - 3 * calls[turn].length);
       if (_oi[turn] == outs[turn].length) {
@@ -184,6 +237,15 @@ class _Sim {
         return;
       }
       final raw = outs[turn][_oi[turn]++];
+      if (raw is String && !raw.startsWith('r')) {
+        // 안깡 · 가깡: 같은 자리가 영상패를 뽑는다.
+        expect(drew, isNotNull, reason: '자리 $turn 가 뽑지 않고 깡 $raw');
+        _selfKan(raw, turn);
+        kans[turn].add(raw);
+        lastFrom = lastTile = null;
+        continue;
+      }
+      expect(raw, isNot(0), reason: '대명깡 뒤가 아닌데 버림 0');
       rawOut[turn].add(raw);
       int v;
       if (raw is String) {
@@ -229,6 +291,7 @@ class _Sim {
 ///   `D 1p`             hero 뽑기
 ///   `X2 9m [t|h] [R]`  자리 2 버림(t 쯔모기리 · h 손에서 냄 · 없으면 null, R 리치)
 ///   `pon3<1 5z 5z 5z`  자리 3 이 자리 1 에게서 퐁(chi · call · kan 도 같은 꼴)
+///   `minkan3<1 5z 5z 5z 5z` 대명깡, `ankan2<2 1s 1s 1s 1s` 안깡, `kakan2<2 6z 6z 6z 6z` 가깡(from = 자기 자리)
 Map<String, dynamic> _game({
   String round = '동1국',
   int honba = 0,
@@ -266,9 +329,21 @@ Map<String, dynamic> _game({
       final seat = int.parse(m.group(2)!);
       final e = <String, dynamic>{'type': 'call', 'seat': seat, 'kind': m.group(1), 'from': int.parse(m.group(3)!), 'tiles': w.sublist(1)};
       if (seat == hero) {
-        final own = [...w.sublist(1)]..remove(lastDiscard);
-        for (final o in own) {
-          expect(cur.remove(o), isTrue);
+        final kind = m.group(1)!;
+        final self = int.parse(m.group(3)!) == seat;
+        if (self) {
+          // 안깡 · 가깡: 뽑은 패를 손에 넣고, 안깡은 4장 · 가깡은 손에 있는 1장을 뺀다.
+          if (drawn != null) cur.add(drawn);
+          drawn = null;
+          final out = kind == 'ankan' ? w.sublist(1) : [w.sublist(1).firstWhere(cur.contains)];
+          for (final o in out) {
+            expect(cur.remove(o), isTrue, reason: '스크립트: hero 손에 깡 $o 없음');
+          }
+        } else {
+          final own = [...w.sublist(1)]..remove(lastDiscard);
+          for (final o in own) {
+            expect(cur.remove(o), isTrue);
+          }
         }
         e['hand'] = [...cur];
       }
@@ -388,6 +463,61 @@ Map<String, dynamic> _gameE() => _game(
       result: {'type': 'tsumo', 'winner': 1, 'win_tile': '3m', 'hand': _handE, 'melds': []},
     );
 
+/// K1: 다른 자리 깡 넷 — 자리 3 대명깡(맞은편 1) · 자리 2 윗자리 퐁 → 안깡 → 가깡 · 자리 1 대명깡(아랫자리 2). 유국.
+Map<String, dynamic> _gameK1({List<String> dora = const []}) => _game(
+      hero: 0,
+      start: ['1m', '2m', '3m', '4m', '6m', '7m', '8m', '9p', '2s', '3s', '7s', '8s', '8s'],
+      dora: dora,
+      script: [
+        'D 1p', 'X0 1p t', //
+        'X1 5z',
+        'minkan3<1 5z 5z 5z 5z', 'X3 9m', // 맞은편에게서 대명깡 → 영상패 → 버림
+        'D 2p', 'X0 9p h',
+        'X1 6z',
+        'pon2<1 6z 6z 6z', 'X2 7z', // 윗자리 퐁
+        'X3 1z',
+        'D 3p', 'X0 3p t',
+        'X1 4s',
+        'ankan2<2 1s 1s 1s 1s', 'X2 9s', // 안깡 → 영상패 → 버림
+        'X3 2z',
+        'D 4p', 'X0 4p',
+        'X1 1m',
+        'kakan2<2 6z 6z 6z 6z', 'X2 6p', // 가깡 → 영상패 → 버림
+        'minkan1<2 6p 6p 6p 6p', 'X1 8p', // 아랫자리에게서 대명깡
+        'X2 3z',
+        'X3 2z',
+        'D 0m', 'X0 0m t',
+      ],
+      result: {'type': 'draw'},
+    );
+
+/// K2: hero(자리 0) 깡 셋 — 안깡 → 영상패 쯔모기리, 아랫자리(1) 퐁 → 가깡 → 영상패 쯔모기리, 윗자리(3) 대명깡 → 영상패 쯔모(린샨 화료).
+Map<String, dynamic> _gameK2() => _game(
+      hero: 0,
+      start: ['1m', '1m', '1m', '5z', '5z', '2p', '3p', '4p', '6s', '6s', '6s', '9s', '9s'],
+      dora: ['2z', '3z', '4z', '6z'],
+      script: [
+        'D 1m', 'ankan0<0 1m 1m 1m 1m', 'D 4z', 'X0 4z t', //
+        'X1 5z',
+        'pon0<1 5z 5z 5z', 'X0 9s',
+        'X1 1z', 'X2 2z', 'X3 3z',
+        'D 5z', 'kakan0<0 5z 5z 5z 5z', 'D 9p', 'X0 9p t',
+        'X1 7p', 'X2 8p', 'X3 6s',
+        'minkan0<3 6s 6s 6s 6s', 'D 9s',
+      ],
+      result: {
+        'type': 'tsumo',
+        'winner': 0,
+        'win_tile': '9s',
+        'hand': ['2p', '3p', '4p', '9s'],
+        'melds': [
+          {'kind': 'ankan', 'tiles': ['1m', '1m', '1m', '1m']},
+          {'kind': 'kan', 'tiles': ['5z', '5z', '5z', '5z']},
+          {'kind': 'kan', 'tiles': ['6s', '6s', '6s', '6s']},
+        ],
+      },
+    );
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 패보와 맞춰 보기
 // ─────────────────────────────────────────────────────────────────────────────
@@ -413,14 +543,30 @@ void _checkAgainstPaifu(Paifu p, Tenhou6Export out, _Sim sim, UnknownDiscard pol
     final ds = [for (final e in mine) if (e.type == PaifuEventType.discard) e];
     expect(sim.discarded[t], [for (final e in ds) _tn(e.tile!)], reason: '자리 $s 버림 순서');
     expect(sim.riichiIdx[t], [for (final (i, e) in ds.indexed) if (e.riichi) i], reason: '자리 $s 리치');
-    // 울기
+    // 울기(깡 포함)
     final cs = <_CallRec>[];
     PaifuEvent? lastD;
     for (final e in p.events) {
       if (e.type == PaifuEventType.discard) lastD = e;
       if (e.type == PaifuEventType.call && e.seat == s) {
         final ks = [for (final x in e.callTiles) x.tile]..sort();
-        final kind = e.callKind == 'chi' || (e.callKind == 'call' && ks[0] != ks[1]) ? 'chi' : 'pon';
+        final kan = _kanKindOf(e, cs);
+        if (kan == 'ankan') {
+          cs.add(_CallRec('ankan', t, 0, [for (final x in e.callTiles) _tn(x)]..sort()));
+          continue;
+        }
+        if (kan == 'kakan') {
+          final i = cs.indexWhere((c) => c.kind == 'pon' && _kind(c.taken) == _kind(_tn(e.callTiles.first)));
+          expect(i, greaterThanOrEqualTo(0), reason: '자리 $s 가깡 앞 퐁');
+          final pon = cs[i];
+          final added = [for (final x in e.callTiles) _tn(x)];
+          for (final x in [pon.taken, ...pon.own]) {
+            added.remove(x);
+          }
+          cs[i] = _CallRec('kakan', pon.from, pon.taken, [...pon.own, ...added]..sort());
+          continue;
+        }
+        final kind = kan ?? (e.callKind == 'chi' || (e.callKind == 'call' && ks[0] != ks[1]) ? 'chi' : 'pon');
         final own = [for (final x in e.callTiles) _tn(x)]..remove(_tn(lastD!.tile!));
         cs.add(_CallRec(kind, ts(e.from!), _tn(lastD.tile!), own..sort()));
       }
@@ -437,7 +583,7 @@ void _checkAgainstPaifu(Paifu p, Tenhou6Export out, _Sim sim, UnknownDiscard pol
           drew = e.tile;
           if (e.hand != null) known = true;
         case PaifuEventType.call:
-          afterCall = true;
+          afterCall = _kanKindOf(e, const []) == null; // 깡 뒤는 영상패를 뽑고 버림
         case PaifuEventType.discard:
           final raw = sim.rawOut[t][k++];
           final v = raw is String ? int.parse(raw.substring(1)) : raw as int;
@@ -486,6 +632,17 @@ void _checkAgainstPaifu(Paifu p, Tenhou6Export out, _Sim sim, UnknownDiscard pol
     expect(sim.end, r.type == 'ron' ? 'discard' : 'tsumo');
     expect(sim.lastActor, l);
   }
+}
+
+/// 패보 울기 사건의 깡 종류(minkan · ankan · kakan), 깡이 아니면 null. [cs] 는 그 자리의 앞선 울기(종류 안 적힌 깡을 가늠할 때).
+String? _kanKindOf(PaifuEvent e, List<_CallRec> cs) {
+  final k = e.callKind ?? 'call';
+  if (!k.contains('kan') && !(k == 'call' && e.callTiles.length == 4)) return null;
+  if (k == 'ankan' || k == 'kakan') return k;
+  if (k == 'minkan' || k == 'daiminkan') return 'minkan';
+  if (e.from != null && e.from != e.seat) return 'minkan';
+  final kind = _kind(_tn(e.callTiles.first));
+  return cs.any((c) => c.kind == 'pon' && _kind(c.taken) == kind) ? 'kakan' : 'ankan';
 }
 
 Paifu _asset(String id) =>
@@ -673,6 +830,97 @@ void main() {
     });
   });
 
+  group('깡', () {
+    List log(Tenhou6Export o) => (o.json['log'] as List).first as List;
+
+    test('K1: 다른 자리 대명깡(맞은편 · 아랫자리) · 안깡 · 가깡(윗자리 퐁) · 유국', () {
+      for (final policy in UnknownDiscard.values) {
+        final p = _p(_gameK1(dora: ['3z', '4z', '5m', '6m', '7m']));
+        final out = toTenhou6(p, unknownAs: policy);
+        final sim = _Sim.run(out.json);
+        _checkAgainstPaifu(p, out, sim, policy);
+        final l = log(out);
+        // 자리 3 이 맞은편(1)에게서 대명깡 → 뽑기 목록 'm' 은 2번째 자리, 버림 목록에 0, 다음 뽑기가 영상패.
+        final t3 = l[5 + 3 * 3] as List, x3 = l[6 + 3 * 3] as List;
+        final i3 = t3.indexOf('45m454545');
+        expect(i3, greaterThanOrEqualTo(0), reason: '$t3');
+        expect(x3[i3], 0, reason: '대명깡 자리의 빈 버림');
+        expect(t3[i3 + 1], isA<int>(), reason: '영상패');
+        expect(x3[i3 + 1], policy == UnknownDiscard.tedashi ? 19 : 60, reason: '영상패 뒤 버림 9m');
+        // 자리 2: 윗자리(1) 퐁 → 안깡 → 가깡. 안깡 · 가깡은 버림 목록에.
+        expect(l[5 + 3 * 2], contains('p464646'));
+        expect(l[6 + 3 * 2], containsAllInOrder(['313131a31', 'k46464646']));
+        // 자리 1 이 아랫자리(2)에게서 대명깡 → 'm' 은 6번째 자리.
+        expect(l[5 + 3 * 1], contains('262626m26'));
+        expect(l[6 + 3 * 1], contains(0));
+        expect(sim.kans[2], ['313131a31', 'k46464646']);
+        expect(sim.calls[3], [_CallRec('minkan', 1, 45, [45, 45, 45])]);
+        expect(sim.calls[2], [_CallRec('kakan', 1, 46, [46, 46, 46]), _CallRec('ankan', 2, 0, [31, 31, 31, 31])]);
+        expect(l[2], [43, 44, 15, 16, 17], reason: '표시패 1 + 깡 4');
+        expect(out.assumptions.firstWhere((a) => a.startsWith('7.')), contains('다음 4장이 깡 도라'));
+        expect(l[16], ['流局', [0, 0, 0, 0]]);
+      }
+    });
+
+    test('K1 종류를 안 적은 깡(kan · 4장 call)도 같은 JSON', () {
+      for (final k in ['kan', 'call']) {
+        final j = _gameK1(dora: ['3z', '4z', '5m', '6m', '7m']);
+        for (final e in (j['events'] as List).cast<Map<String, dynamic>>()) {
+          if (e['type'] == 'call' && (e['tiles'] as List).length == 4) e['kind'] = k;
+        }
+        expect(jsonEncode(toTenhou6(_p(j)).json), jsonEncode(toTenhou6(_p(_gameK1(dora: ['3z', '4z', '5m', '6m', '7m']))).json), reason: k);
+      }
+    });
+
+    test('깡 도라 표시패: 모자라면 안 보인 패에서 지어 채움 · 없으면 비워 둠', () {
+      final out = toTenhou6(_p(_gameK1(dora: ['3z', '4z'])));
+      final sim = _Sim.run(out.json); // 지어 채운 표시패도 같은 패 4장 · 적5 검사를 지남
+      final l = log(out);
+      expect(l[2], hasLength(5));
+      expect((l[2] as List).take(2), [43, 44], reason: '패보 것은 그대로 앞에');
+      expect(sim.end, 'discard');
+      final note = out.assumptions.firstWhere((a) => a.startsWith('7.'));
+      expect(note, contains('3장이 패보에 없어'));
+      expect(note, contains('지어 채움'));
+      // 같은 시드면 같은 값
+      expect(jsonEncode(toTenhou6(_p(_gameK1(dora: ['3z', '4z']))).json), jsonEncode(out.json));
+      // 표시패 기록이 아예 없으면 지어내지 않는다.
+      final none = toTenhou6(_p(_gameK1()));
+      expect(log(none)[2], isEmpty);
+      expect(none.assumptions.firstWhere((a) => a.startsWith('7.')), contains('표시패 기록 없음'));
+      // 깡 없는 판의 가정 글은 예전 그대로.
+      expect(toTenhou6(_p(_gameA())).assumptions.firstWhere((a) => a.startsWith('7.')), '7. 도라: 표시패 [] · 뒷도라 [] 그대로');
+    });
+
+    test('K2: hero 안깡 → 영상패 쯔모기리 · 아랫자리 퐁 → 가깡 · 윗자리 대명깡 → 영상패 쯔모(린샨)', () {
+      final p = _p(_gameK2());
+      final out = toTenhou6(p);
+      final sim = _Sim.run(out.json);
+      _checkAgainstPaifu(p, out, sim, UnknownDiscard.tedashi);
+      final l = log(out);
+      expect(l[5], [11, 44, '4545p45', 45, 29, 'm36363636', 39], reason: 'hero 뽑기(영상패 · 울기 포함)');
+      expect(l[6], ['111111a11', 60, 39, '4545k4545', 60, 0], reason: 'hero 버림(안깡 · 가깡 · 대명깡 빈 자리)');
+      expect(sim.kans[0], ['111111a11', '4545k4545']);
+      expect(sim.end, 'tsumo');
+      expect(sim.hand[0]..sort(), [22, 23, 24, 39, 39]);
+      expect(l[2], [42, 43, 44, 46]);
+      expect(l[16], ['和了', [0, 0, 0, 0], [0, 0, 0, '']]);
+    });
+
+    test('실제 판 h3_144748(11-14 3반장 동3국): 자리 2 의 맞은편 퐁 → 가깡', () {
+      final p = Paifu.fromJson(jsonDecode(File('assets/paifu_h3/h3_144748.json').readAsStringSync()) as Map<String, dynamic>);
+      for (final policy in UnknownDiscard.values) {
+        final out = toTenhou6(p, unknownAs: policy);
+        final sim = _Sim.run(jsonDecode(jsonEncode(out.json)) as Map<String, dynamic>);
+        _checkAgainstPaifu(p, out, sim, policy);
+        expect(out.heroIndex, 0);
+        expect(log(out)[5 + 3 * 2], contains('47p4747'));
+        expect(sim.kans[2], ['47k474747']);
+        expect(log(out)[2], [17, 44], reason: '패보 표시패 7m 4z = 도라 + 깡 도라');
+      }
+    });
+  });
+
   group('국 시작 점수 · 공탁(인자 → 패보 → 기본값)', () {
     // D: 남2국 · 친 = 자리 3 → 우리 자리 s 는 천봉 자리 (s + 2) % 4.
     Map<String, dynamic> withStart() => _gameD()
@@ -786,12 +1034,38 @@ void main() {
       expect(() => toTenhou6(Paifu.fromJson(j)), throwsA(isA<Tenhou6ExportError>()));
     });
 
-    test('깡', () {
-      final j = _gameA();
-      final ev = (j['events'] as List).cast<Map<String, dynamic>>();
-      final i = ev.indexWhere((e) => e['type'] == 'call' && e['seat'] == 3);
-      ev[i] = {...ev[i], 'kind': 'kan', 'tiles': ['5z', '5z', '5z', '5z']};
-      expect(() => toTenhou6(_p(j)), err('깡'));
+    test('깡: 앞뒤가 안 맞으면 거절', () {
+      List<Map<String, dynamic>> ev(Map<String, dynamic> j) => (j['events'] as List).cast<Map<String, dynamic>>();
+      // 4장이 같은 패가 아님
+      final a = _gameK1();
+      final i = ev(a).indexWhere((e) => e['kind'] == 'ankan');
+      ev(a)[i] = {...ev(a)[i], 'tiles': ['1s', '1s', '1s', '2s']};
+      expect(() => toTenhou6(_p(a)), err('같은 패 4장이 아님'));
+      // 앞선 퐁 없는 가깡
+      final b = _gameK1();
+      final k = ev(b).indexWhere((e) => e['kind'] == 'kakan');
+      ev(b)[k] = {...ev(b)[k], 'tiles': ['3z', '3z', '3z', '3z']};
+      expect(() => toTenhou6(_p(b)), err('퐁이 없음'));
+      // 대명깡인데 직전 버림이 그 자리 것이 아님
+      final c = _gameK1();
+      final m = ev(c).indexWhere((e) => e['kind'] == 'minkan');
+      ev(c)[m] = {...ev(c)[m], 'from': 2};
+      expect(() => toTenhou6(_p(c)), err('직전 버림'));
+      // 깡 뒤 영상패를 뽑고 버리지 않은 채 끝남
+      final d = _gameK1();
+      final last = ev(d).lastIndexWhere((e) => e['kind'] == 'minkan');
+      ev(d).removeRange(last + 1, ev(d).length);
+      expect(() => toTenhou6(_p(d)), err('영상패'));
+      // hero 가 안깡 뒤 영상패를 뽑지 않고 버림
+      final e = _gameK2();
+      final h = ev(e).indexWhere((x) => x['kind'] == 'ankan');
+      ev(e).removeAt(h + 1);
+      expect(() => toTenhou6(_p(e)), err('영상패 뽑기 없이'));
+      // hero 가 뽑지 않고 가깡
+      final f = _gameK2();
+      final kk = ev(f).indexWhere((x) => x['kind'] == 'kakan');
+      ev(f).removeAt(kk - 1);
+      expect(() => toTenhou6(_p(f)), err('뽑지 않고'));
     });
 
     test('종류 모름 + 한 장짜리 울기', () {
