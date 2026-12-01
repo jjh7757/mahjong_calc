@@ -611,28 +611,105 @@ class _SourceTag extends StatelessWidget {
 
 // ── 펼침: Mortal 후보 순위(11절 4) ──
 
-/// 이 차례 Mortal 결정마다 후보 순위 한 줄("뽑은 뒤: 1 3만 72% · 2 4만(실제) 3% · …" — Mortal 이 고를 확률, 12절 1).
-/// Mortal 이 없는 차례는 그리지 않는다. Mortal 차례의 "후보" 펼침은 엔진 후보([ReviewCandidates]) 대신 이것만 보인다.
+/// Mortal 후보 패널(설계서 docs/mortal_review_design_1201.md 13절 2 — 마작일번가 AI 패보 해석의 정보 짜임, 우리 테마):
+/// 머리 "AI 선택 참고 2 / 10"(내 수 순위 / 합법 행동 수), 대표 결정의 후보 1 ~ 5위(한 줄에 하나 — 순위 · 행동 · 작은 확률,
+/// 내 수 줄은 강조 + "내 수", top 5 밖이면 맨 끝에 "7 북 · 내 수"), 그 아래 "내 선택" · "AI 선택" 두 칸. 같은 차례에 결정이
+/// 더 있으면(리치 선언 → 리치 버림, 깡 → 영상패 뒤 버림) 그 후보 순위를 한 줄씩 덧붙인다. Mortal 이 없는 차례는 그리지 않는다.
+/// Mortal 차례의 "후보" 펼침은 엔진 후보([ReviewCandidates]) 대신 이것만 보인다(12절).
 class MortalCandidates extends StatelessWidget {
   final TurnReview? turn;
   const MortalCandidates(this.turn, {super.key});
 
   @override
   Widget build(BuildContext context) {
-    final m = turn?.mortal;
-    if (m == null) return const SizedBox.shrink();
+    final t = turn;
+    final m = t?.mortal;
+    if (t == null || m == null) return const SizedBox.shrink();
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final small = theme.textTheme.bodySmall;
+    final body = theme.textTheme.bodyMedium;
+    final head = m.headline;
+    final d = head.decision;
+    final (mine, ai) = mortalChoiceTexts(t);
+
+    Widget row(int rank, String action, double? p, {required bool isMine, Key? key}) => Container(
+          key: key,
+          margin: const EdgeInsets.only(top: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+          decoration: isMine
+              ? BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(6))
+              : null,
+          child: Row(
+            children: [
+              SizedBox(width: 22, child: Text('$rank', style: body?.copyWith(fontWeight: FontWeight.w700))),
+              Expanded(
+                child: Text(
+                  isMine ? '$action · 내 수' : action,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: body?.copyWith(
+                    fontWeight: isMine ? FontWeight.w700 : FontWeight.w400,
+                    color: isMine ? scheme.onPrimaryContainer : null,
+                  ),
+                ),
+              ),
+              if (p != null)
+                Text(mortalPctText(p),
+                    style: small?.copyWith(color: isMine ? scheme.onPrimaryContainer : scheme.onSurfaceVariant)),
+            ],
+          ),
+        );
+
+    Widget choice(String label, String text, Key key) => Expanded(
+          child: Container(
+            key: key,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            decoration: BoxDecoration(
+              border: Border.all(color: scheme.outlineVariant),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: small?.copyWith(color: scheme.onSurfaceVariant)),
+                Text(text,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: body?.copyWith(fontWeight: FontWeight.w700)),
+              ],
+            ),
+          ),
+        );
+
+    final inTop = d.top.any((o) => o.action == d.actual);
     return Column(
       key: const ValueKey('paifu-fold-mortal'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Mortal 후보 순위', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+        Text(mortalPanelHead(d),
+            key: const ValueKey('paifu-mortal-head'),
+            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+        for (final (i, o) in d.top.indexed)
+          row(i + 1, mortalActionText(o.action), o.p,
+              isMine: o.action == d.actual,
+              key: ValueKey(o.action == d.actual ? 'paifu-mortal-mine' : 'paifu-mortal-row-$i')),
+        if (!inTop && d.rank != null)
+          row(d.rank!, mortalActionText(d.actual), d.pActual, isMine: true, key: const ValueKey('paifu-mortal-mine')),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            choice('내 선택', mine, const ValueKey('paifu-mortal-my-choice')),
+            const SizedBox(width: 6),
+            choice('AI 선택', ai, const ValueKey('paifu-mortal-ai-choice')),
+          ],
+        ),
         for (final mv in m.moves)
-          Padding(
-            padding: const EdgeInsets.only(top: 3),
-            child: Text('${mortalTriggerText(mv.decision)}: ${mortalTopLine(mv.decision)}', style: small),
-          ),
+          if (!identical(mv, head))
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text('${mortalTriggerText(mv.decision)}: ${mortalTopLine(mv.decision)}', style: small),
+            ),
       ],
     );
   }

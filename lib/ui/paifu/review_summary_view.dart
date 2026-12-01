@@ -6,6 +6,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../paifu/mortal_match_rate.dart';
 import '../../paifu/mortal_review.dart';
 import '../../paifu/mortal_sentence.dart';
 import '../../paifu/paifu.dart';
@@ -115,6 +116,8 @@ class PaifuReviewSummary extends StatelessWidget {
               Text(result.isEmpty ? head : '$head · $result',
                   style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
               const SizedBox(height: 12),
+              // Mortal 을 쓰는 판: 맨 위에 별점 · 일치율 · 의문수(13절 1 — 마작일번가 AI 패보 해석의 정보 짜임, 우리 테마).
+              if (mg != null) _MortalStars(rate: mortalMatchRate(mg)),
               // 패효율(엔진 유효패 지표)은 Mortal 등급을 쓰는 판에서는 숨긴다(설계서 mortal_review_design_1201.md 12절).
               if (mg == null) ...[
                 Row(
@@ -288,7 +291,72 @@ class PaifuReviewSummary extends StatelessWidget {
   }
 }
 
-/// 요약 화면의 등급 출처 칸: Mortal 이면 출처 · 규칙 · 센 결정 수, 받는 중이면 한 줄, 못 쓰면 까닭 + 다시 불러오기.
+/// 요약 화면 맨 위 Mortal 별점 칸: 별 1 ~ 5(분모 6 미만이면 "결정이 적어 별점 없음") + "천봉 고단자 국 기준"(누르면 한 줄
+/// 설명), "Mortal 일치율 72%(18 / 25)", "의문수 7(28%)".
+class _MortalStars extends StatelessWidget {
+  final MortalMatchRate rate;
+  const _MortalStars({required this.rate});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final muted = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
+    final stars = rate.stars;
+    return Column(
+      key: const ValueKey('paifu-summary-stars'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            if (stars != null)
+              Semantics(
+                key: ValueKey('paifu-summary-stars-$stars'),
+                label: '별 $stars개',
+                excludeSemantics: true,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < 5; i++)
+                      Icon(i < stars ? Icons.star : Icons.star_border, size: 30, color: scheme.primary),
+                  ],
+                ),
+              )
+            else
+              Text('결정이 적어 별점 없음', key: const ValueKey('paifu-summary-stars-none'), style: theme.textTheme.bodyLarge),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Tooltip(
+                message: mortalStarBasisHelp,
+                triggerMode: TooltipTriggerMode.tap,
+                child: Text.rich(
+                  TextSpan(children: [
+                    TextSpan(text: mortalStarBasisLabel, style: muted),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 2),
+                        child: Icon(Icons.info_outline, size: 14, color: scheme.onSurfaceVariant),
+                      ),
+                    ),
+                  ]),
+                  key: const ValueKey('paifu-summary-stars-basis'),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(rate.rateText,
+            key: const ValueKey('paifu-summary-match'),
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+        Text(rate.doubtfulText, key: const ValueKey('paifu-summary-doubt'), style: theme.textTheme.bodyMedium),
+      ],
+    );
+  }
+}
+
+/// 요약 화면의 등급 출처 칸:Mortal 이면 출처 · 규칙 · 센 결정 수, 받는 중이면 한 줄, 못 쓰면 까닭 + 다시 불러오기.
 class _MortalSourceBlock extends StatelessWidget {
   final MortalLoadStatus mortal;
   final MortalGame? game;

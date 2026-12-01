@@ -214,6 +214,13 @@ class _PaifuScreenState extends State<PaifuScreen> {
   bool _showCandidates = false;
   bool _showEngine = false;
 
+  /// 가로 화면의 Mortal 차례: 후보 패널을 기본으로 펼친다(설계서 mortal_review_design_1201.md 13절 2). 사용자가 "후보" 로
+  /// 닫으면 참(판을 보는 동안 닫힌 채). 엔진 차례 · 세로 화면은 지금처럼 [_showCandidates] 를 쓴다.
+  bool _mortalPanelOff = false;
+
+  /// 지금 복기 화면이 가로(탁자 왼쪽 + 오른쪽 패널)인가 — [_reviewBody] 가 그릴 때 정한다.
+  bool _wide = false;
+
   /// 최선 보기에서 누른 막대의 패 종류.
   int? _barTile;
 
@@ -994,6 +1001,12 @@ class _PaifuScreenState extends State<PaifuScreen> {
   /// Mortal 결정이 붙은 차례는 끈다 — 막대 · ★ · 설명 줄이 엔진 유효패 · 엔진 최선이라(설계서 mortal_review_design_1201.md 12절).
   bool _bestAvailable(TurnReview? t) => t != null && t.mortal == null && t.options.isNotEmpty && t.before != null;
 
+  /// 가로 화면의 Mortal 차례인가(후보 패널 기본 펼침 대상).
+  bool _mortalPanelTurn(TurnReview? t) => _wide && t?.mortal != null;
+
+  /// 후보 펼침을 보이는가: 가로 화면 Mortal 차례는 기본으로 펼침(질문 창을 열었거나 사용자가 닫았으면 아님), 그 밖은 [_showCandidates].
+  bool _candidatesOn(TurnReview? t) => _mortalPanelTurn(t) ? !_mortalPanelOff && !_askOpen : _showCandidates;
+
   /// 참고값(mahjong-helper 엔진 값) 펼침을 보이는가: 켰고, 지금 걸음이 Mortal 차례가 아님(12절 — Mortal 차례는 숨김).
   bool _engineShown(TurnReview? t) => _showEngine && t?.mortal == null;
 
@@ -1018,8 +1031,8 @@ class _PaifuScreenState extends State<PaifuScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Mortal 차례는 엔진 후보(샹텐 · 유효패 · 엔진 최선) 대신 Mortal 후보 순위만(설계서 mortal_review_design_1201.md 12절).
-          if (_showCandidates) t?.mortal != null ? MortalCandidates(t) : ReviewCandidates(t),
-          if (_showCandidates && _engineShown(t)) const Divider(height: 16),
+          if (_candidatesOn(t)) t?.mortal != null ? MortalCandidates(t) : ReviewCandidates(t),
+          if (_candidatesOn(t) && _engineShown(t)) const Divider(height: 16),
           if (_engineShown(t)) EngineReviewFold(turn: t, engine: _engine, seatLabel: _seatLabel),
         ],
       );
@@ -1088,7 +1101,13 @@ class _PaifuScreenState extends State<PaifuScreen> {
         children: [
           toggle('최선 보기', const ValueKey('paifu-best-view'), _bestView, () => _toggleBest(t), dim: !_bestAvailable(t)),
           // 후보 · 참고값을 켜면 질문 창은 닫는다(같은 자리).
-          toggle('후보', const ValueKey('paifu-fold-candidates-btn'), _showCandidates, () {
+          toggle('후보', const ValueKey('paifu-fold-candidates-btn'), _candidatesOn(t), () {
+            if (_mortalPanelTurn(t)) {
+              final open = !_candidatesOn(t);
+              if (open) _setAskOpen(false);
+              setState(() => _mortalPanelOff = !open);
+              return;
+            }
             if (!_showCandidates) _setAskOpen(false);
             setState(() => _showCandidates = !_showCandidates);
           }),
@@ -1133,7 +1152,9 @@ class _PaifuScreenState extends State<PaifuScreen> {
       onBarTap: (tile) => setState(() => _barTile = _barTile == tile ? null : tile),
     );
     final info = before != null && _barTile != null ? barInfoLine(t!, _barTile!) : null;
-    final folded = !_showCandidates && !_engineShown(t);
+    final wide = box.maxWidth > box.maxHeight * 1.2;
+    _wide = wide;
+    final folded = !_candidatesOn(t) && !_engineShown(t);
     final strip = ReviewMoveStrip(
       entries: _strip,
       step: _step,
@@ -1146,7 +1167,6 @@ class _PaifuScreenState extends State<PaifuScreen> {
       onNextFlag: _review.nextFlagged(_step) == null ? null : _nextFlag,
     );
     final buttons = _reviewButtons(theme, t);
-    final wide = box.maxWidth > box.maxHeight * 1.2;
     if (wide) {
       final panelW = (box.maxWidth * 0.34).clamp(320.0, 460.0);
       // 질문 창 + 글자판: 패널이 짧아지므로 말풍선 · 막대 설명 · 수 띠를 숨기고 추천 질문 줄도 접는다(단추 줄은 남김).

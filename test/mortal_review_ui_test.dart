@@ -9,6 +9,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mahjong_calc/paifu/mortal_match_rate.dart';
+import 'package:mahjong_calc/paifu/mortal_sentence.dart' show mortalActionText, mortalChoiceTexts;
 import 'package:mahjong_calc/paifu/paifu.dart';
 import 'package:mahjong_calc/paifu/paifu_review.dart';
 import 'package:mahjong_calc/paifu/tenhou6_export.dart';
@@ -89,6 +91,21 @@ void main() {
       expect(find.byKey(const ValueKey('paifu-summary-evaluated')), findsNothing);
       expect(find.byKey(const ValueKey('paifu-summary-pct-note')), findsNothing);
       expect(find.text('패효율'), findsNothing);
+      // 13절 1: 맨 위 별점 · 일치율 · 의문수(hero 자기 차례 결정만).
+      final rate = mortalMatchRate(g);
+      expect(rate.stars, isNotNull);
+      expect(find.byKey(ValueKey('paifu-summary-stars-${rate.stars}')), findsOneWidget);
+      final starsBox = find.byKey(const ValueKey('paifu-summary-stars'));
+      expect(find.descendant(of: starsBox, matching: find.byIcon(Icons.star)), findsNWidgets(rate.stars!));
+      expect(find.descendant(of: starsBox, matching: find.byIcon(Icons.star_border)), findsNWidgets(5 - rate.stars!));
+      expect(tester.widget<Text>(find.byKey(const ValueKey('paifu-summary-match'))).data,
+          'Mortal 일치율 ${rate.pct}%(${rate.matched} / ${rate.total})');
+      expect(tester.widget<Text>(find.byKey(const ValueKey('paifu-summary-doubt'))).data,
+          '의문수 ${rate.doubtful}(${rate.doubtfulPct}%)');
+      expect(find.byKey(const ValueKey('paifu-summary-stars-basis')), findsOneWidget);
+      // 별점 칸이 등급 표보다 위.
+      expect(tester.getTopLeft(find.byKey(const ValueKey('paifu-summary-stars'))).dy,
+          lessThan(tester.getTopLeft(find.byKey(const ValueKey('paifu-summary-grade-best'))).dy));
       expect(tester.widget<Text>(find.byKey(const ValueKey('paifu-summary-mortal-rule'))).data, contains('서버 기준'));
       for (final gr in ReviewGrade.values) {
         expect(count(tester, gr), '${g.gradeCount(gr)}', reason: gr.name);
@@ -146,23 +163,113 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('후보 펼침에 Mortal 후보 순위', (tester) async {
+    // 13절 2: 가로 화면의 Mortal 차례는 후보 패널을 기본으로 펼친다("후보" 를 누르지 않아도).
+    String textOf(WidgetTester tester, Key k) {
+      final f = find.descendant(of: find.byKey(k), matching: find.byType(Text));
+      return [for (final e in f.evaluate()) (e.widget as Text).data ?? (e.widget as Text).textSpan!.toPlainText()].join(' | ');
+    }
+
+    testWidgets('후보 패널 기본 펼침: 머리 "AI 선택 참고 순위 / 합법 수", 1 ~ 5위, 내 수 강조, 내 선택 · AI 선택', (tester) async {
       await pump(tester, p, mortal: (_) async => g);
       await tester.pumpAndSettle();
       await tap(tester, const ValueKey('paifu-summary-start'));
       final review = attachMortal(reviewPaifu(p), g);
-      final t = review.turns.firstWhere((t) => t.shownGrade != null);
+      // 최선이 아닌 첫 차례(내 수가 top 5 안).
+      final t = review.turns.firstWhere((t) =>
+          t.shownGrade != null &&
+          t.shownGrade != ReviewGrade.best &&
+          t.mortal!.headline.decision.top.any((o) => o.action == t.mortal!.headline.decision.actual));
+      final d = t.mortal!.headline.decision;
+      await goTo(tester, t.eventIndex + 1);
+      expect(find.byKey(const ValueKey('paifu-fold-mortal')), findsOneWidget); // 누르지 않아도
+      expect(tester.widget<FilterChip>(find.byKey(const ValueKey('paifu-fold-candidates-btn'))).selected, isTrue);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('paifu-mortal-head'))).data, 'AI 선택 참고 ${d.rank} / ${d.nLegal}');
+      // 1 ~ 5위 한 줄씩 — 내 수 줄만 강조 키 · "내 수".
+      expect(find.byKey(const ValueKey('paifu-mortal-mine')), findsOneWidget);
+      expect(textOf(tester, const ValueKey('paifu-mortal-mine')), contains('${d.rank} | ${mortalActionText(d.actual)} · 내 수'));
+      expect(
+        find.byWidgetPredicate(
+            (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('paifu-mortal-row-')),
+        findsNWidgets(d.top.length - 1),
+      );
+      final (mine, ai) = mortalChoiceTexts(t);
+      expect(textOf(tester, const ValueKey('paifu-mortal-my-choice')), '내 선택 | $mine');
+      expect(textOf(tester, const ValueKey('paifu-mortal-ai-choice')), 'AI 선택 | $ai');
+      // 12절: 엔진 후보(샹텐 · 유효패)는 없음, 말풍선은 그대로(두 줄은 확률로 끝남).
+      expect(find.byKey(const ValueKey('paifu-fold-candidates')), findsNothing);
+      final line0 = tester.widget<Text>(find.byKey(const ValueKey('paifu-bubble-line-0'))).data!;
+      expect(line0, matches(RegExp(r' · (\d+%|1% 미만)$')));
+      // "후보" 로 닫으면 접히고(다른 차례로 가도 닫힌 채), 다시 누르면 돌아온다.
+      await tap(tester, const ValueKey('paifu-fold-candidates-btn'));
+      expect(find.byKey(const ValueKey('paifu-fold-mortal')), findsNothing);
+      await tap(tester, _go);
+      expect(find.byKey(const ValueKey('paifu-fold-mortal')), findsNothing);
       await goTo(tester, t.eventIndex + 1);
       await tap(tester, const ValueKey('paifu-fold-candidates-btn'));
       expect(find.byKey(const ValueKey('paifu-fold-mortal')), findsOneWidget);
-      expect(find.text('Mortal 후보 순위'), findsOneWidget);
-      // 12절: Mortal 차례는 엔진 후보(샹텐 · 유효패) 대신 Mortal 후보 순위만, 순위마다 고를 확률.
-      expect(find.byKey(const ValueKey('paifu-fold-candidates')), findsNothing);
-      expect(find.textContaining('(실제) '), findsWidgets);
-      // 말풍선 두 줄은 확률로 끝나고 엔진 숫자 글이 없다.
-      final line0 = tester.widget<Text>(find.byKey(const ValueKey('paifu-bubble-line-0'))).data!;
-      expect(line0, matches(RegExp(r' · (\d+%|1% 미만)$')));
-      expect(line0, isNot(contains('유효패')));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('내 수가 top 5 밖(3순 8통 6위): 맨 끝에 "6 8통 · 내 수"', (tester) async {
+      await pump(tester, p, mortal: (_) async => g);
+      await tester.pumpAndSettle();
+      await tap(tester, const ValueKey('paifu-summary-start'));
+      final t = attachMortal(reviewPaifu(p), g).turns.firstWhere((t) => t.turn == 3);
+      final d = t.mortal!.headline.decision;
+      expect(d.rank, 6);
+      expect(d.top.any((o) => o.action == d.actual), isFalse);
+      await goTo(tester, t.eventIndex + 1);
+      expect(tester.widget<Text>(find.byKey(const ValueKey('paifu-mortal-head'))).data, 'AI 선택 참고 6 / ${d.nLegal}');
+      expect(textOf(tester, const ValueKey('paifu-mortal-mine')), '6 | 8통 · 내 수 | 1% 미만');
+      expect(
+        find.byWidgetPredicate(
+            (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('paifu-mortal-row-')),
+        findsNWidgets(5),
+      );
+      // 내 수 줄이 목록 맨 끝(5위 줄보다 아래).
+      expect(tester.getTopLeft(find.byKey(const ValueKey('paifu-mortal-mine'))).dy,
+          greaterThan(tester.getTopLeft(find.byKey(const ValueKey('paifu-mortal-row-4'))).dy));
+      expect(textOf(tester, const ValueKey('paifu-mortal-ai-choice')), 'AI 선택 | 2삭 버림');
+    });
+
+    // 태블릿 가로(SM-X236N 1920×1200, 키오스크 글자 1.25배) · 작은 가로(1024×600) · 폰 가로(800×360)에서 넘치지 않음.
+    for (final (w, h, scale) in [(1920.0, 1200.0, 1.25), (1024.0, 600.0, 1.25), (800.0, 360.0, 1.0)]) {
+      testWidgets('후보 패널이 가로 ${w.toInt()}×${h.toInt()} · 글자 $scale배에서 넘치지 않음', (tester) async {
+        tester.view.physicalSize = Size(w, h);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await tester.pumpWidget(
+            MaterialApp(home: PaifuScreen(paifu: p, engineReview: never, mortalReview: (_) async => g)));
+        await tester.pumpAndSettle();
+        await tap(tester, const ValueKey('paifu-summary-start'));
+        final review = attachMortal(reviewPaifu(p), g);
+        // 결정이 둘인 차례(리치 선언 → 리치 버림)가 있으면 그 차례 — 패널이 가장 길다. 없으면 3순(top 5 밖, 여섯 줄).
+        final t = review.turns.firstWhere((t) => t.mortal!.moves.length > 1, orElse: () => review.turns.firstWhere((t) => t.turn == 3));
+        await goTo(tester, t.eventIndex + 1);
+        expect(find.byKey(const ValueKey('paifu-fold-mortal')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        final t3 = review.turns.firstWhere((t) => t.turn == 3);
+        await goTo(tester, t3.eventIndex + 1);
+        expect(find.byKey(const ValueKey('paifu-mortal-mine')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('세로 화면은 지금처럼 접힘 기본(누르면 아래 시트로 같은 패널)', (tester) async {
+      tester.view.physicalSize = const Size(800, 1280);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(home: PaifuScreen(paifu: p, engineReview: never, mortalReview: (_) async => g)));
+      await tester.pumpAndSettle();
+      await tap(tester, const ValueKey('paifu-summary-start'));
+      final t = attachMortal(reviewPaifu(p), g).turns.firstWhere((t) => t.shownGrade != null);
+      await goTo(tester, t.eventIndex + 1);
+      expect(find.byKey(const ValueKey('paifu-fold-mortal')), findsNothing);
+      await tap(tester, const ValueKey('paifu-fold-candidates-btn'));
+      expect(find.byKey(const ValueKey('paifu-fold-mortal')), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('엔진 등급 판(Mortal 없음)의 후보 펼침은 엔진 후보 그대로', (tester) async {
@@ -201,6 +308,7 @@ void main() {
       expect(find.byKey(const ValueKey('paifu-summary-mortal-loading')), findsOneWidget);
       expect(count(tester, ReviewGrade.best), '5'); // 엔진 등급(paifu_review_ui_test 와 같음)
       expect(find.byKey(const ValueKey('paifu-summary-pct')), findsOneWidget); // 불러오는 중은 패효율 그대로
+      expect(find.byKey(const ValueKey('paifu-summary-stars')), findsNothing); // 별점은 Mortal 을 쓰는 판만
       await tap(tester, const ValueKey('paifu-summary-start'));
       await goTo(tester, 29);
       expect(title(tester), '4만 버림 · 실수');
@@ -226,6 +334,7 @@ void main() {
       expect(find.text('등급: 계산 엔진 — 서버에 연결할 수 없습니다.'), findsOneWidget);
       expect(count(tester, ReviewGrade.best), '5');
       expect(find.byKey(const ValueKey('paifu-summary-pct')), findsOneWidget); // 대신 길은 패효율 그대로
+      expect(find.byKey(const ValueKey('paifu-summary-stars')), findsNothing); // 별점은 Mortal 을 쓰는 판만
       await tap(tester, const ValueKey('paifu-summary-mortal-retry'));
       expect(calls, 2);
       expect(find.byKey(const ValueKey('paifu-summary-mortal-ready')), findsOneWidget);
@@ -269,6 +378,7 @@ void main() {
       expect(find.byKey(ValueKey('paifu-summary-mortal-${s.name}')), findsNothing);
     }
     expect(find.byKey(const ValueKey('paifu-summary-pct')), findsOneWidget);
+    expect(find.byKey(const ValueKey('paifu-summary-stars')), findsNothing); // 별점은 Mortal 을 쓰는 판만
     await tap(tester, const ValueKey('paifu-summary-start'));
     await goTo(tester, 29);
     expect(title(tester), '4만 버림 · 실수');

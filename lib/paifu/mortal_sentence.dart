@@ -80,17 +80,32 @@ List<String> mortalTurnLines(TurnReview t) {
   final m = t.mortal!;
   if (m.guessed || m.grade == MortalGrade.forced) return const [];
   final d = m.headline.decision;
-  final diff = mortalTurnDiff(t);
-  final mine = diff == MortalTurnDiff.redFive ? '${_fiveWord(d.actual)} 버림' : _turnAction(t, d.actual);
+  final (mine, best) = mortalChoiceTexts(t);
   final first = '내 수 $mine${_pTail(d, d.actual)}';
   if (d.best == d.actual) return [first];
+  return [first, '$mortalSourceLabel $best${_pTail(d, d.best)}'];
+}
+
+/// 대표 결정의 (내 선택, AI 선택) 글: "4만 버림" · "리치(4만 버림)" · "리치" · "3만 버림(리치 안 함)" · "보통 5통 버림" / "적5통 버림".
+/// 두 줄([mortalTurnLines])과 후보 패널의 "내 선택 · AI 선택" 칸(13절 2)이 같이 쓴다. 같은 수면 둘이 같은 글.
+(String, String) mortalChoiceTexts(TurnReview t) {
+  final d = t.mortal!.headline.decision;
+  final diff = mortalTurnDiff(t);
+  final mine = diff == MortalTurnDiff.redFive ? '${_fiveWord(d.actual)} 버림' : _turnAction(t, d.actual);
+  if (d.best == d.actual) return (mine, mine);
   final best = switch (diff) {
     MortalTurnDiff.addRiichi => '리치',
     MortalTurnDiff.redFive => '${_fiveWord(d.best)} 버림',
     MortalTurnDiff.skipRiichi => '${mortalMoveText(d.best)}(리치 안 함)',
     _ => d.best == 'Riichi' ? '리치' : mortalMoveText(d.best),
   };
-  return [first, '$mortalSourceLabel $best${_pTail(d, d.best)}'];
+  return (mine, best);
+}
+
+/// 후보 패널 머리(13절 2): "AI 선택 참고 2 / 10"(내 수 순위 / 합법 행동 수). 순위나 합법 수를 모르면 "AI 선택 참고".
+String mortalPanelHead(MortalDecision d) {
+  final r = d.rank, n = d.nLegal;
+  return r == null || n == null ? 'AI 선택 참고' : 'AI 선택 참고 $r / $n';
 }
 
 /// 내 수와 Mortal 최선이 어떻게 갈렸나. 버린 패 이름만 보면 같아 보이는 경우를 따로 말하려고 나눈다.
