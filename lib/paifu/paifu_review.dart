@@ -11,6 +11,7 @@ import '../engine/risk_calibration.dart' show RiskThreat;
 import '../engine/shanten.dart';
 import '../engine/tile.dart';
 import 'mh_context.dart';
+import 'mortal_review.dart' show MortalGame, MortalTurn;
 import 'paifu.dart';
 
 export '../engine/discard_rank.dart' show RankedDiscard;
@@ -124,6 +125,12 @@ class TurnReview {
   /// 등급 · 패효율 점수 · 요약 집계에는 넣지 않는다(설계서 6절 — 지표 3 이 70% 미만이라 "참고").
   final PushFoldSpot? pushFold;
 
+  // ---- Mortal-S42 등급(docs/mortal_review_design_1201.md 11절) ----
+
+  /// 판독 서버 Mortal 이 매긴 이 차례의 결정들([attachMortal] 이 붙임). 서버를 안 불렀거나 쓸 수 없으면 null —
+  /// 그때는 위 엔진 등급([grade])이 그대로 쓰인다.
+  final MortalTurn? mortal;
+
   const TurnReview({
     required this.eventIndex,
     required this.turn,
@@ -155,7 +162,51 @@ class TurnReview {
     this.minRiskTile,
     this.riskByKind,
     this.pushFold,
+    this.mortal,
   });
+
+  /// 같은 차례에 Mortal 결정만 바꿔 끼운 것.
+  TurnReview withMortal(MortalTurn? m) => TurnReview(
+        eventIndex: eventIndex,
+        turn: turn,
+        discard: discard,
+        drawn: drawn,
+        tsumogiri: tsumogiri,
+        riichiDeclared: riichiDeclared,
+        status: status,
+        melds: melds,
+        shantenBefore: shantenBefore,
+        options: options,
+        actual: actual,
+        best: best,
+        shantenLoss: shantenLoss,
+        ukeireLoss: ukeireLoss,
+        rank: rank,
+        grade: grade,
+        riichiSeats: riichiSeats,
+        genbutsu: genbutsu,
+        safeTiles: safeTiles,
+        before: before,
+        mh: mh,
+        mhBest: mhBest,
+        mhRankOfActual: mhRankOfActual,
+        mhRecommendBackward: mhRecommendBackward,
+        riskSeats: riskSeats,
+        riskTable: riskTable,
+        riskOfActual: riskOfActual,
+        minRiskTile: minRiskTile,
+        riskByKind: riskByKind,
+        pushFold: pushFold,
+        mortal: m,
+      );
+
+  /// 화면에 보이는 등급: Mortal 결정이 붙었으면 그 등급(짐작 손패 · 리치 중 강제 수 · 규칙 위반은 null),
+  /// 없으면 엔진 등급(graded 일 때만) — 지금까지와 같다.
+  ReviewGrade? get shownGrade {
+    final m = mortal;
+    if (m != null) return m.shownGrade;
+    return status == ReviewStatus.graded ? grade : null;
+  }
 
   /// 실제 버림의 엔진 평가 항목. [mh] 가 없으면 null.
   RankedDiscard? get mhActual {
@@ -339,7 +390,35 @@ PushFoldSpot? pushFoldSpotOf({
 
 class PaifuReview {
   final List<TurnReview> turns;
-  const PaifuReview(this.turns);
+
+  /// 판독 서버 Mortal 결과(상태 · 남의 버림 결정 · 판 등급 셈). 서버를 안 불렀으면 null.
+  final MortalGame? mortal;
+  const PaifuReview(this.turns, {this.mortal});
+
+  /// 등급을 Mortal 로 보이는가(상태 ok · 짝짓기 깨끗함).
+  bool get mortalUsable => mortal?.usable ?? false;
+
+  /// 화면 등급 셈: Mortal 을 쓰면 Mortal 결정의 등급 수(짐작 손패 · 강제 수 · 규칙 위반 뺌, 남의 버림 결정 포함),
+  /// 아니면 [gradeCount].
+  int shownGradeCount(ReviewGrade g) => mortalUsable ? mortal!.gradeCount(g) : gradeCount(g);
+
+  /// 화면의 배울 장면: Mortal 을 쓰면 Mortal 등급이 부정확 이하인 차례(큰 실수 → 실수 → 부정확, 같으면 Q 차가 큰 것 ·
+  /// 앞 순), 아니면 [lessons].
+  List<TurnReview> shownLessons({int max = 3}) {
+    if (!mortalUsable) return lessons(max: max);
+    const order = [ReviewGrade.blunder, ReviewGrade.mistake, ReviewGrade.inaccuracy];
+    final out = <TurnReview>[];
+    for (final g in order) {
+      final same = turns.where((t) => t.mortal != null && t.shownGrade == g).toList()
+        ..sort((a, b) {
+          final da = a.mortal!.headline.decision.delta ?? 0, db = b.mortal!.headline.decision.delta ?? 0;
+          if (da != db) return db.compareTo(da);
+          return a.turn - b.turn;
+        });
+      out.addAll(same);
+    }
+    return out.take(max).toList();
+  }
 
   int count(ReviewStatus s) => turns.where((t) => t.status == s).length;
 

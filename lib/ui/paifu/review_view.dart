@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import '../../engine/efficiency.dart';
 import '../../engine/risk_calibration.dart' show calibrateRisk;
 import '../../engine/tile.dart';
+import '../../paifu/mortal_review.dart';
+import '../../paifu/mortal_sentence.dart';
 import '../../paifu/paifu.dart';
 import '../../paifu/paifu_review.dart';
 import '../../paifu/review_sentence.dart';
@@ -37,6 +39,11 @@ const engineReviewTooltip = '화료율은 mahjong-helper 의 통계표로 낸 �
 
 /// 엔진 참고값 계산 상태. off = 계산하지 않는 판(숫자 있는 차례가 없음).
 enum EngineReviewStatus { off, pending, ready, failed }
+
+/// Mortal 등급 상태(설계서 docs/mortal_review_design_1201.md 11절 4). off = 부르지 않음(서버 키 없음 · 서버에 기능 없음 ·
+/// 손패 없는 판 — 화면은 지금과 같다), loading = 받는 중(그동안 엔진 등급), ready = Mortal 등급, fallback = 못 씀(엔진 등급 +
+/// 까닭 · 다시 불러오기).
+enum MortalLoadStatus { off, loading, ready, fallback }
 
 String _f1(double x) => x.toStringAsFixed(1);
 
@@ -206,13 +213,17 @@ class PaifuReviewIndex {
   /// 숫자 있는 차례(graded · forced · defense · complete)가 하나라도 있는가. 없으면 리뷰 위젯을 그리지 않는다.
   final bool hasNumbers;
 
-  /// 등급이 부정확 · 실수 · 큰 실수인 걸음(오름차순).
+  /// 등급이 부정확 · 실수 · 큰 실수인 걸음(오름차순). Mortal 을 쓰면 Mortal 등급(남의 버림 결정 포함).
   final List<int> flaggedSteps;
+
+  /// Mortal: 남의 버림(가깡) 걸음 · hero 쯔모 화료 뽑기 걸음 → 그 결정. 최선과 실제가 다르거나 규칙 위반일 때만
+  /// (설계서 11절 4 — 넘겨야 했는데 울었다 / 울어야 했는데 넘겼다). Mortal 을 안 쓰면 빈 맵.
+  final Map<int, MortalMove> mortalByStep;
 
   /// hero 가 버린 걸음 전부(평가가 붙는 걸음, 오름차순).
   late final List<int> turnSteps = [...byStep.keys]..sort();
 
-  PaifuReviewIndex._(this.review, this.byStep, this.hasNumbers, this.flaggedSteps);
+  PaifuReviewIndex._(this.review, this.byStep, this.hasNumbers, this.flaggedSteps, [this.mortalByStep = const {}]);
 
   /// 엔진 없이(빠름) — 재생 화면이 처음 그릴 때.
   factory PaifuReviewIndex.of(Paifu p) => PaifuReviewIndex.fromReview(reviewPaifu(p));
@@ -222,14 +233,26 @@ class PaifuReviewIndex {
     final by = {for (final t in r.turns) t.eventIndex + 1: t};
     const numbered = {ReviewStatus.graded, ReviewStatus.forced, ReviewStatus.defense, ReviewStatus.complete};
     const flagged = {ReviewGrade.inaccuracy, ReviewGrade.mistake, ReviewGrade.blunder};
+    final mortal = <int, MortalMove>{};
+    final g = r.mortal;
+    if (g != null && r.mortalUsable) {
+      for (final m in g.moves) {
+        if (m.kind == MortalMoveKind.turn || m.eventIndex < 0) continue;
+        if (m.differs || m.grade == MortalGrade.ruleViolation) mortal.putIfAbsent(m.eventIndex + 1, () => m);
+      }
+    }
     return PaifuReviewIndex._(
       r,
       by,
       r.turns.any((t) => numbered.contains(t.status)),
-      [
+      {
         for (final t in r.turns)
-          if (flagged.contains(t.grade)) t.eventIndex + 1,
-      ]..sort(),
+          if (flagged.contains(t.shownGrade)) t.eventIndex + 1,
+        for (final e in mortal.entries)
+          if (flagged.contains(e.value.shownGrade)) e.key,
+      }.toList()
+        ..sort(),
+      mortal,
     );
   }
 
@@ -255,8 +278,12 @@ class PaifuReviewIndex {
     };
 
 /// 배지가 붙는 차례인가: graded(등급) · defense(수비) · complete(화료 형태).
-bool hasReviewBadge(TurnReview t) =>
-    t.status == ReviewStatus.graded || t.status == ReviewStatus.defense || t.status == ReviewStatus.complete;
+/// Mortal 결정이 붙은 차례는 Mortal 등급이 있거나 규칙 위반일 때(짐작 손패 · 리치 중은 배지 없음).
+bool hasReviewBadge(TurnReview t) {
+  final m = t.mortal;
+  if (m != null) return m.shownGrade != null || (!m.guessed && m.grade == MortalGrade.ruleViolation);
+  return t.status == ReviewStatus.graded || t.status == ReviewStatus.defense || t.status == ReviewStatus.complete;
+}
 
 /// 작은 배지. [hasReviewBadge] 가 거짓인 차례에는 빈 칸.
 class ReviewBadge extends StatelessWidget {
@@ -268,10 +295,19 @@ class ReviewBadge extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final t = turn;
-    final grade = t.grade;
+    final grade = t.mortal != null ? t.shownGrade : t.grade;
     final String label;
     final Color bg, fg;
-    if (t.status == ReviewStatus.graded && grade != null) {
+    if (t.mortal != null) {
+      if (grade != null) {
+        label = reviewGradeName(grade);
+        (bg, fg) = gradeColors(grade);
+      } else if (hasReviewBadge(t)) {
+        (label, bg, fg) = ('규칙 위반', scheme.errorContainer, scheme.onErrorContainer);
+      } else {
+        return const SizedBox.shrink();
+      }
+    } else if (t.status == ReviewStatus.graded && grade != null) {
       label = reviewGradeName(grade);
       (bg, fg) = gradeColors(grade);
     } else if (t.status == ReviewStatus.defense) {
@@ -380,6 +416,12 @@ class ReviewBubble extends StatelessWidget {
   /// 내 버림이 아닌 걸음: 한 줄 회색.
   final bool muted;
 
+  /// 등급 출처 표시("Mortal" · "엔진" · 불러오는 중이면 "Mortal…"). null 이면 그리지 않는다(Mortal 을 안 쓰는 빌드 — 지금과 같음).
+  final String? source;
+
+  /// 출처 표시를 눌렀을 때(Mortal 다시 불러오기). null 이면 누를 수 없음.
+  final VoidCallback? onSource;
+
   const ReviewBubble({
     super.key,
     required this.step,
@@ -392,25 +434,52 @@ class ReviewBubble extends StatelessWidget {
     this.pushFoldDetail,
     this.pushFoldLong = false,
     this.muted = false,
+    this.source,
+    this.onSource,
   });
 
   /// 내 버림 걸음. [sentence] 를 주면(LLM 해설 등) 코드 문장 대신 그것을 쓴다.
   /// 접는 자리(밂 · 접음)면 밀기 · 접기 한 줄을 제목 아래 따로 보이고, 코드 문장에는 붙이지 않는다(겹치지 않게).
-  factory ReviewBubble.turn(TurnReview t, {Key? key, required int step, String? sentence}) {
+  /// Mortal 결정이 붙은 차례([TurnReview.mortal])는 등급 · 최선을 Mortal 로, 근거 숫자는 엔진 값으로 쓴다(설계서
+  /// docs/mortal_review_design_1201.md 11절 4). [source] 는 출처 표시("Mortal" · "엔진").
+  factory ReviewBubble.turn(TurnReview t,
+      {Key? key, required int step, String? sentence, String? source, VoidCallback? onSource}) {
     final pf = pushFoldHeadline(t);
+    final shown = t.shownGrade;
+    final m = t.mortal;
     return ReviewBubble(
       key: key,
       step: step,
-      icon: t.status == ReviewStatus.graded && t.grade != null ? ReviewGradeIcon(t.grade!, size: 22) : null,
-      title: reviewTitle(t),
-      corner: reviewCorner(t),
-      lines: reviewCompareLines(t),
-      sentence: sentence ?? reviewSentence(t, withPushFold: false),
+      icon: shown != null ? ReviewGradeIcon(shown, size: 22) : null,
+      title: m != null ? mortalTurnTitle(t) : reviewTitle(t),
+      corner: m != null ? mortalTurnCorner(t) : reviewCorner(t),
+      lines: m != null ? mortalTurnLines(t) : reviewCompareLines(t),
+      sentence: sentence ??
+          (m != null
+              ? mortalTurnSentence(t, riskText: (k, v) => shownRiskText(t, k, v))
+              : reviewSentence(t, withPushFold: false)),
       pushFoldNote: pf,
       pushFoldDetail: pf == null ? null : pushFoldNoteDetail(t),
       pushFoldLong: t.pushFold?.action == PushFoldAction.push,
+      source: source,
+      onSource: onSource,
     );
   }
+
+  /// Mortal: 남의 버림(가깡)에 대한 내 응답(넘김 · 울기 · 론) 또는 쯔모 화료 결정. 최선과 실제가 다를 때만 보인다.
+  /// [title] 은 [mortalCallTitle] 등으로 화면이 만든다.
+  factory ReviewBubble.mortalMove(MortalMove m,
+          {Key? key, required int step, required String title, String? source, VoidCallback? onSource}) =>
+      ReviewBubble(
+        key: key,
+        step: step,
+        icon: m.shownGrade != null ? ReviewGradeIcon(m.shownGrade!, size: 22) : null,
+        title: title,
+        lines: mortalCallLines(m),
+        sentence: mortalCallSentence(m),
+        source: source,
+        onSource: onSource,
+      );
 
   /// 단계 걸음.
   factory ReviewBubble.stage(ReviewStage s, {Key? key, required int step, required String sentence}) => ReviewBubble(
@@ -459,6 +528,7 @@ class ReviewBubble extends StatelessWidget {
                     style: muted ? muteStyle : theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
+                if (source != null) _SourceTag(source!, onTap: onSource),
                 if (c != null)
                   Container(
                     key: const ValueKey('paifu-bubble-corner'),
@@ -503,6 +573,69 @@ class ReviewBubble extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// 말풍선 제목 줄 끝의 등급 출처 표시(작은 테두리 글). 누를 수 있으면 다시 불러오기 아이콘.
+class _SourceTag extends StatelessWidget {
+  final String text;
+  final VoidCallback? onTap;
+  const _SourceTag(this.text, {this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final tag = Container(
+      key: const ValueKey('paifu-bubble-source'),
+      margin: const EdgeInsets.only(left: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(
+        border: Border.all(color: scheme.outline),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(text, style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+          if (onTap != null) ...[
+            const SizedBox(width: 2),
+            Icon(Icons.refresh, size: 12, color: scheme.onSurfaceVariant),
+          ],
+        ],
+      ),
+    );
+    final t = onTap;
+    return t == null ? tag : Tooltip(message: 'Mortal 등급 다시 불러오기', child: InkWell(onTap: t, child: tag));
+  }
+}
+
+// ── 펼침: Mortal 후보 순위(11절 4) ──
+
+/// 이 차례 Mortal 결정마다 후보 순위 한 줄("뽑은 뒤: 1 3만 · 2 4만(실제) · …"). Mortal 이 없는 차례는 그리지 않는다.
+/// 확률은 적지 않는다(엔진 표의 "AI 선택 확률 열 없음" 과 같은 결정).
+class MortalCandidates extends StatelessWidget {
+  final TurnReview? turn;
+  const MortalCandidates(this.turn, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final m = turn?.mortal;
+    if (m == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final small = theme.textTheme.bodySmall;
+    return Column(
+      key: const ValueKey('paifu-fold-mortal'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Mortal 후보 순위', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+        for (final mv in m.moves)
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: Text('${mortalTriggerText(mv.decision)}: ${mortalTopLine(mv.decision)}', style: small),
+          ),
+      ],
     );
   }
 }

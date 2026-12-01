@@ -6,6 +6,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../paifu/mortal_review.dart';
+import '../../paifu/mortal_sentence.dart';
 import '../../paifu/paifu.dart';
 import '../../paifu/paifu_review.dart';
 import '../../paifu/review_sentence.dart';
@@ -37,6 +39,19 @@ class PaifuReviewSummary extends StatelessWidget {
   /// 질문 칩을 눌렀을 때: 그 글(복기 화면의 질문 창에서 답한다). null 이면(키 없는 빌드) 칩 줄을 그리지 않는다.
   final ValueChanged<String>? onAsk;
 
+  /// Mortal 등급 상태(설계서 docs/mortal_review_design_1201.md 11절 4). off 면 지금 화면 그대로.
+  /// ready 이고 [review] 에 Mortal 결과가 붙어 있으면 등급 표 · 배울 장면 · 남의 버림 판단을 Mortal 로.
+  final MortalLoadStatus mortal;
+
+  /// fallback 의 까닭 한 줄.
+  final String? mortalWhy;
+
+  /// fallback 에서 다시 불러오기(나아질 수 있는 실패일 때만).
+  final VoidCallback? onMortalRetry;
+
+  /// 자리 이름(남의 버림 판단 줄). null 이면 "N번 자리".
+  final String Function(int seat)? seatLabel;
+
   const PaifuReviewSummary({
     super.key,
     required this.paifu,
@@ -48,6 +63,10 @@ class PaifuReviewSummary extends StatelessWidget {
     required this.onLesson,
     this.questions = const [],
     this.onAsk,
+    this.mortal = MortalLoadStatus.off,
+    this.mortalWhy,
+    this.onMortalRetry,
+    this.seatLabel,
   });
 
   @override
@@ -58,11 +77,13 @@ class PaifuReviewSummary extends StatelessWidget {
     final pct = r.efficiencyPct;
     final muted = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
     final head = paifu.title.isNotEmpty ? paifu.title : paifu.round;
-    final lessons = r.lessons();
+    final useMortal = mortal == MortalLoadStatus.ready && r.mortalUsable;
+    final mg = useMortal ? r.mortal : null;
+    final lessons = r.shownLessons();
     final ask = onAsk;
 
     Widget gradeRow(ReviewGrade g) {
-      final n = r.gradeCount(g);
+      final n = r.shownGradeCount(g);
       final row = Padding(
         padding: const EdgeInsets.symmetric(vertical: 3),
         child: Row(
@@ -121,12 +142,17 @@ class PaifuReviewSummary extends StatelessWidget {
                 style: theme.textTheme.bodyMedium,
               ),
               Text('유효패 수만 본 값입니다. 수비와 점수 판단은 들어 있지 않습니다.', style: theme.textTheme.bodyMedium),
-              Text(
-                '등급 기준(최선보다 유효패가 ${thresholds.goodPct}% 이하로 적으면 좋음, '
-                '${thresholds.inaccuracyPct}% 이하면 부정확, 그보다 많으면 실수)은 임시 기준입니다.',
-                key: const ValueKey('paifu-summary-threshold'),
-                style: muted,
-              ),
+              if (mg == null)
+                Text(
+                  '등급 기준(최선보다 유효패가 ${thresholds.goodPct}% 이하로 적으면 좋음, '
+                  '${thresholds.inaccuracyPct}% 이하면 부정확, 그보다 많으면 실수)은 임시 기준입니다.',
+                  key: const ValueKey('paifu-summary-threshold'),
+                  style: muted,
+                ),
+              if (mortal != MortalLoadStatus.off) ...[
+                const SizedBox(height: 8),
+                _MortalSourceBlock(mortal: mortal, game: mg, why: mortalWhy, onRetry: onMortalRetry),
+              ],
               const Divider(height: 24),
               for (final g in ReviewGrade.values) gradeRow(g),
               const Divider(height: 24),
@@ -136,8 +162,10 @@ class PaifuReviewSummary extends StatelessWidget {
                   SizedBox(width: 72, child: Text('평가 안 함', style: muted)),
                   Expanded(
                     child: Text(
-                      '리치 중 ${r.forcedCount} · 수비 ${r.defenseCount} · '
-                      '화료 형태 ${r.completeCount} · 손패 모름 ${r.handUnknownCount}',
+                      mg != null
+                          ? '리치 중 ${mg.forcedCount} · 짐작 손패 ${mg.guessedCount} · $ruleViolationText ${mg.ruleViolationCount}'
+                          : '리치 중 ${r.forcedCount} · 수비 ${r.defenseCount} · '
+                              '화료 형태 ${r.completeCount} · 손패 모름 ${r.handUnknownCount}',
                       key: const ValueKey('paifu-summary-skip'),
                       style: muted,
                     ),
@@ -148,7 +176,7 @@ class PaifuReviewSummary extends StatelessWidget {
               Text('배울 장면', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
               if (lessons.isEmpty)
-                Text('이 판은 유효패 수에서 지적할 곳이 없습니다',
+                Text(mg != null ? '이 판은 Mortal 이 지적한 버림이 없습니다' : '이 판은 유효패 수에서 지적할 곳이 없습니다',
                     key: const ValueKey('paifu-summary-nolesson'), style: theme.textTheme.bodyMedium)
               else
                 for (final (i, t) in lessons.indexed)
@@ -159,18 +187,47 @@ class PaifuReviewSummary extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Row(
                         children: [
-                          ReviewGradeIcon(t.grade!, size: 22),
+                          ReviewGradeIcon((t.shownGrade ?? t.grade)!, size: 22),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text('${t.turn}순 ${tileText(t.discard)} 버림',
                                 maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyLarge),
                           ),
-                          Text(lessonLossText(t), style: theme.textTheme.bodyMedium),
+                          Text(mg != null && t.mortal != null ? mortalLessonText(t) : lessonLossText(t),
+                              style: theme.textTheme.bodyMedium),
                           const Icon(Icons.chevron_right),
                         ],
                       ),
                     ),
                   ),
+              if (mg != null && mg.callDiffs.isNotEmpty) ...[
+                const Divider(height: 24),
+                Text('울기 · 론 판단', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                Text('남의 버림에 Mortal 과 다르게 응답한 곳(넘겨야 했는데 울었다 · 울어야 했는데 넘겼다)', style: muted),
+                for (final (i, m) in mg.callDiffs.indexed)
+                  InkWell(
+                    key: ValueKey('paifu-summary-call-$i'),
+                    onTap: () => onLesson(m.eventIndex + 1),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Row(
+                        children: [
+                          if (m.shownGrade != null)
+                            ReviewGradeIcon(m.shownGrade!, size: 22)
+                          else
+                            Icon(Icons.gavel, size: 22, color: scheme.error),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(_callLine(m),
+                                maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyLarge),
+                          ),
+                          Text('$mortalSourceLabel ${mortalActionText(m.decision.best)}', style: theme.textTheme.bodyMedium),
+                          const Icon(Icons.chevron_right),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
               if (ask != null && questions.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Column(
@@ -214,6 +271,61 @@ class PaifuReviewSummary extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// "남 플레이어 2 · 5통 → 넘김"(규칙 위반이면 "… → 화료 · 규칙 위반").
+  String _callLine(MortalMove m) {
+    final e = m.eventIndex >= 0 && m.eventIndex < paifu.events.length ? paifu.events[m.eventIndex] : null;
+    final tile = e?.tile ?? (e != null && e.callTiles.isNotEmpty ? e.callTiles.first : null);
+    final who = (seatLabel ?? (s) => '${s + 1}번 자리')(m.seat);
+    final rv = m.grade == MortalGrade.ruleViolation ? ' · 규칙 위반' : '';
+    return '$who · ${tile == null ? '' : tileText(tile)} → ${mortalActionText(m.decision.actual)}$rv';
+  }
+}
+
+/// 요약 화면의 등급 출처 칸: Mortal 이면 출처 · 규칙 · 센 결정 수, 받는 중이면 한 줄, 못 쓰면 까닭 + 다시 불러오기.
+class _MortalSourceBlock extends StatelessWidget {
+  final MortalLoadStatus mortal;
+  final MortalGame? game;
+  final String? why;
+  final VoidCallback? onRetry;
+  const _MortalSourceBlock({required this.mortal, required this.game, required this.why, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final g = game;
+    final List<Widget> children;
+    if (g != null) {
+      children = [
+        Text('등급: Mortal-S42(딥러닝 마작 AI) · 근거 숫자: 계산 엔진', style: theme.textTheme.bodyMedium),
+        Text('결정 ${g.moves.length}번 가운데 ${g.countedTotal}번을 셌습니다(남의 버림에 대한 넘김 · 울기 포함).',
+            key: const ValueKey('paifu-summary-mortal-count'), style: muted),
+        Text(mortalRuleText(g.response.gradeRule), key: const ValueKey('paifu-summary-mortal-rule'), style: muted),
+      ];
+    } else if (mortal == MortalLoadStatus.loading) {
+      children = [Text('Mortal 등급 불러오는 중… 지금은 계산 엔진 등급입니다.', style: muted)];
+    } else {
+      children = [
+        Text('등급: 계산 엔진${why == null ? '' : ' — $why'}', style: muted),
+        if (onRetry != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const ValueKey('paifu-summary-mortal-retry'),
+              icon: const Icon(Icons.refresh, size: 18),
+              label: const Text('Mortal 다시 불러오기'),
+              onPressed: onRetry,
+            ),
+          ),
+      ];
+    }
+    return Column(
+      key: ValueKey('paifu-summary-mortal-${mortal.name}'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
     );
   }
 }

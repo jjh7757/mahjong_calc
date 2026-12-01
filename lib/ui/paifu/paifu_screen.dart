@@ -10,6 +10,7 @@ import '../../engine/tile.dart';
 import '../../paifu/agent_facts.dart';
 import '../../paifu/hand_restore/restore_ui.dart';
 import '../../paifu/hand_restore/restorer.dart';
+import '../../paifu/mortal_sentence.dart';
 import '../../paifu/paifu.dart';
 import '../../paifu/paifu_review.dart';
 import '../../paifu/paifu_score.dart';
@@ -17,6 +18,7 @@ import '../../paifu/paifu_store.dart';
 import '../../paifu/review_chat.dart';
 import '../../paifu/review_sentence.dart';
 import '../../paifu/start_hand.dart';
+import '../../services/mortal_review_client.dart';
 import '../../services/review_ask_client.dart';
 import '../kiosk.dart';
 import '../result_screen.dart';
@@ -123,6 +125,11 @@ class PaifuScreen extends StatefulWidget {
   /// 복기 질문 창이 서버에 묻는 함수. null(기본)이면 화면이 [ReviewAskClient] 하나를 만들어 쓴다 — 그때 "키 있음" 은
   /// [ReviewConfig.isConfigured]. 시험에서 가짜를 넣으면 키가 있는 것으로 본다.
   final ReviewAsker? asker;
+
+  /// Mortal 등급(판독 서버 `POST /v2/review/mortal`)을 받는 함수. null(기본)이면 서버 키가 있는 빌드에서만
+  /// [MortalReviewService] 하나를 만들어 쓰고, 키가 없으면 Mortal 을 부르지 않는다(지금과 같은 엔진 등급).
+  /// 시험에서 가짜를 넣는다.
+  final MortalReviewer? mortalReview;
   const PaifuScreen({
     super.key,
     required this.paifu,
@@ -130,6 +137,7 @@ class PaifuScreen extends StatefulWidget {
     this.gameId,
     this.restoreSetup = const HandRestoreSetup(),
     this.asker,
+    this.mortalReview,
   });
 
   @override
@@ -161,6 +169,34 @@ class _PaifuScreenState extends State<PaifuScreen> {
   late PaifuReviewIndex _review = PaifuReviewIndex.of(_p);
   EngineReviewStatus _engine = EngineReviewStatus.off;
   Timer? _engineTimer;
+
+  // ── Mortal 등급(설계서 docs/mortal_review_design_1201.md 11절) ──
+
+  /// 서버 상태. off 면(키 없음 · 서버에 기능 없음) 화면은 지금과 같다.
+  MortalLoadStatus _mortal = MortalLoadStatus.off;
+
+  /// 받은 결과(ok 가 아니어도 상태 · 까닭을 들고 있다). 리뷰에 붙일 때 쓴다.
+  MortalGame? _mortalGame;
+
+  /// 대체(엔진 등급) 까닭 한 줄과 다시 불러오기로 나아질 수 있는지.
+  String? _mortalWhy;
+  bool _mortalRetry = false;
+
+  /// [PaifuScreen.mortalReview] 가 없을 때 쓰는 서비스(dispose 에서 닫음).
+  MortalReviewService? _mortalService;
+
+  MortalReviewer? get _mortalReviewer {
+    final w = widget.mortalReview;
+    if (w != null) return w;
+    if (!ReviewConfig.isConfigured) return null;
+    return (_mortalService ??= MortalReviewService(MortalReviewClient())).review;
+  }
+
+  /// 리뷰 [r] 에 받은 Mortal 결과를 붙여 걸음 색인으로. Mortal 결과가 없으면 지금과 같다.
+  PaifuReviewIndex _indexOf(PaifuReview r) {
+    final g = _mortalGame;
+    return PaifuReviewIndex.fromReview(g == null ? r : attachMortal(r, g));
+  }
 
   // ── 복기 화면(설계서 3-1 ~ 3-9) ──
 
@@ -229,6 +265,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
     _loadRules();
     _loadStartHand();
     _startEngineReview();
+    _startMortal();
     _loadRestoreState();
   }
 
@@ -326,6 +363,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
     _paifu = p;
     _step = _step.clamp(0, _last);
     _score = scoreOf(_p, rules: _rules);
+    _mortalGame = null;
     _review = PaifuReviewIndex.of(_p);
     _engine = EngineReviewStatus.off;
     _startHand = const [];
@@ -342,6 +380,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
     _factsFor = null;
     _ask.clear();
     _startEngineReview();
+    _startMortal();
     _loadStartHand();
   }
 
@@ -422,7 +461,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
       // 그새 패보가 바뀌었으면(손패 복원 · 되돌리기) 옛 판의 결과는 버린다.
       if (!mounted || !identical(p, _p)) return;
       setState(() {
-        _review = PaifuReviewIndex.fromReview(r);
+        _review = _indexOf(r);
         _engine = EngineReviewStatus.ready;
       });
     } catch (_) {
@@ -430,6 +469,64 @@ class _PaifuScreenState extends State<PaifuScreen> {
     }
     // 계산을 기다리던 질문을 보낸다(ready 면 수비 칸이 든 새 리뷰로).
     if (mounted && identical(p, _p)) _ask.engineSettled();
+  }
+
+  /// Mortal 등급을 서버에서 받는다(같은 패보면 서비스가 메모리에 둔 결과). 키가 없거나 손패가 없는 판이면 부르지 않는다.
+  /// 받으면 리뷰에 붙이고, 못 쓰면(도라 모름 · 지원 안 함 · 오류) 엔진 등급 그대로에 까닭만 남긴다. 화면을 떠났거나 패보가
+  /// 바뀌었으면 결과를 버린다.
+  void _startMortal() {
+    final run = _mortalReviewer;
+    _mortalWhy = null;
+    _mortalRetry = false;
+    if (run == null || !_p.hasHeroHands) {
+      _mortal = MortalLoadStatus.off;
+      return;
+    }
+    _mortal = MortalLoadStatus.loading;
+    final p = _p;
+    run(p).then((g) {
+      if (!mounted || !identical(p, _p)) return;
+      setState(() {
+        _mortalGame = g;
+        _mortal = g.usable ? MortalLoadStatus.ready : MortalLoadStatus.fallback;
+        if (!g.usable) _mortalWhy = mortalFallbackText(g);
+        _review = _indexOf(_review.review);
+      });
+    }, onError: (Object e) {
+      if (!mounted || !identical(p, _p)) return;
+      setState(() {
+        // 키가 없거나 서버에 기능이 없으면(운영 배포 전) 조용히 지금 화면 그대로.
+        if (e is MortalReviewException &&
+            (e.kind == MortalReviewError.notConfigured || e.kind == MortalReviewError.notFound)) {
+          _mortal = MortalLoadStatus.off;
+          return;
+        }
+        _mortal = MortalLoadStatus.fallback;
+        _mortalWhy = e is MortalReviewException ? e.message : 'Mortal 등급을 받지 못했습니다.';
+        _mortalRetry = e is! MortalReviewException || e.retryable;
+      });
+    });
+  }
+
+  void _retryMortal() => setState(_startMortal);
+
+  /// 말풍선의 등급 출처 표시. Mortal 을 안 쓰는 빌드(off)는 null — 지금과 같다.
+  String? _mortalSource(TurnReview? t) => switch (_mortal) {
+        MortalLoadStatus.off => null,
+        MortalLoadStatus.loading => '$mortalSourceLabel…',
+        MortalLoadStatus.ready => t?.mortal != null ? mortalSourceLabel : engineSourceLabel,
+        MortalLoadStatus.fallback => engineSourceLabel,
+      };
+
+  VoidCallback? get _mortalOnSource => _mortal == MortalLoadStatus.fallback && _mortalRetry ? _retryMortal : null;
+
+  /// Mortal 남의 버림 · 쯔모 화료 결정 말풍선의 제목.
+  String _mortalMoveTitle(MortalMove m) {
+    final e = m.eventIndex >= 0 && m.eventIndex < _p.events.length ? _p.events[m.eventIndex] : null;
+    final tile = e?.tile ?? (e != null && e.callTiles.isNotEmpty ? e.callTiles.first : null);
+    final name = tile == null ? '패' : _tileName(tile);
+    if (m.kind == MortalMoveKind.end) return mortalEndTitle(m, tile: name);
+    return mortalCallTitle(m, who: e == null ? '' : _seatLabel(e.seat), tile: name);
   }
 
   /// 시작 손패(사람이 넣음)와 그것으로 헤아린 매 순 손패. 판 중 손패가 이미 적힌 패보에는 쓰지 않는다.
@@ -536,6 +633,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
     _ask.inputFocus.removeListener(_askFocusChanged);
     _ask.dispose(); // 오던 답은 버린다
     _askClient?.close();
+    _mortalService?.close();
     _keysFocus.dispose();
     super.dispose();
   }
@@ -653,6 +751,10 @@ class _PaifuScreenState extends State<PaifuScreen> {
           setState(() => _view = PaifuView.review);
           _go(step);
         },
+        mortal: _mortal,
+        mortalWhy: _mortalWhy,
+        onMortalRetry: _mortal == MortalLoadStatus.fallback && _mortalRetry ? _retryMortal : null,
+        seatLabel: _seatLabel,
       );
     } else {
       // 방향키 · space. 질문 창 입력 줄에 글을 쓰는 중이면 행동을 끄고(_ReviewKeyAction.isEnabled) 키를 흘려보내
@@ -843,20 +945,23 @@ class _PaifuScreenState extends State<PaifuScreen> {
     final w = _winds[_p.windOf(e.seat)];
     switch (e.type) {
       case PaifuEventType.draw:
-        return StripEntry(e.tile == null ? '뽑기' : '뽑기 ${_tileName(e.tile!)}');
+        return StripEntry(e.tile == null ? '뽑기' : '뽑기 ${_tileName(e.tile!)}',
+            grade: _review.mortalByStep[s.step]?.shownGrade);
       case PaifuEventType.discard:
         if (e.seat == _p.hero) {
           final t = _review.byStep[s.step];
           return StripEntry(
-            '${t?.turn ?? ''}·${_tileName(e.tile!)}',
+            '${t?.turn ?? ''}·${_tileName(e.tile!)}${t == null ? '' : mortalStripNote(t)}',
             mine: true,
-            grade: t != null && t.status == ReviewStatus.graded ? t.grade : null,
+            grade: t?.shownGrade,
           );
         }
-        return StripEntry('$w ${_tileName(e.tile!)}${e.riichi ? ' 리치' : ''}');
+        // Mortal: 이 버림에 대한 내 응답(넘김 · 울기)이 최선과 달랐으면 그 등급.
+        return StripEntry('$w ${_tileName(e.tile!)}${e.riichi ? ' 리치' : ''}',
+            grade: _review.mortalByStep[s.step]?.shownGrade);
       case PaifuEventType.call:
         final kind = switch (e.callKind) { 'chi' => '치', 'pon' => '퐁', 'call' => '울기', _ => '깡' };
-        return StripEntry('$w $kind');
+        return StripEntry('$w $kind', grade: _review.mortalByStep[s.step]?.shownGrade);
     }
   }
 
@@ -876,7 +981,11 @@ class _PaifuScreenState extends State<PaifuScreen> {
       );
     }
     final t = _review.byStep[_step];
-    if (t != null) return ReviewBubble.turn(t, step: _step);
+    if (t != null) return ReviewBubble.turn(t, step: _step, source: _mortalSource(t), onSource: _mortalOnSource);
+    final mv = _review.mortalByStep[_step];
+    if (mv != null) {
+      return ReviewBubble.mortalMove(mv, step: _step, title: _mortalMoveTitle(mv), source: mortalSourceLabel);
+    }
     return ReviewBubble.plain(_describe(state), step: _step);
   }
 
@@ -902,6 +1011,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (_showCandidates) ReviewCandidates(t),
+          if (_showCandidates && t?.mortal != null) ...[const Divider(height: 16), MortalCandidates(t)],
           if (_showCandidates && _showEngine) const Divider(height: 16),
           if (_showEngine) EngineReviewFold(turn: t, engine: _engine, seatLabel: _seatLabel),
         ],
@@ -1005,7 +1115,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
       paifu: _p,
       state: state,
       heroView: _infer?.viewAt(_p, state.step),
-      lastGrade: t != null && t.status == ReviewStatus.graded ? t.grade : null,
+      lastGrade: t?.shownGrade,
       before: before,
       bars: before == null ? null : handBars(t!),
       selectedBar: _barTile,

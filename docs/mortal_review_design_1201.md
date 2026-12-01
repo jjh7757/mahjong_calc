@@ -94,3 +94,15 @@
 5. **같은 답 대조(합격 기준, 재기 전에 정함):** 1단계 22판(21 변환)을 서버 코드 경로로 돌려 `experiments/paifu_review/mortal_onnx/games/*.json` 과 hero 결정 수 · 1위 · 등급이 **100% 같음**, 후리텐 1건은 `rule_violation`, r20 은 거절.
 6. **ARM 측정(참고값):** GitHub Actions `ubuntu-24.04-arm` 에서 이미지를 빌드하고 컨테이너를 `--cpus 2 --memory 2g` 로 띄워 22판 리뷰 시간(중앙 / p90 / 최대) · 컨테이너 메모리 증가를 잰다. 기준(6절): 한 판 중앙 ≤ 10초, 증가 ≤ 400MB. 운영 t4g.small 과 CPU 가 달라 참고값 — 운영 확인은 4단계. 이 측정용 workflow 는 `workflow_dispatch` 전용(배포 안 함). Actions 에서 돌리려면 브랜치를 공개 저장소에 push 해야 하므로, 구현자는 workflow 파일과 측정 스크립트까지만 만들고 push · 실행은 세션이 사용자에게 물은 뒤 한다.
 7. **하지 않는 것:** master push · 운영 배포 · 앱 코드(3단계) · Claude API.
+
+## 11. 3단계 명세 — 앱 연결(12-01 밤, 사용자 "3단계 시작")
+
+2단계 결과: 서버 라우트 `POST /v2/review/mortal`(브랜치 `feat/mortal-review`, 운영 배포 전) — 같은 답 371/371, ARM 한 판 0.45초(metrics 16-19 · 16-20). 앱은 이 라우트를 불러 복기 화면에 **Mortal 등급 + 엔진 근거**(8-2)를 보인다.
+
+1. **클라이언트 `lib/services/mortal_review_client.dart`:** `review_ask_client.dart` 와 같은 꼴(웹 빌드 · `dart run` 둘 다 — `dart:io` · Flutter 안 씀, `ReviewConfig` 의 주소 · 키 그대로). 본문 `{"tenhou6": <tenhou6_export 출력>, "hero": <heroIndex>}`(남 쯔모기리 모름은 tedashi 가정 — 1 · 2단계와 같음). 시간 제한 · 오류 종류(설정 없음 · 네트워크 · 시간 초과 · 401 · 413 · 422 · 429(Retry-After) · 503 · 잘못된 답) · 응답 파싱(`status` ok / dora_unknown / unsupported, 결정 목록, `counts`, `grade_rule`, `onnx_sha256`).
+2. **결정 ↔ 패보 사건 짝짓기(핵심):** 서버 결정(`n` · `trigger` 예 `tsumo:1:8p` · `dahai:0:5p`, `actual`)을 패보 사건에 하나씩 붙인다. hero 뽑기 뒤 결정 → 그 차례의 `TurnReview`(버림 · 리치 · 안깡 · 가깡 · 쯔모 화료), 남의 버림에 대한 결정 → 그 버림 사건(넘김 · 치 · 퐁 · 대명깡 · 론). `tenhou6_export` 가 녹화 전 순을 쯔모기리로 지어 채운 차례(`guessed`)도 표시. **21판(assets/paifu · paifu_h3, r20 빼고) 에서 hero 결정이 모두 짝지어지고(못 짝지은 0), 실제 수가 패보 사건과 같은지** 를 시험으로 지킨다 — 서버 응답은 녹음해 둔 파일(test/fixtures)로, 시험은 네트워크를 안 쓴다.
+3. **자료형:** `TurnReview` 에 nullable `mortal`(등급 · 최선 · 실제 · top · Δ · p · `forced` · `rule_violation`), `PaifuReview` 에 남의 버림 결정 목록 + 서버 상태 · 판 등급 셈. Mortal 이 없을 때(서버 안 닿음 · 설정 없음 · dora_unknown · unsupported) 는 지금과 똑같이 동작(엔진 등급) — 기존 시험이 그대로 통과해야 한다.
+4. **화면(`lib/ui/paifu/review_view.dart` · `review_summary_view.dart`):** 등급 배지 · "최선의 수" 는 Mortal 값을 쓰고 출처 표시(예 "Mortal" / 대체 때 "엔진"), 근거 줄은 지금 엔진 숫자(유효패 · 속도 · 위험) 그대로. `rule_violation` 차례는 "규칙 위반(후리텐 론 등)" 으로, 등급 셈에서 뺀다. 남의 버림 결정은 Mortal 최선과 실제가 다를 때만 목록에 보인다(넘겨야 했는데 울었다 / 울어야 했는데 넘겼다). 불러오는 중 · 실패 · 다시 불러오기 표시. 결과는 같은 패보(tenhou6 해시)면 메모리에 두어 다시 열 때 서버를 또 부르지 않는다.
+5. **개발 확인 도구 `tool/mortal_review_try.dart`:** `dart run tool/mortal_review_try.dart <주소> <키 파일> [패보…]` — 실제 서버(노트북에서 띄운 2단계 worktree 서버)로 보내 짝짓기 · 등급 셈을 찍는다. 21판 전부 돌려 못 짝지은 결정 0 을 확인.
+6. **하지 않는 것:** 서버 코드 수정(필요하면 보고만), 운영 배포, 기기 설치(`flutter install` · `flutter drive` 금지), 다른 세션의 커밋 안 된 파일(`lib/paifu/agent_facts.dart` · `review_chat.dart` · `tenpai_value.dart`, `test/push_fold_test.dart` · `review_chat_test.dart` · `agent_facts_test.dart` · `agent_value_test.dart`) 수정, 커밋(세션이 고른 파일만 커밋한다), Claude API.
+7. **합격(재기 전에 정함):** analyze 0 · 전체 test 통과(기존 + 새 시험), 21판 짝짓기 못 짝지은 hero 결정 0 · 실제 수 일치 100%, 실제 서버 왕복으로도 같음, 대체(서버 없음) 때 화면이 지금과 같음.
