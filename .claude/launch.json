@@ -2782,6 +2782,17 @@
       ],
       "port": 8793,
       "autoPort": false
+    },
+    {
+      "name": "mortal-review-dev",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-X",
+        "utf8",
+        "C:\\Users\\jjh7757\\AppData\\Local\\Temp\\claude\\a10a5a4bd0f0181b\\572bcac1-92ad-48f5-9b99-8807016d5103\\scratchpad\\mortal_dev_launch.py"
+      ],
+      "port": 8794,
+      "autoPort": false
     }
   ]
 }
