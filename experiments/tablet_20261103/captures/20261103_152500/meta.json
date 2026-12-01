@@ -1,0 +1,119 @@
+{
+ "time": "2026-11-03T15:25:05.015922",
+ "capture_long_side_px": null,
+ "setup": {
+  "source": "gallery",
+  "remote_url": null,
+  "zoom": null,
+  "height_cm": null,
+  "tracking": true,
+  "rectify": false,
+  "tracked_riichi": [],
+  "tracked_double_riichi": [],
+  "tracked_ippatsu": [],
+  "tracked_discard": null,
+  "tracked_dora": null,
+  "preview_long_side": null
+ },
+ "game": {
+  "round": "동1국",
+  "names": [
+   "플레이어 1",
+   "플레이어 2",
+   "플레이어 3",
+   "플레이어 4"
+  ],
+  "bottom_seat": 0,
+  "dealer": 0,
+  "honba": 0,
+  "riichi_seats": []
+ },
+ "winner_side": "bottom",
+ "timings_ms": {
+  "shrink": 132,
+  "analyze": 286,
+  "crop": 57,
+  "read": 3989,
+  "pick": 0
+ },
+ "layout_mode": "grid",
+ "tracked_mode": {},
+ "call_ms": {
+  "local_dora": 2540,
+  "seat_bottom": 2888,
+  "last3": 3988
+ },
+ "server_timing": {},
+ "local_shadow": {},
+ "fixed_analysis": {
+  "felt_iou": 1.0,
+  "moved": false,
+  "face_up": [
+   "bottom"
+  ],
+  "dora_box": null,
+  "hand_colors": {
+   "bottom": {
+    "back": 0.0,
+    "white": 0.424
+   },
+   "right": {
+    "back": 0.007,
+    "white": 0.148
+   },
+   "top": {
+    "back": 0.013,
+    "white": 0.095
+   },
+   "left": {
+    "back": 0.046,
+    "white": 0.26
+   }
+  },
+  "tile_patterns": {
+   "bottom": 1993,
+   "right": 212,
+   "top": 10,
+   "left": 312
+  }
+ },
+ "warnings": [
+  "장수로 보면 울기인 묶음(9p 7p 7p)의 모양이 맞지 않습니다. 판독을 고쳐 주세요"
+ ],
+ "error": null,
+ "merge": {
+  "winner": 0,
+  "is_tsumo": true,
+  "loser": null,
+  "closed": [
+   "9p",
+   "9p",
+   "9p",
+   "9p",
+   "5z",
+   "9p",
+   "9p",
+   "9p",
+   "9p",
+   "4p"
+  ],
+  "win_tile": "4p",
+  "melds": [],
+  "red_count": 0,
+  "hand_valid": false,
+  "uncertain": [],
+  "flags": [
+   "winTileAssumed: 화료패를 따로 찾지 못해 손패 마지막 장으로 봤습니다",
+   "tileCountMismatch: 손패가 14장이어야 하는데 10장 읽혔습니다"
+  ],
+  "riichi": false,
+  "double_riichi": false,
+  "ippatsu": false,
+  "riichi_seats_photo": [
+   1,
+   2
+  ],
+  "dora_indicators": [],
+  "ura_indicators": []
+ }
+}

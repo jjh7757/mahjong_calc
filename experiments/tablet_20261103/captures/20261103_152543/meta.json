@@ -1,0 +1,119 @@
+{
+ "time": "2026-11-03T15:25:50.107120",
+ "capture_long_side_px": null,
+ "setup": {
+  "source": "gallery",
+  "remote_url": null,
+  "zoom": null,
+  "height_cm": null,
+  "tracking": true,
+  "rectify": false,
+  "tracked_riichi": [],
+  "tracked_double_riichi": [],
+  "tracked_ippatsu": [],
+  "tracked_discard": null,
+  "tracked_dora": null,
+  "preview_long_side": null
+ },
+ "game": {
+  "round": "동1국",
+  "names": [
+   "플레이어 1",
+   "플레이어 2",
+   "플레이어 3",
+   "플레이어 4"
+  ],
+  "bottom_seat": 0,
+  "dealer": 0,
+  "honba": 0,
+  "riichi_seats": []
+ },
+ "winner_side": "right",
+ "timings_ms": {
+  "shrink": 750,
+  "analyze": 286,
+  "crop": 883,
+  "read": 4257,
+  "pick": 0
+ },
+ "layout_mode": "grid",
+ "tracked_mode": {},
+ "call_ms": {
+  "seat_right": 2846,
+  "local_dora": 3563,
+  "last3": 4257
+ },
+ "server_timing": {},
+ "local_shadow": {},
+ "fixed_analysis": {
+  "felt_iou": 1.0,
+  "moved": false,
+  "face_up": [
+   "right"
+  ],
+  "dora_box": null,
+  "hand_colors": {
+   "bottom": {
+    "back": 0.018,
+    "white": 0.376
+   },
+   "right": {
+    "back": 0.0,
+    "white": 0.146
+   },
+   "top": {
+    "back": 0.015,
+    "white": 0.145
+   },
+   "left": {
+    "back": 0.033,
+    "white": 0.238
+   }
+  },
+  "tile_patterns": {
+   "bottom": 0,
+   "right": 1453,
+   "top": 131,
+   "left": 305
+  }
+ },
+ "warnings": [],
+ "error": null,
+ "merge": {
+  "winner": 1,
+  "is_tsumo": false,
+  "loser": 2,
+  "closed": [
+   "7z",
+   "1m",
+   "1m",
+   "1m",
+   "9s",
+   "9s",
+   "9s",
+   "9p",
+   "9p",
+   "9p",
+   "7z"
+  ],
+  "win_tile": "7z",
+  "melds": [
+   "[6z 6z 6z]"
+  ],
+  "red_count": 0,
+  "hand_valid": true,
+  "uncertain": [],
+  "flags": [
+   "winFromDiscard: 손패가 10장이라 위(플레이어 3) 강 끝 중 로 론으로 봤습니다"
+  ],
+  "riichi": false,
+  "double_riichi": false,
+  "ippatsu": false,
+  "riichi_seats_photo": [
+   0,
+   3
+  ],
+  "dora_indicators": [],
+  "ura_indicators": []
+ }
+}

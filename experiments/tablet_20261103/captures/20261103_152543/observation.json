@@ -1,0 +1,90 @@
+{
+ "players": {
+  "bottom": {
+   "hand": {
+    "face_up": false,
+    "tiles": [],
+    "separate_tile": null
+   },
+   "melds": [],
+   "river": [
+    {
+     "tile": "6s",
+     "sideways": false,
+     "conf": 0.957
+    }
+   ],
+   "riichi_stick": true
+  },
+  "right": {
+   "hand": {
+    "face_up": true,
+    "tiles": [
+     "7z",
+     "1m",
+     "1m",
+     "1m",
+     "9s",
+     "9s",
+     "9s",
+     "9p",
+     "9p",
+     "9p"
+    ],
+    "separate_tile": null
+   },
+   "melds": [
+    {
+     "tiles": [
+      "6z",
+      "6z",
+      "6z"
+     ],
+     "sideways": [],
+     "face_down": [],
+     "conf": 0.9
+    }
+   ],
+   "river": null,
+   "riichi_stick": false
+  },
+  "top": {
+   "hand": {
+    "face_up": false,
+    "tiles": [],
+    "separate_tile": null
+   },
+   "melds": [],
+   "river": [
+    {
+     "tile": "7z",
+     "sideways": false,
+     "conf": 0.959
+    }
+   ],
+   "riichi_stick": false
+  },
+  "left": {
+   "hand": {
+    "face_up": false,
+    "tiles": [],
+    "separate_tile": null
+   },
+   "melds": [],
+   "river": [
+    {
+     "tile": "3s",
+     "sideways": false,
+     "conf": 0.985
+    }
+   ],
+   "riichi_stick": true
+  }
+ },
+ "dora_indicators": [],
+ "hand_side_indicators": [],
+ "usage": {
+  "seat_right": {},
+  "last3": {}
+ }
+}

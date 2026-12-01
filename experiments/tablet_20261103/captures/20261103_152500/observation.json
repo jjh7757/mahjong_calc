@@ -1,0 +1,79 @@
+{
+ "players": {
+  "bottom": {
+   "hand": {
+    "face_up": true,
+    "tiles": [
+     "9p",
+     "9p",
+     "9p",
+     "9p",
+     "5z",
+     "9p",
+     "9p",
+     "9p",
+     "9p",
+     "4p"
+    ],
+    "separate_tile": null
+   },
+   "melds": [],
+   "river": null,
+   "riichi_stick": false
+  },
+  "right": {
+   "hand": {
+    "face_up": false,
+    "tiles": [],
+    "separate_tile": null
+   },
+   "melds": [],
+   "river": [
+    {
+     "tile": "3p",
+     "sideways": false,
+     "conf": 0.142
+    }
+   ],
+   "riichi_stick": true
+  },
+  "top": {
+   "hand": {
+    "face_up": false,
+    "tiles": [],
+    "separate_tile": null
+   },
+   "melds": [],
+   "river": [
+    {
+     "tile": "5z",
+     "sideways": false,
+     "conf": 0.203
+    }
+   ],
+   "riichi_stick": true
+  },
+  "left": {
+   "hand": {
+    "face_up": false,
+    "tiles": [],
+    "separate_tile": null
+   },
+   "melds": [],
+   "river": [
+    {
+     "tile": "9p",
+     "sideways": false,
+     "conf": 0.108
+    }
+   ],
+   "riichi_stick": false
+  }
+ },
+ "dora_indicators": [],
+ "hand_side_indicators": [],
+ "usage": {
+  "seat_bottom": {},
+  "last3": {}
+ }
+}

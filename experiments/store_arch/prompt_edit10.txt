@@ -1,0 +1,10 @@
+Edit this image. Keep everything else exactly the same (tables, chairs, floor moldings, TV, phone, cloud, top-left inset, style). Make only these changes:
+
+1) Bottom-left circular inset: redraw it as a close-up of a small PoE-powered switch mounted under the tabletop. Exactly ONE blue uplink cable comes in from below, with a small lightning-bolt + data-arrows icon next to it meaning "power and data in one cable". Five thin blue cables go out of the switch upward to the cameras. There is NO power adapter, NO black power cord and NO wall plug anywhere in this inset.
+   Change the label under this inset to exactly: "랜선으로 전원 받는 탁 스위치"
+
+2) On the counter: the large black switch is the PoE++ central switch. Add its single black power cord going from the back of this switch down behind the counter to a white wall outlet on the wall behind the counter (small, visible). Add a small label next to this switch with exactly: "PoE++ 중앙 스위치"
+
+3) Under the four mahjong tables there must be no power adapters and no extra power cords for the switches — only the one blue uplink per table.
+
+Do not add any other text.

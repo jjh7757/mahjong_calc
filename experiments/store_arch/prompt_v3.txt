@@ -1,0 +1,20 @@
+STRICT REQUIREMENTS:
+1) The room contains EXACTLY FOUR mahjong tables in a 2 x 2 grid: table 1 back-left, table 2 back-right, table 3 front-left, table 4 front-right. The room is wide enough that all four tables and their chairs are fully visible with walkways between them. Count them: 1, 2, 3, 4. Do not draw three tables.
+2) Every floor cable is completely hidden inside a light-gray flat floor molding — no bare blue cable on the floor (blue cable only inside the circular insets).
+3) On each table the four small rim cameras (one at the middle of each side of the raised rim) must be clearly visible as small black dots with a tiny lens.
+
+Isometric 3D cutaway illustration of a small Japanese-style mahjong parlor, clean realistic product-render style, soft studio lighting, 16:9. Light gray floor tiles, beige walls, a few potted plants.
+
+Exactly four automatic mahjong tables arranged 2x2, each with dark charcoal body, green felt top, a round center dice/shuffle panel, and four black chairs. Mahjong tiles are on the felt: each player's 13 hand tiles stand upright near the table edge facing that player.
+
+CAMERAS (important): on every table, four tiny black cameras are flush-mounted into the inner vertical wall of the raised table rim, one at the middle of each of the four sides, each looking at the upright hand tiles in front of it. In addition, one small overhead camera hangs from a slim black arm above the table center, looking straight down at the discards, with a faint translucent blue view cone.
+
+WIRING: thin blue ethernet cables from the five cameras run down inside the table to a compact PoE switch screwed to the table pedestal just under the tabletop (not on the floor). From each table a single uplink runs inside a neat light-gray flat floor cable-cover molding along the floor to the counter, then up inside a molding on the counter front. No loose cables anywhere.
+
+COUNTER (right side, wooden): on top sits a black central network switch, a small mini PC, and a white home router. One cable from the router goes up the wall inside a molding and out through the wall, with an arrow to a small cloud icon outside the room labeled "외부 판독 서버". Above the counter a wall-mounted TV shows a scoreboard (table numbers, four player names and point numbers, rankings) — NOT camera video.
+
+CUSTOMER PHONE (bottom right, outside the room): a hand holding a smartphone showing a mahjong score result screen; a dashed wireless line labeled "휴대폰 인터넷" connects the phone to the cloud. A small QR sticker is visible on each table edge.
+
+INSETS: top-left circular close-up "탁 테두리 안쪽 손패 카메라" showing the flush mini camera in the dark rim, facing a row of upright white mahjong tiles. Bottom-left circular close-up "탁 밑 PoE 스위치" showing the small switch mounted under the tabletop with blue cables.
+
+Clean technical illustration, no people's faces, no brand logos. Text only: "외부 판독 서버", "휴대폰 인터넷", "탁 테두리 안쪽 손패 카메라", "탁 밑 PoE 스위치" and the scoreboard numbers.

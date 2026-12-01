@@ -1,0 +1,366 @@
+{
+ "k25": {
+  "win_tiles": 10,
+  "rows": {
+   "bottom": 13,
+   "top": 13,
+   "left": 7
+  },
+  "missing": []
+ },
+ "k28": {
+  "win_tiles": 10,
+  "rows": {
+   "bottom": 13,
+   "top": 13,
+   "left": 7
+  },
+  "missing": []
+ },
+ "k15": {
+  "win_tiles": 15,
+  "rows": {
+   "bottom": 9,
+   "right": 10,
+   "top": 13
+  },
+  "missing": []
+ },
+ "k26": {
+  "win_tiles": 15,
+  "rows": {
+   "bottom": 13,
+   "right": 7,
+   "top": 13
+  },
+  "missing": []
+ },
+ "k12": {
+  "win_tiles": 10,
+  "rows": {
+   "right": 8,
+   "top": 13,
+   "left": 10
+  },
+  "missing": []
+ },
+ "k16": {
+  "win_tiles": 10,
+  "rows": {
+   "right": 8,
+   "top": 13,
+   "left": 10
+  },
+  "missing": []
+ },
+ "20261031_123140": {
+  "win_tiles": 7,
+  "rows": {
+   "bottom": 13,
+   "top": 13,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261031_124654": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 13,
+   "top": 13,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261031_125839": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 7,
+   "right": 13,
+   "left": 7
+  },
+  "missing": []
+ },
+ "20261031_130743": {
+  "win_tiles": 13,
+  "rows": {
+   "right": 23,
+   "top": 11
+  },
+  "missing": [
+   "left"
+  ]
+ },
+ "20261031_131411": {
+  "win_tiles": 13,
+  "rows": {
+   "right": 14,
+   "top": 13,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261031_132239": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 7,
+   "top": 5,
+   "left": 7
+  },
+  "missing": []
+ },
+ "20261031_132954": {
+  "win_tiles": 10,
+  "rows": {
+   "bottom": 7,
+   "right": 8,
+   "left": 12
+  },
+  "missing": []
+ },
+ "20261031_133030": {
+  "win_tiles": 11,
+  "rows": {
+   "bottom": 7,
+   "right": 8,
+   "left": 11
+  },
+  "missing": []
+ },
+ "20261031_133826": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 5,
+   "right": 7,
+   "top": 7
+  },
+  "missing": []
+ },
+ "20261031_134815": {
+  "win_tiles": 7,
+  "rows": {
+   "right": 10,
+   "top": 6
+  },
+  "missing": [
+   "left"
+  ]
+ },
+ "20261031_143104": {
+  "win_tiles": 13,
+  "rows": {
+   "right": 13,
+   "top": 13,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261031_164501": {
+  "win_tiles": 10,
+  "rows": {
+   "bottom": 13,
+   "right": 6,
+   "top": 13
+  },
+  "missing": []
+ },
+ "20261031_165043": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 13,
+   "top": 12,
+   "left": 10
+  },
+  "missing": []
+ },
+ "20261031_165614": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 7,
+   "right": 9,
+   "left": 9
+  },
+  "missing": []
+ },
+ "20261031_170105": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 13,
+   "right": 13,
+   "top": 13
+  },
+  "missing": []
+ },
+ "20261031_171025": {
+  "win_tiles": 11,
+  "rows": {
+   "bottom": 13,
+   "right": 13,
+   "top": 12
+  },
+  "missing": []
+ },
+ "20261031_171245": {
+  "win_tiles": 10,
+  "rows": {
+   "bottom": 13,
+   "right": 9,
+   "top": 13
+  },
+  "missing": []
+ },
+ "20261031_171505": {
+  "win_tiles": 10,
+  "rows": {
+   "bottom": 10,
+   "right": 12,
+   "top": 13
+  },
+  "missing": []
+ },
+ "20261031_181209": {
+  "win_tiles": 13,
+  "rows": {
+   "right": 8,
+   "top": 13
+  },
+  "missing": [
+   "bottom"
+  ]
+ },
+ "20261031_183627": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 13,
+   "top": 13,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261107_121515": {
+  "win_tiles": 13,
+  "rows": {
+   "right": 5,
+   "top": 8,
+   "left": 10
+  },
+  "missing": []
+ },
+ "20261107_122315": {
+  "win_tiles": 13,
+  "rows": {
+   "right": 7,
+   "left": 5
+  },
+  "missing": [
+   "top"
+  ]
+ },
+ "20261107_123102": {
+  "win_tiles": 10,
+  "rows": {
+   "bottom": 9,
+   "right": 7,
+   "top": 7
+  },
+  "missing": []
+ },
+ "20261107_123721": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 5,
+   "right": 7,
+   "top": 5
+  },
+  "missing": []
+ },
+ "20261107_124650": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 13,
+   "right": 7,
+   "top": 5
+  },
+  "missing": []
+ },
+ "20261107_125510": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 13,
+   "right": 13,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261107_130623": {
+  "win_tiles": 7,
+  "rows": {
+   "right": 7,
+   "top": 7,
+   "left": 7
+  },
+  "missing": []
+ },
+ "20261107_140015": {
+  "win_tiles": 10,
+  "rows": {
+   "right": 13,
+   "top": 13,
+   "left": 8
+  },
+  "missing": []
+ },
+ "20261107_153029": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 13,
+   "right": 13,
+   "top": 6
+  },
+  "missing": []
+ },
+ "20261107_153311": {
+  "win_tiles": 7,
+  "rows": {
+   "right": 16,
+   "top": 5,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261107_153939": {
+  "win_tiles": 13,
+  "rows": {
+   "right": 16,
+   "top": 13,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261107_154417": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 12,
+   "right": 13,
+   "left": 10
+  },
+  "missing": []
+ },
+ "20261107_154904": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 10,
+   "top": 8,
+   "left": 13
+  },
+  "missing": []
+ },
+ "20261107_155553": {
+  "win_tiles": 13,
+  "rows": {
+   "bottom": 13,
+   "top": 10,
+   "left": 13
+  },
+  "missing": []
+ }
+}

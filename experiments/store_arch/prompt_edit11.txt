@@ -1,0 +1,7 @@
+Edit this image. Keep everything exactly the same except these two fixes:
+
+1) Bottom-left circular inset ("랜선으로 전원 받는 탁 스위치"): the tabletop and table leg shown in this inset are wrongly brown wood. Recolor them to the same dark charcoal / black matte plastic as the mahjong tables in the main scene. Keep the switch, the single blue uplink cable with the lightning/data icon, the blue camera cables and the label text unchanged.
+
+2) On the wooden counter: the small black mini PC and the white router also need power. Behind the counter, replace the single wall outlet with a small white power strip on the floor next to the wall, plugged into the wall outlet. Three black power cords go neatly from the back of the counter into this power strip: one from the large black central switch, one from the small black mini PC, and one from the white router. Keep the cables tidy along the back edge of the counter.
+
+Do not add any new text.

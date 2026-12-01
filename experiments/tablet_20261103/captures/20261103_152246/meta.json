@@ -1,0 +1,122 @@
+{
+ "time": "2026-11-03T15:22:55.116532",
+ "capture_long_side_px": null,
+ "setup": {
+  "source": "gallery",
+  "remote_url": null,
+  "zoom": null,
+  "height_cm": null,
+  "tracking": true,
+  "rectify": false,
+  "tracked_riichi": [],
+  "tracked_double_riichi": [],
+  "tracked_ippatsu": [],
+  "tracked_discard": null,
+  "tracked_dora": null,
+  "preview_long_side": null
+ },
+ "game": {
+  "round": "동1국",
+  "names": [
+   "플레이어 1",
+   "플레이어 2",
+   "플레이어 3",
+   "플레이어 4"
+  ],
+  "bottom_seat": 0,
+  "dealer": 0,
+  "honba": 0,
+  "riichi_seats": []
+ },
+ "winner_side": "right",
+ "timings_ms": {
+  "shrink": 758,
+  "analyze": 290,
+  "crop": 870,
+  "read": 6292,
+  "pick": 0
+ },
+ "layout_mode": "grid",
+ "tracked_mode": {},
+ "call_ms": {
+  "seat_right": 5555,
+  "local_dora": 5569,
+  "last3": 6287
+ },
+ "server_timing": {},
+ "local_shadow": {},
+ "fixed_analysis": {
+  "felt_iou": 1.0,
+  "moved": false,
+  "face_up": [
+   "right"
+  ],
+  "dora_box": null,
+  "hand_colors": {
+   "bottom": {
+    "back": 0.0,
+    "white": 0.206
+   },
+   "right": {
+    "back": 0.0,
+    "white": 0.19
+   },
+   "top": {
+    "back": 0.0,
+    "white": 0.229
+   },
+   "left": {
+    "back": 0.0,
+    "white": 0.164
+   }
+  },
+  "tile_patterns": {
+   "bottom": 72,
+   "right": 1754,
+   "top": 18,
+   "left": 18
+  }
+ },
+ "warnings": [],
+ "error": null,
+ "merge": {
+  "winner": 1,
+  "is_tsumo": true,
+  "loser": null,
+  "closed": [
+   "5m",
+   "6m",
+   "2s",
+   "3s",
+   "4s",
+   "7s",
+   "8s",
+   "9s",
+   "1m",
+   "1m",
+   "9m",
+   "9m",
+   "9m",
+   "4m"
+  ],
+  "win_tile": "4m",
+  "melds": [],
+  "red_count": 0,
+  "hand_valid": true,
+  "uncertain": [],
+  "flags": [
+   "riichiMismatch: 사진에는 리치(횡치)가 보이는데 기록에는 없습니다. 반영할 때 리치봉을 자동으로 넣습니다"
+  ],
+  "riichi": true,
+  "double_riichi": false,
+  "ippatsu": false,
+  "riichi_seats_photo": [
+   1
+  ],
+  "dora_indicators": [
+   "7s",
+   "4m"
+  ],
+  "ura_indicators": []
+ }
+}

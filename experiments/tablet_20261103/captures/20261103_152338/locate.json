@@ -1,0 +1,104 @@
+{
+ "hands": [
+  {
+   "side": "bottom",
+   "box": [
+    775,
+    272,
+    1000,
+    1000
+   ],
+   "face_up": false,
+   "conf": 0.0
+  },
+  {
+   "side": "right",
+   "box": [
+    0,
+    691,
+    775,
+    1000
+   ],
+   "face_up": true,
+   "conf": 0.0
+  },
+  {
+   "side": "top",
+   "box": [
+    0,
+    0,
+    220,
+    691
+   ],
+   "face_up": false,
+   "conf": 0.0
+  },
+  {
+   "side": "left",
+   "box": [
+    220,
+    0,
+    1000,
+    272
+   ],
+   "face_up": false,
+   "conf": 0.0
+  }
+ ],
+ "rivers": [
+  {
+   "side": "bottom",
+   "box": [
+    497,
+    355,
+    775,
+    607
+   ],
+   "conf": 0.0
+  },
+  {
+   "side": "right",
+   "box": [
+    330,
+    481,
+    664,
+    691
+   ],
+   "conf": 0.0
+  },
+  {
+   "side": "top",
+   "box": [
+    220,
+    355,
+    497,
+    607
+   ],
+   "conf": 0.0
+  },
+  {
+   "side": "left",
+   "box": [
+    330,
+    272,
+    664,
+    481
+   ],
+   "conf": 0.0
+  }
+ ],
+ "melds": [],
+ "dead_wall": null,
+ "center": {
+  "box": [
+   220,
+   272,
+   775,
+   691
+  ]
+ },
+ "notes": "격자 구역(locate 생략)",
+ "model": "grid",
+ "latency_ms": 0,
+ "usage": {}
+}

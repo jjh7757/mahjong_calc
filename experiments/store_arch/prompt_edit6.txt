@@ -1,0 +1,6 @@
+Edit this image. Keep the composition, the four mahjong tables, chairs, cameras, counter, TV, cloud, phone, insets and style exactly the same. Only make these changes:
+1) Remove the English texts "BACK ROW" and "FRONT ROW" from the floor/wall.
+2) Remove the stray numbers "1", "2", "3" lying on the floor near the tables.
+3) Remove the second "휴대폰 인터넷" label at the bottom right next to the hand; keep only the one above the phone near the dashed line.
+4) Any blue cable lying bare on the floor must be hidden inside the light-gray flat floor molding (same molding style as already in the image). Blue cables may remain visible only under the tables and inside the circular insets.
+Do not add any new text.

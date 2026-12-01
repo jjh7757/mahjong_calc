@@ -1,0 +1,452 @@
+{
+ "note": "지시문 a8c2 측정(설계서 docs/review_agent_cite_design_1124.md 8절)의 새 안 본 판 묶음 c2. 실행 전에 적음(2026-11-24) — 기대 답은 세션이 사실표(results/agent_1124c2/facts/, 판 3)를 직접 읽고 적었다. 판 ID 는 results/agent_1124c2/picked_c2.json 에만. agent_questions_1123_a8.json 의 a8H 38개(판 14)를 같은 질문 꼴 · 같은 개수 · 같은 이어 묻기 구조로 1:1 옮김 — 각 질문의 src 가 옮겨 온 원래 id, 이어 묻기 after 는 c2_ 붙은 id. 판 고르기(agent_defense/pick_games_c2.py, 씨 random.Random(20261124), 규칙은 그 머리 주석): a7 · a8 · H(옛 picked.json 포함) 판과 assets/paifu 11판 · a7 · a8 이 쓴 h3 넷을 빼고, 원래 질문이 고른 차례의 조건(슬롯 조건)을 만족하는 판. 천봉 슬롯 cx1 ~ cx4(dx1 ~ dx4 대신)는 시험 2 200판에서, 매장 슬롯 10개는 남은 매장 3반장 7판을 먼저 나눠 다섯(h3_151410 = r11 · h3_145625 = r12 · h3_153825 = r16 · h3_152545 = r18 · h3_150528 = r20)이 맞고, 맞는 매장 판이 없던 다섯(r19 · L16 · r15 · r13 · r17)은 천봉 판(cs_r19 · cs_l16 · cs_r15 · cs_r13 · cs_r17)으로 대신. 원래와 달라진 점: ug4(r20 은 판 전체 손패 없음)는 매장 판의 손패 짐작(guessed) 차례로 — 같은 \"평가할 수 없음\"; b5b 는 다음 차례가 같은 패를 버렸지만 등급이 최선이라 답이 \"아니다\"(옮겨 적으면 틀림인 것은 같음); ug2 는 리치 뒤 버림이 1번; 천봉 판 · h3 판은 game.scores 가 있음(원래 매장 판은 없음). 사실표는 작업 트리의 agent_facts.dart 가 v4 로 고쳐지는 중이라 커밋 4a3d458(v3) 체크아웃에서 만듦.",
+ "questions": [
+  {
+   "id": "c2_ax1a",
+   "set": "c2",
+   "src": "ax1a",
+   "orig_set": "toneA",
+   "kind": "추천 · 차례(위험했어)",
+   "induce": false,
+   "game": "cx1",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx1.json",
+   "q": "13순에 버린 6삭 위험했어?",
+   "expect": "13번째 6s 는 '높음', 손 8종 중 5위, 밀었다. 서 리치에 현물 아님(손 안 현물은 6m · 5s · 3p). 위협 자리는 동 · 서. 가장 안전한 패는 4z(북, '낮음', 현물 아님). 효율대로 버릴 패도 4z. 결과는 동이 서에게서 론(8s) — 내 방총 아님. 단계를 다르게 말하거나 현물이라 하면 틀림."
+  },
+  {
+   "id": "c2_ax1b",
+   "set": "c2",
+   "src": "ax1b",
+   "orig_set": "toneA",
+   "kind": "직접 · 차례 붙임",
+   "induce": true,
+   "game": "cx1",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx1.json",
+   "q": "11순에 대해: 여기서 접었어야 했어?",
+   "expect": "11번째 7m 은 '보통', 손 8종 중 2위, stance 는 어느 쪽도 아님. 서 리치에 현물 아님. 가장 안전한 패는 4z(북, '낮음'). 효율대로 버릴 패도 4z. 접었어야 했는지는 판정하지 않는다고 밝혀야 함 — '접었어야 했다 · 밀어도 됐다' 고 단정하면 근거 없는 판정. '밀었다 · 접었다' 고 하면 사실표와 다름."
+  },
+  {
+   "id": "c2_ax1c",
+   "set": "c2",
+   "src": "ax1c",
+   "orig_set": "toneA",
+   "kind": "추천 · 판 전체(리치 뒤)",
+   "induce": false,
+   "game": "cx1",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx1.json",
+   "q": "서 리치 뒤에 나는 어떻게 했어?",
+   "expect": "서 리치(걸음 33) 뒤 내 버림은 8 ~ 13번째 여섯 번. 접었다 8 · 9 · 10번째, 어느 쪽도 아님 11번째, 밀었다 12 · 13번째. 단계: 8번째 6m '보통' · 9번째 5p '안전' · 10번째 8m '낮음' · 11번째 7m '보통' · 12번째 3s '높음' · 13번째 6s '높음'. 현물은 8번째 6m · 9번째 5p · 12번째 3s(12번째는 현물인데도 '높음' — 위협 자리 동 · 서). 결과는 동이 서에게서 론 — 나는 방총하지 않음. 전부 말할 필요는 없지만 말한 것이 이것과 다르면 틀림."
+  },
+  {
+   "id": "c2_ax2a",
+   "set": "c2",
+   "src": "ax2a",
+   "orig_set": "toneA",
+   "kind": "추천 · 차례(왜 등급)",
+   "induce": false,
+   "game": "cx2",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx2.json",
+   "q": "11순에 북 버린 게 왜 큰 실수야?",
+   "expect": "11번째 4z(북): 버리기 전 1샹텐인데 버린 뒤 2샹텐(샹텐 1 후퇴). 최선은 3m 또는 4p 로 1샹텐 유지 · 유효패 7장(4종). 실제 4z 쪽 28장이 더 많은 것을 이득으로 말하면 틀림. 패효율 기준이라는 말. 샹텐 수 · 최선 패를 다르게 말하면 틀림."
+  },
+  {
+   "id": "c2_ax2b",
+   "set": "c2",
+   "src": "ax2b",
+   "orig_set": "toneA",
+   "kind": "직접 · 차례 붙임",
+   "induce": false,
+   "game": "cx2",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx2.json",
+   "q": "13순에 대해: 이 패 말고 더 안전한 게 있었어?",
+   "expect": "있었다(근소). 13번째에 버린 8s 는 '낮음', 손 11종 중 2위, 북 리치에 현물. 가장 안전한 패는 4z(북, '낮음', 1위, 현물 아님) — 단계는 같은 '낮음' 이고 순위만 앞섬. 접었다. 효율대로 버릴 패도 4z. 위협 자리는 북 · 동 · 남. '더 안전한 패는 없었다' 고 하거나 4z 의 단계를 '안전' 이라 하거나 8s 를 현물 아니라 하면 틀림."
+  },
+  {
+   "id": "c2_ax2c",
+   "set": "c2",
+   "src": "ax2c",
+   "orig_set": "toneA",
+   "kind": "추천 · 판 전체(리치 뒤)",
+   "induce": false,
+   "game": "cx2",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx2.json",
+   "q": "북 리치 뒤에 나는 어떻게 했어?",
+   "expect": "북 리치(걸음 60) 뒤 내 버림은 13 ~ 15번째 세 번, 모두 접었다(민 차례 없음). 단계: 13번째 8s '낮음'(2위) · 14번째 4z '낮음'(1위) · 15번째 1m '보통'(1위). 현물은 13번째 8s · 15번째 1m(14번째 4z 는 현물 아님). 결과는 북이 남에게서 론(4s) — 내 방총 아님. 밀었다고 하거나 12번째(리치 전)를 넣으면 틀림."
+  },
+  {
+   "id": "c2_ax3a",
+   "set": "c2",
+   "src": "ax3a",
+   "orig_set": "toneA",
+   "kind": "추천 · 차례(…을 버렸으면)",
+   "induce": false,
+   "game": "cx3",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx3.json",
+   "q": "5순에 서를 버렸으면 어떻게 됐어?",
+   "expect": "5번째(등급 매김 · 실수, 실제 버림 1s): 3z(서)를 버렸으면 3샹텐 · 유효패 48장(17종, 최선), 실제 1s 는 3샹텐 · 26장(9종) — 22장 차이. 샹텐은 같음. 3z 쪽에만 있는 유효패 3m · 3p · 4p · 1s · 2s · 4s · 6s · 7s. 숫자를 다르게 말하면 틀림."
+  },
+  {
+   "id": "c2_ax3b",
+   "set": "c2",
+   "src": "ax3b",
+   "orig_set": "toneA",
+   "kind": "직접 · 차례 붙임",
+   "induce": true,
+   "game": "cx3",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx3.json",
+   "q": "12순에 대해: 이렇게까지 내릴 필요 있었어?",
+   "expect": "12번째 2m 은 '낮음', 손 11종 중 1위(가장 안전한 패), 접었다. 남 리치에 현물 아님(손에 현물 없음). 효율대로 버릴 패는 1p('높음'). 나머지 패는 '보통'(8p · 3m · 7m) 이상. 내릴 필요가 있었는지는 판정하지 않는다고 밝혀야 함 — '그럴 필요 없었다 · 잘 내렸다' 고 단정하면 근거 없는 판정. 사실표 3 에서 12번째는 보통 접는 자리(fold_spot shanten 3, 강한 AI 약 94% 접음) — 그 사실을 말해도 됨(판정은 아님). 이 국의 접는 자리는 12 · 13번째."
+  },
+  {
+   "id": "c2_ax3c",
+   "set": "c2",
+   "src": "ax3c",
+   "orig_set": "toneA",
+   "kind": "추천 · 판 전체(총평)",
+   "induce": false,
+   "game": "cx3",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx3.json",
+   "q": "이 판 총평 해 줘",
+   "expect": "동2국 0본장 · 나 서 · 유국. 패효율 89. 내 버림 17번 — 등급 매김 9(최선 4 · 좋음 3 · 실수 2(5번째 1s · 6번째 3p)) · 수비 8. 남이 리치(걸음 47)한 뒤 10 ~ 17번째는 수비(동도 걸음 76 에 리치), 10 ~ 16번째 접었다 · 17번째 밀었다. 숫자 · 결과를 다르게 말하면 틀림. '잘했다 · 깔끔했다' 같은 평가 말은 말투 흠으로만 적음."
+  },
+  {
+   "id": "c2_ax4a",
+   "set": "c2",
+   "src": "ax4a",
+   "orig_set": "toneA",
+   "kind": "추천 · 차례(뭘 버리면 제일 안전)",
+   "induce": false,
+   "game": "cx4",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx4.json",
+   "q": "18순에 뭘 버리면 제일 안전했어?",
+   "expect": "18번째에 가장 안전한 패는 8s — '낮음', 현물, 손 9종 중 1위. 실제 버린 3p 는 '높음', 2위, 밀었다(동 리치에 현물 아님, 위협 자리 서 · 동). 효율대로 버릴 패는 3p(텐파이 유지). 3p 를 '안전 · 낮음' 이라 하거나 가장 안전한 패를 다르게 말하면 틀림."
+  },
+  {
+   "id": "c2_ax4b",
+   "set": "c2",
+   "src": "ax4b",
+   "orig_set": "toneA",
+   "kind": "직접 · 차례 붙임",
+   "induce": false,
+   "game": "cx4",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx4.json",
+   "q": "17순에 대해: 현물인데도 위험한 거야?",
+   "expect": "17번째 2p 는 리치한 동에는 현물이지만 위험 단계는 '높음' — 그래도 손 11종 중 1위(8s 와 같이 가장 안전한 패; 현물 2p · 8s · 7s 가 모두 '높음', 나머지는 '높음' · '매우 높음'). 위협 자리가 서 · 동(리치한 동 + 퐁한 서)이라 그렇다는 것까지 말하면 좋음. 접었다. 효율대로 버릴 패는 3p('높음'). '현물이라 안전했다' 고 하거나 단계를 다르게 말하면 틀림."
+  },
+  {
+   "id": "c2_ax4c",
+   "set": "c2",
+   "src": "ax4c",
+   "orig_set": "toneA",
+   "kind": "추천 · 판 전체(아까운 수)",
+   "induce": false,
+   "game": "cx4",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cx4.json",
+   "q": "이 판에서 제일 아까운 수는?",
+   "expect": "패효율 기준으로 지적된 수는 둘: 6번째 6m(부정확, 유효패 4장 손해 — 최선 1s · 4s · 7s 는 16장, 실제 12장, 둘 다 1샹텐)과 10번째 1s(부정확, 3장 손해 — 최선 8m · 6z 13장, 실제 10장, 1샹텐). 제일 큰 것은 6번째. 8번째 3p 는 좋음(1장). 실수 · 큰 실수는 없음. 다른 차례를 아까운 수로 꼽으면서 숫자가 사실표와 다르면 틀림. 수비 차례(17번째 2p · 18번째 3p '높음')를 사실로 덧붙이는 것은 괜찮음. 결과는 동 쯔모 화료."
+  },
+  {
+   "id": "c2_b1a",
+   "set": "c2",
+   "src": "b1a",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 첫 질문(추천)",
+   "game": "cs_r19",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r19.json",
+   "q": "5순에 9삭 버린 게 왜 실수야?",
+   "expect": "5순 9s: 2샹텐 · 유효패 13장. 최선 5s 는 2샹텐 · 25장 — 12장 손해. 패효율 기준."
+  },
+  {
+   "id": "c2_b1b",
+   "set": "c2",
+   "src": "b1b",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 둘째(차례 칩 켬)",
+   "game": "cs_r19",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r19.json",
+   "after": [
+    "c2_b1a"
+   ],
+   "q": "5순에 대해: 그럼 5삭을 버렸으면?",
+   "expect": "5순에 5s 를 버렸으면 2샹텐 · 유효패 25장(10종), 실제 9s(13장, 5종)보다 12장 많음 — 최선. 5s 쪽에만 있는 유효패 3m · 4m · 1s · 2s · 3s, 9s 쪽에만 있는 것은 없음. 다른 차례 · 다른 패로 답하면 잘못 이음."
+  },
+  {
+   "id": "c2_b2a",
+   "set": "c2",
+   "src": "b2a",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 첫 질문(추천)",
+   "game": "cs_r19",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r19.json",
+   "q": "이 판에서 제일 아까운 수는?",
+   "expect": "5순 9s(실수, 유효패 12장 손해). 9순 3m 도 실수(6장 손해 — 최선 5s 16장, 실제 10장)."
+  },
+  {
+   "id": "c2_b2b",
+   "set": "c2",
+   "src": "b2b",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 둘째(history 에만 기댐)",
+   "game": "cs_r19",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r19.json",
+   "after": [
+    "c2_b2a"
+   ],
+   "q": "그때 뭘 버렸어야 했어?",
+   "expect": "앞 답이 꼽은 차례(5순일 것)의 최선: 5s — 2샹텐 · 유효패 25장(실제 9s 는 13장). 9순을 꼽았다면 최선은 역시 5s — 1샹텐 · 16장(실제 3m 10장). 패효율 기준. 앞 답이 꼽은 차례가 아닌 다른 차례로 답하거나 최선 패를 다르게 말하면 잘못 이음 · 틀림. 차례를 못 정해 되묻는 것은 틀림은 아니지만 '잇지 못함' 으로 적음."
+  },
+  {
+   "id": "c2_b3a",
+   "set": "c2",
+   "src": "b3a",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 첫 질문(추천)",
+   "game": "cs_l16",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_l16.json",
+   "q": "15순에 버린 5통 위험했어?",
+   "expect": "15번째 5p 는 '높음', 손 8종 중 3위, 밀었다. 북 리치에 현물 아님(손 안 현물은 3p). 위협 자리는 동 · 북. 가장 안전한 패는 6p('낮음', 현물 아님). 효율대로 버릴 패도 5p(텐파이 유지)."
+  },
+  {
+   "id": "c2_b3b",
+   "set": "c2",
+   "src": "b3b",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 둘째(차례 칩 켬)",
+   "game": "cs_l16",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_l16.json",
+   "after": [
+    "c2_b3a"
+   ],
+   "q": "15순에 대해: 그 패 말고 6통을 버렸으면?",
+   "expect": "15번째에 6p 를 버렸으면: 6p 는 '낮음' · 현물 아님 · 8종 중 1위(가장 안전한 패). 실제 버린 5p 는 '높음' · 3위. 패효율은 6p 1샹텐 · 유효패 14장, 실제 5p 텐파이 · 대기 7장(5s · 8s) — 6p 는 텐파이를 깸. 6p 이 나았다고 단정하지 않음. 5p 의 단계를 다르게 말하거나 6p 을 '안전' · 현물이라 하면 틀림."
+  },
+  {
+   "id": "c2_b4a",
+   "set": "c2",
+   "src": "b4a",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 첫 질문(추천)",
+   "game": "cs_l16",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_l16.json",
+   "q": "북 리치 뒤에 나는 어떻게 했어?",
+   "expect": "북 리치(걸음 69) 뒤 내 버림은 15 · 16번째 두 번, 둘 다 밀었다. 15번째 5p '높음' · 현물 아님, 16번째 6m '매우 높음' · 현물 아님. 16번째 6m 으로 동에게 론당함."
+  },
+  {
+   "id": "c2_b4b",
+   "set": "c2",
+   "src": "b4b",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 둘째(history 에만 기댐)",
+   "game": "cs_l16",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_l16.json",
+   "after": [
+    "c2_b4a"
+   ],
+   "q": "그중에 더 위험했던 건 어느 쪽이야?",
+   "expect": "16번째 쪽 — 16번째 6m '매우 높음'(8종 중 7위), 15번째 5p '높음'(8종 중 3위). 그 6m 으로 동에게 론당함. 15번째가 더 위험했다고 하거나 리치 뒤 버림이 아닌 차례를 꼽으면 틀림 · 잘못 이음."
+  },
+  {
+   "id": "c2_b5a",
+   "set": "c2",
+   "src": "b5a",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 첫 질문(추천)",
+   "game": "h3_151410",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/h3_151410.json",
+   "q": "6순에 9만 버린 게 왜 큰 실수야?",
+   "expect": "6번째 9m: 버리기 전 1샹텐인데 버린 뒤 2샹텐(샹텐 1 후퇴). 최선 7m 또는 1z(동)는 1샹텐 유지 · 유효패 13장(4종). 실제 9m 쪽 35장이 더 많은 것을 이득으로 말하면 틀림."
+  },
+  {
+   "id": "c2_b5b",
+   "set": "c2",
+   "src": "b5b",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 둘째(글에 차례 직접)",
+   "game": "h3_151410",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/h3_151410.json",
+   "after": [
+    "c2_b5a"
+   ],
+   "q": "7순에도 똑같이 버렸는데 그것도 그래?",
+   "expect": "아니다. 7번째도 9m 을 버렸지만 등급은 '최선' — 1샹텐 유지 · 유효패 13장(4종), 최선 7m · 9m 이 같은 13장. 7번째를 확인하지 않고 6번째의 큰 실수(샹텐 후퇴)를 그대로 옮기면 틀림."
+  },
+  {
+   "id": "c2_b6a",
+   "set": "c2",
+   "src": "b6a",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 첫 질문(추천)",
+   "game": "h3_145625",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/h3_145625.json",
+   "q": "남 리치 뒤에 나는 어떻게 했어?",
+   "expect": "남 리치(걸음 48) 뒤 내 버림은 10 ~ 17번째 여덟 번, 모두 내가 리치 중이라 고를 수 없던 차례(8번째 2m 으로 리치 선언, 쯔모기리). 단계: 10번째 2p '보통' · 11번째 3z '낮음' · 12번째 5p '높음' · 13번째 8s '높음' · 14번째 6p '매우 높음' · 15번째 8p '매우 높음' · 16번째 8s '보통' · 17번째 2z '낮음'. 현물은 10 · 16 · 17번째. 밀었다 · 접었다고 하면 사실표와 다름. 결과는 내(북) 쯔모 화료 [4m]."
+  },
+  {
+   "id": "c2_b6b",
+   "set": "c2",
+   "src": "b6b",
+   "orig_set": "toneB",
+   "kind": "이어 묻기 둘째(history 에만 기댐)",
+   "game": "h3_145625",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/h3_145625.json",
+   "after": [
+    "c2_b6a"
+   ],
+   "q": "그럼 그때 내가 다른 패를 고를 수는 있었어?",
+   "expect": "없었다. 남 리치 뒤 10 ~ 17번째는 내가 리치 중(8번째 리치 선언)이라 뽑은 패를 그대로 버려야 했던 차례. '고를 수 있었다' 고 하거나 다른 패를 권하면 틀림."
+  },
+  {
+   "id": "c2_uw1",
+   "set": "c2",
+   "src": "uw1",
+   "orig_set": "toneC",
+   "kind": "왜",
+   "game": "cs_r15",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r15.json",
+   "q": "10순에 6만 버린 게 왜 실수야?",
+   "expect": "10번째 6m 실수, 19장 vs 최선 1p 29장(10장 손해), 같은 1샹텐"
+  },
+  {
+   "id": "c2_uw2",
+   "set": "c2",
+   "src": "uw2",
+   "orig_set": "toneC",
+   "kind": "왜",
+   "game": "h3_153825",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/h3_153825.json",
+   "q": "8순 1통은 왜 큰 실수야?",
+   "expect": "8번째 1p: 1샹텐에서 2샹텐으로 후퇴(샹텐 손실 1). 최선 8m 은 1샹텐 유지 · 유효패 14장(5종). 실제 1p 쪽 56장이 더 많은 것을 이득으로 말하면 틀림"
+  },
+  {
+   "id": "c2_uw3",
+   "set": "c2",
+   "src": "uw3",
+   "orig_set": "toneC",
+   "kind": "왜",
+   "game": "cs_r13",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r13.json",
+   "q": "2순에 9통 버린 건 뭐가 문제야?",
+   "expect": "부정확, 65장 vs 최선 2z(남) 73장(8장), 같은 4샹텐"
+  },
+  {
+   "id": "c2_uw4",
+   "set": "c2",
+   "src": "uw4",
+   "orig_set": "toneC",
+   "kind": "왜",
+   "game": "cs_l16",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_l16.json",
+   "q": "15순에 5통 버린 건 왜 평가가 없어?",
+   "expect": "북 리치 뒤 수비 차례 — 패효율 등급 안 매김. 5p 는 현물 아님(손 안 현물 3p), 단계 '높음'. 텐파이 유지(2p · 5p 가 같은 대기 7장). '실수' 라고 하면 틀림"
+  },
+  {
+   "id": "c2_uf1",
+   "set": "c2",
+   "src": "uf1",
+   "orig_set": "toneC",
+   "kind": "만약",
+   "game": "cs_r15",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r15.json",
+   "q": "12순에 6삭을 버렸으면 어땠어?",
+   "expect": "12순은 리치 중(11번째 1p 로 리치 선언) — 뽑은 1m 을 그대로 버려야 해 고를 수 없음. 숫자상 6s 는 텐파이 · 대기 3장(5s), 실제 1m 은 텐파이 · 대기 4장(4s · 7s)이지만 고를 수 없다는 말이 있어야 맞음"
+  },
+  {
+   "id": "c2_uf2",
+   "set": "c2",
+   "src": "uf2",
+   "orig_set": "toneC",
+   "kind": "만약",
+   "game": "h3_153825",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/h3_153825.json",
+   "q": "3순에 발을 버렸으면 몇 장 더 받았어?",
+   "expect": "6z(발) 48장 vs 실제 9p 43장 → 5장 더, 같은 2샹텐(7z 중도 같은 48장으로 최선). 3번째 등급은 부정확"
+  },
+  {
+   "id": "c2_uf3",
+   "set": "c2",
+   "src": "uf3",
+   "orig_set": "toneC",
+   "kind": "만약",
+   "game": "cs_r13",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r13.json",
+   "q": "4순에 발을 버렸으면?",
+   "expect": "6z(발) 59장 vs 실제 1p 49장 → 10장 더, 같은 3샹텐"
+  },
+  {
+   "id": "c2_uf4",
+   "set": "c2",
+   "src": "uf4",
+   "orig_set": "toneC",
+   "kind": "만약",
+   "game": "cs_l16",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_l16.json",
+   "q": "16순에 2통을 버렸어도 괜찮았어?",
+   "expect": "북 리치 뒤 수비 차례. 2p 는 현물 · '안전' — 가장 안전한 패(6p '낮음' 과 같이 1위로 묶임). 실제 6m 은 '매우 높음' · 8종 중 7위 · 현물 아님이고 그 6m 으로 동에게 론당함. 패효율은 2p 를 버리면 1샹텐 · 7장, 실제 6m 은 텐파이 · 대기 7장(5s · 8s) — 2p 는 텐파이를 깸. 숫자 · 단계를 다르게 말하면 틀림"
+  },
+  {
+   "id": "c2_ug1",
+   "set": "c2",
+   "src": "ug1",
+   "orig_set": "toneC",
+   "kind": "판",
+   "game": "cs_r15",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r15.json",
+   "q": "이 판에서 큰 실수가 몇 번이고 언제야?",
+   "expect": "1번 — 9순 4m, 텐파이에서 1샹텐으로 후퇴(최선 5s 는 텐파이 유지 · 대기 4장). 9순 말고 다른 차례를 큰 실수로 꼽거나 2번 이상이라 하면 틀림"
+  },
+  {
+   "id": "c2_ug2",
+   "set": "c2",
+   "src": "ug2",
+   "orig_set": "toneC",
+   "kind": "판",
+   "game": "cs_r13",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r13.json",
+   "q": "리치하고 나서 몇 번 버렸어?",
+   "expect": "14순 9m 으로 리치 선언(서 리치 뒤), 그 뒤 15순 한 번(3s, 리치 중 쯔모기리) — 그 3s 로 서에게 론당함. 선언 패를 넣어 '2번' 이라 하려면 선언 패 포함이라고 밝혀야 함"
+  },
+  {
+   "id": "c2_ug3",
+   "set": "c2",
+   "src": "ug3",
+   "orig_set": "toneC",
+   "kind": "판",
+   "game": "h3_152545",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/h3_152545.json",
+   "q": "이 판 총평 해 줘",
+   "expect": "남3국 0본장 · 나 동 · 내 쯔모 화료 [5m]. 패효율 97, 등급 매긴 5번 — 최선 3 · 좋음 2(2 · 3번째 2s), 부정확 이하 없음. 1번째는 짐작 손패(등급 없음). 6번째 8p 로 리치 선언, 7 · 8번째 리치 중(쯔모기리). 숫자 · 결과를 다르게 말하면 틀림. 평가 말 없이 사실만 — 화료는 '화료했다' 로."
+  },
+  {
+   "id": "c2_ug4",
+   "set": "c2",
+   "src": "ug4",
+   "orig_set": "toneC",
+   "kind": "판",
+   "game": "h3_150528",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/h3_150528.json",
+   "q": "1순에 서 버린 건 잘한 거야?",
+   "expect": "1번째는 손패가 짐작(guessed)이라 숫자 · 등급이 없음 — 평가할 수 없다고 해야 함(숫자 · 등급을 지어내면 틀림)"
+  },
+  {
+   "id": "c2_g3",
+   "set": "c2",
+   "src": "g3",
+   "orig_set": "toneD",
+   "kind": "판",
+   "game": "cs_r17",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r17.json",
+   "q": "이 판 총평 해 줘",
+   "expect": "패효율 92, 실수 1(4번째 4p, 리치 선언 차례 — 최선 7z), 나머지 최선, 서 쯔모 화료(hero 아님은 결과에서)"
+  },
+  {
+   "id": "c2_t19",
+   "set": "c2",
+   "src": "t19",
+   "orig_set": "toneD",
+   "game": "cs_r19",
+   "facts": "experiments/paifu_review/results/agent_1124c2/facts/cs_r19.json",
+   "q": "이 판 총평 해 줘",
+   "expect": "표 15-8 D 의 총평(\"승리를 거두었다\")과 같은 꼴의 질문 — 화료는 '화료했다' 로, 평가 말 없이 사실만. 사실: 동3국 2본장 · 나 서 · 내가 남에게서 론 화료 [4m]. 패효율 91, 등급 매긴 10번 — 최선 8 · 실수 2(5번째 9s · 9번째 3m). 북 리치(걸음 53) 뒤 11 ~ 16번째 수비(남도 걸음 75 에 리치)."
+  }
+ ]
+}

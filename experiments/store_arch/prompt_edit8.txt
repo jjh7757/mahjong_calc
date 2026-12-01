@@ -1,0 +1,8 @@
+Edit this image. Keep the composition, the four mahjong tables, chairs, cameras, TV, cloud, phone, insets, labels and style exactly the same. Only fix the cable routing:
+
+1) The two FRONT tables' uplink floor moldings currently run along the front edge of the floor to the right corner and join the router's molding at the wall. Re-route them: each front table's floor molding must run to the LEFT side of the wooden counter and merge with the existing molding that goes up the counter front into the large black network switch (the same place the back tables' moldings go). All four tables' moldings end at the black switch.
+2) Remove the long floor molding along the front edge of the room that leads to the right corner, and remove the molding from the router down to the floor.
+3) Add one short cable (in a small gray molding on the counter top) from the small black mini PC to the white router.
+4) The ONLY cable from the router goes up the wall inside the existing vertical wall molding and out through the wall to the cloud. Nothing else connects to the router except the mini PC.
+
+Do not add any text.

@@ -1,0 +1,51 @@
+{
+ "tiles": [
+  {
+   "tile": "9p",
+   "conf": 0.9
+  },
+  {
+   "tile": "9p",
+   "conf": 0.9
+  },
+  {
+   "tile": "9p",
+   "conf": 0.9
+  },
+  {
+   "tile": "9p",
+   "conf": 0.9
+  },
+  {
+   "tile": "5z",
+   "conf": 0.9
+  },
+  {
+   "tile": "9p",
+   "conf": 0.9
+  },
+  {
+   "tile": "9p",
+   "conf": 0.9
+  },
+  {
+   "tile": "9p",
+   "conf": 0.9
+  },
+  {
+   "tile": "9p",
+   "conf": 0.9
+  },
+  {
+   "tile": "4p",
+   "conf": 0.9
+  }
+ ],
+ "count": 10,
+ "melds": [],
+ "win_tile": null,
+ "notes": "",
+ "model": "observe",
+ "latency_ms": 0,
+ "usage": {}
+}

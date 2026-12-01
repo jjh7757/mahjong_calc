@@ -1,0 +1,11074 @@
+[
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__none.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 0,
+   "top": 6,
+   "left": 68
+  },
+  "ms": 94,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 6,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 6,
+    "left": 10
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 6,
+    "left": 10
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 6,
+    "left": 10
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 6,
+    "left": 58
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__r.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 1464,
+   "top": 6,
+   "left": 68
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 1464,
+    "top": 6,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 1464,
+    "top": 6,
+    "left": 10
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1464,
+    "top": 6,
+    "left": 10
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 1464,
+    "top": 6,
+    "left": 10
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 1464,
+    "top": 6,
+    "left": 58
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__b.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 3438,
+   "right": 0,
+   "top": 6,
+   "left": 68
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 10
+   },
+   "0.03": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 10
+   },
+   "0.05": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 10
+   },
+   "0.08": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 58
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__bl.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 3438,
+   "right": 0,
+   "top": 6,
+   "left": 3230
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 2962
+   },
+   "0.02": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 3061
+   },
+   "0.03": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 3172
+   },
+   "0.05": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 3172
+   },
+   "0.08": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 6,
+    "left": 3220
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__btl.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 3438,
+   "right": 0,
+   "top": 1747,
+   "left": 3230
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 1747,
+    "left": 2962
+   },
+   "0.02": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 1747,
+    "left": 3061
+   },
+   "0.03": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 1747,
+    "left": 3172
+   },
+   "0.05": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 1747,
+    "left": 3172
+   },
+   "0.08": {
+    "bottom": 3438,
+    "right": 0,
+    "top": 1747,
+    "left": 3220
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__brtl.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 3438,
+   "right": 1464,
+   "top": 1747,
+   "left": 3230
+  },
+  "ms": 41,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3438,
+    "right": 1464,
+    "top": 1747,
+    "left": 2962
+   },
+   "0.02": {
+    "bottom": 3438,
+    "right": 1464,
+    "top": 1747,
+    "left": 3061
+   },
+   "0.03": {
+    "bottom": 3438,
+    "right": 1464,
+    "top": 1747,
+    "left": 3172
+   },
+   "0.05": {
+    "bottom": 3438,
+    "right": 1464,
+    "top": 1747,
+    "left": 3172
+   },
+   "0.08": {
+    "bottom": 3438,
+    "right": 1464,
+    "top": 1747,
+    "left": 3220
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__none.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 0,
+   "top": 0,
+   "left": 65
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 53
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__r.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 1440,
+   "top": 0,
+   "left": 65
+  },
+  "ms": 52,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 1440,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 1440,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1440,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 1440,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 1440,
+    "top": 0,
+    "left": 53
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__b.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 3164,
+   "right": 0,
+   "top": 0,
+   "left": 65
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 0,
+    "left": 53
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__br.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 3164,
+   "right": 1440,
+   "top": 0,
+   "left": 65
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 0,
+    "left": 53
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__btl.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 3164,
+   "right": 0,
+   "top": 1248,
+   "left": 2786
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 1248,
+    "left": 2590
+   },
+   "0.02": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 1248,
+    "left": 2604
+   },
+   "0.03": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 1248,
+    "left": 2724
+   },
+   "0.05": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 1248,
+    "left": 2724
+   },
+   "0.08": {
+    "bottom": 3164,
+    "right": 0,
+    "top": 1248,
+    "left": 2774
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__brtl.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 3164,
+   "right": 1440,
+   "top": 1248,
+   "left": 2786
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 1248,
+    "left": 2590
+   },
+   "0.02": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 1248,
+    "left": 2604
+   },
+   "0.03": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 1248,
+    "left": 2724
+   },
+   "0.05": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 1248,
+    "left": 2724
+   },
+   "0.08": {
+    "bottom": 3164,
+    "right": 1440,
+    "top": 1248,
+    "left": 2774
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__none.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 13,
+   "right": 0,
+   "top": 0,
+   "left": 171
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 76
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 124
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 124
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 159
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 165
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__l.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 13,
+   "right": 0,
+   "top": 0,
+   "left": 2226
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2123
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2179
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2179
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2214
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2220
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__t.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 13,
+   "right": 0,
+   "top": 1456,
+   "left": 171
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 76
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 124
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 124
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 159
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 165
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__tl.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 13,
+   "right": 0,
+   "top": 1456,
+   "left": 2226
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 2123
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 2179
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 2179
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 2214
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1456,
+    "left": 2220
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__btl.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 2645,
+   "right": 0,
+   "top": 1456,
+   "left": 2226
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2632,
+    "right": 0,
+    "top": 1456,
+    "left": 2123
+   },
+   "0.02": {
+    "bottom": 2632,
+    "right": 0,
+    "top": 1456,
+    "left": 2179
+   },
+   "0.03": {
+    "bottom": 2632,
+    "right": 0,
+    "top": 1456,
+    "left": 2179
+   },
+   "0.05": {
+    "bottom": 2632,
+    "right": 0,
+    "top": 1456,
+    "left": 2214
+   },
+   "0.08": {
+    "bottom": 2632,
+    "right": 0,
+    "top": 1456,
+    "left": 2220
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__brtl.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "right",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 2645,
+   "right": 1973,
+   "top": 1456,
+   "left": 2226
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2632,
+    "right": 1973,
+    "top": 1456,
+    "left": 2123
+   },
+   "0.02": {
+    "bottom": 2632,
+    "right": 1973,
+    "top": 1456,
+    "left": 2179
+   },
+   "0.03": {
+    "bottom": 2632,
+    "right": 1973,
+    "top": 1456,
+    "left": 2179
+   },
+   "0.05": {
+    "bottom": 2632,
+    "right": 1973,
+    "top": 1456,
+    "left": 2214
+   },
+   "0.08": {
+    "bottom": 2632,
+    "right": 1973,
+    "top": 1456,
+    "left": 2220
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__none.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "tenpai": [],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 11,
+   "right": 0,
+   "top": 0,
+   "left": 547
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 34
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 512
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 512
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 539
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 547
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__l.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 11,
+   "right": 0,
+   "top": 0,
+   "left": 2538
+  },
+  "ms": 42,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2001
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2503
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2503
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2530
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 2538
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__b.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2994,
+   "right": 0,
+   "top": 0,
+   "left": 547
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 0,
+    "left": 34
+   },
+   "0.02": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 0,
+    "left": 512
+   },
+   "0.03": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 0,
+    "left": 512
+   },
+   "0.05": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 0,
+    "left": 539
+   },
+   "0.08": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 0,
+    "left": 547
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__bt.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2994,
+   "right": 0,
+   "top": 1416,
+   "left": 547
+  },
+  "ms": 52,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 1416,
+    "left": 34
+   },
+   "0.02": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 1416,
+    "left": 512
+   },
+   "0.03": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 1416,
+    "left": 512
+   },
+   "0.05": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 1416,
+    "left": 539
+   },
+   "0.08": {
+    "bottom": 2983,
+    "right": 0,
+    "top": 1416,
+    "left": 547
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__brl.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 2994,
+   "right": 1984,
+   "top": 0,
+   "left": 2538
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 0,
+    "left": 2001
+   },
+   "0.02": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 0,
+    "left": 2503
+   },
+   "0.03": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 0,
+    "left": 2503
+   },
+   "0.05": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 0,
+    "left": 2530
+   },
+   "0.08": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 0,
+    "left": 2538
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__brtl.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 2994,
+   "right": 1984,
+   "top": 1416,
+   "left": 2538
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 1416,
+    "left": 2001
+   },
+   "0.02": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 1416,
+    "left": 2503
+   },
+   "0.03": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 1416,
+    "left": 2503
+   },
+   "0.05": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 1416,
+    "left": 2530
+   },
+   "0.08": {
+    "bottom": 2983,
+    "right": 1984,
+    "top": 1416,
+    "left": 2538
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__none.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 10,
+   "right": 0,
+   "top": 13,
+   "left": 196
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 4,
+    "right": 0,
+    "top": 13,
+    "left": 28
+   },
+   "0.02": {
+    "bottom": 4,
+    "right": 0,
+    "top": 13,
+    "left": 145
+   },
+   "0.03": {
+    "bottom": 4,
+    "right": 0,
+    "top": 13,
+    "left": 145
+   },
+   "0.05": {
+    "bottom": 4,
+    "right": 0,
+    "top": 13,
+    "left": 145
+   },
+   "0.08": {
+    "bottom": 4,
+    "right": 0,
+    "top": 13,
+    "left": 196
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__b.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2018,
+   "right": 0,
+   "top": 13,
+   "left": 196
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 13,
+    "left": 28
+   },
+   "0.02": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 13,
+    "left": 145
+   },
+   "0.03": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 13,
+    "left": 145
+   },
+   "0.05": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 13,
+    "left": 145
+   },
+   "0.08": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 13,
+    "left": 196
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__r.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 10,
+   "right": 1676,
+   "top": 13,
+   "left": 196
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 13,
+    "left": 28
+   },
+   "0.02": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 13,
+    "left": 145
+   },
+   "0.03": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 13,
+    "left": 145
+   },
+   "0.05": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 13,
+    "left": 145
+   },
+   "0.08": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 13,
+    "left": 196
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__bt.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2018,
+   "right": 0,
+   "top": 1006,
+   "left": 196
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 1006,
+    "left": 28
+   },
+   "0.02": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 1006,
+    "left": 145
+   },
+   "0.03": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 1006,
+    "left": 145
+   },
+   "0.05": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 1006,
+    "left": 145
+   },
+   "0.08": {
+    "bottom": 2012,
+    "right": 0,
+    "top": 1006,
+    "left": 196
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__rtl.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "right",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 10,
+   "right": 1676,
+   "top": 1006,
+   "left": 1819
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 1006,
+    "left": 1568
+   },
+   "0.02": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 1006,
+    "left": 1768
+   },
+   "0.03": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 1006,
+    "left": 1768
+   },
+   "0.05": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 1006,
+    "left": 1768
+   },
+   "0.08": {
+    "bottom": 4,
+    "right": 1676,
+    "top": 1006,
+    "left": 1819
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__brtl.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 2018,
+   "right": 1676,
+   "top": 1006,
+   "left": 1819
+  },
+  "ms": 42,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2012,
+    "right": 1676,
+    "top": 1006,
+    "left": 1568
+   },
+   "0.02": {
+    "bottom": 2012,
+    "right": 1676,
+    "top": 1006,
+    "left": 1768
+   },
+   "0.03": {
+    "bottom": 2012,
+    "right": 1676,
+    "top": 1006,
+    "left": 1768
+   },
+   "0.05": {
+    "bottom": 2012,
+    "right": 1676,
+    "top": 1006,
+    "left": 1768
+   },
+   "0.08": {
+    "bottom": 2012,
+    "right": 1676,
+    "top": 1006,
+    "left": 1819
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__none.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 11,
+   "right": 0,
+   "top": 18,
+   "left": 148
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 18,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 18,
+    "left": 106
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 18,
+    "left": 106
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 18,
+    "left": 106
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 18,
+    "left": 148
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__b.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2036,
+   "right": 0,
+   "top": 18,
+   "left": 148
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 18,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 18,
+    "left": 106
+   },
+   "0.03": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 18,
+    "left": 106
+   },
+   "0.05": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 18,
+    "left": 106
+   },
+   "0.08": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 18,
+    "left": 148
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__t.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 11,
+   "right": 0,
+   "top": 1009,
+   "left": 148
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1009,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1009,
+    "left": 106
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1009,
+    "left": 106
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1009,
+    "left": 106
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1009,
+    "left": 148
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__br.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "faceUp": [
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 2036,
+   "right": 1803,
+   "top": 18,
+   "left": 148
+  },
+  "ms": 42,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 18,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 18,
+    "left": 106
+   },
+   "0.03": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 18,
+    "left": 106
+   },
+   "0.05": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 18,
+    "left": 106
+   },
+   "0.08": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 18,
+    "left": 148
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__btl.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 2036,
+   "right": 0,
+   "top": 1009,
+   "left": 1830
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 1009,
+    "left": 1594
+   },
+   "0.02": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 1009,
+    "left": 1788
+   },
+   "0.03": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 1009,
+    "left": 1788
+   },
+   "0.05": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 1009,
+    "left": 1788
+   },
+   "0.08": {
+    "bottom": 2025,
+    "right": 0,
+    "top": 1009,
+    "left": 1830
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__brtl.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 2036,
+   "right": 1803,
+   "top": 1009,
+   "left": 1830
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 1009,
+    "left": 1594
+   },
+   "0.02": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 1009,
+    "left": 1788
+   },
+   "0.03": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 1009,
+    "left": 1788
+   },
+   "0.05": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 1009,
+    "left": 1788
+   },
+   "0.08": {
+    "bottom": 2025,
+    "right": 1803,
+    "top": 1009,
+    "left": 1830
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__none.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 0,
+   "top": 35,
+   "left": 1163
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 16,
+    "left": 16
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 35,
+    "left": 16
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 35,
+    "left": 16
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 35,
+    "left": 16
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 35,
+    "left": 16
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__r.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 696,
+   "top": 35,
+   "left": 1163
+  },
+  "ms": 41,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 696,
+    "top": 16,
+    "left": 16
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 696,
+    "top": 35,
+    "left": 16
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 696,
+    "top": 35,
+    "left": 16
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 696,
+    "top": 35,
+    "left": 16
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 696,
+    "top": 35,
+    "left": 16
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__b.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "left",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 907,
+   "right": 0,
+   "top": 35,
+   "left": 1163
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 907,
+    "right": 0,
+    "top": 16,
+    "left": 16
+   },
+   "0.02": {
+    "bottom": 907,
+    "right": 0,
+    "top": 35,
+    "left": 16
+   },
+   "0.03": {
+    "bottom": 907,
+    "right": 0,
+    "top": 35,
+    "left": 16
+   },
+   "0.05": {
+    "bottom": 907,
+    "right": 0,
+    "top": 35,
+    "left": 16
+   },
+   "0.08": {
+    "bottom": 907,
+    "right": 0,
+    "top": 35,
+    "left": 16
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__bl.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 907,
+   "right": 0,
+   "top": 35,
+   "left": 2008
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 907,
+    "right": 0,
+    "top": 16,
+    "left": 861
+   },
+   "0.02": {
+    "bottom": 907,
+    "right": 0,
+    "top": 35,
+    "left": 861
+   },
+   "0.03": {
+    "bottom": 907,
+    "right": 0,
+    "top": 35,
+    "left": 861
+   },
+   "0.05": {
+    "bottom": 907,
+    "right": 0,
+    "top": 35,
+    "left": 861
+   },
+   "0.08": {
+    "bottom": 907,
+    "right": 0,
+    "top": 35,
+    "left": 861
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__btl.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 907,
+   "right": 0,
+   "top": 761,
+   "left": 2008
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 907,
+    "right": 0,
+    "top": 742,
+    "left": 861
+   },
+   "0.02": {
+    "bottom": 907,
+    "right": 0,
+    "top": 761,
+    "left": 861
+   },
+   "0.03": {
+    "bottom": 907,
+    "right": 0,
+    "top": 761,
+    "left": 861
+   },
+   "0.05": {
+    "bottom": 907,
+    "right": 0,
+    "top": 761,
+    "left": 861
+   },
+   "0.08": {
+    "bottom": 907,
+    "right": 0,
+    "top": 761,
+    "left": 861
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__brtl.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 907,
+   "right": 696,
+   "top": 761,
+   "left": 2008
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 907,
+    "right": 696,
+    "top": 742,
+    "left": 861
+   },
+   "0.02": {
+    "bottom": 907,
+    "right": 696,
+    "top": 761,
+    "left": 861
+   },
+   "0.03": {
+    "bottom": 907,
+    "right": 696,
+    "top": 761,
+    "left": 861
+   },
+   "0.05": {
+    "bottom": 907,
+    "right": 696,
+    "top": 761,
+    "left": 861
+   },
+   "0.08": {
+    "bottom": 907,
+    "right": 696,
+    "top": 761,
+    "left": 861
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__none.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 0,
+   "top": 65,
+   "left": 103
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 54,
+    "left": 103
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 65,
+    "left": 103
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 65,
+    "left": 103
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 65,
+    "left": 103
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 65,
+    "left": 103
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__r.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 1691,
+   "top": 65,
+   "left": 103
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 54,
+    "left": 103
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 65,
+    "left": 103
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 65,
+    "left": 103
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 65,
+    "left": 103
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 65,
+    "left": 103
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__t.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 0,
+   "top": 1954,
+   "left": 103
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1943,
+    "left": 103
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1954,
+    "left": 103
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1954,
+    "left": 103
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1954,
+    "left": 103
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1954,
+    "left": 103
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__rt.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 1691,
+   "top": 1954,
+   "left": 103
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 1943,
+    "left": 103
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 1954,
+    "left": 103
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 1954,
+    "left": 103
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 1954,
+    "left": 103
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 1691,
+    "top": 1954,
+    "left": 103
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__brl.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1942,
+   "right": 1691,
+   "top": 65,
+   "left": 1831
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 54,
+    "left": 1831
+   },
+   "0.02": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 65,
+    "left": 1831
+   },
+   "0.03": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 65,
+    "left": 1831
+   },
+   "0.05": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 65,
+    "left": 1831
+   },
+   "0.08": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 65,
+    "left": 1831
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__brtl.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1942,
+   "right": 1691,
+   "top": 1954,
+   "left": 1831
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 1943,
+    "left": 1831
+   },
+   "0.02": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 1954,
+    "left": 1831
+   },
+   "0.03": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 1954,
+    "left": 1831
+   },
+   "0.05": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 1954,
+    "left": 1831
+   },
+   "0.08": {
+    "bottom": 1942,
+    "right": 1691,
+    "top": 1954,
+    "left": 1831
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__none.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 3,
+   "right": 0,
+   "top": 37,
+   "left": 11
+  },
+  "ms": 41,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 27,
+    "left": 11
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 37,
+    "left": 11
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 37,
+    "left": 11
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 37,
+    "left": 11
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 37,
+    "left": 11
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__t.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 3,
+   "right": 0,
+   "top": 1370,
+   "left": 11
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1360,
+    "left": 11
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1370,
+    "left": 11
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1370,
+    "left": 11
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1370,
+    "left": 11
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1370,
+    "left": 11
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__l.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 3,
+   "right": 0,
+   "top": 37,
+   "left": 1873
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 27,
+    "left": 1873
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 37,
+    "left": 1873
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 37,
+    "left": 1873
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 37,
+    "left": 1873
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 37,
+    "left": 1873
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__tl.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 3,
+   "right": 0,
+   "top": 1370,
+   "left": 1873
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1360,
+    "left": 1873
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1370,
+    "left": 1873
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1370,
+    "left": 1873
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1370,
+    "left": 1873
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1370,
+    "left": 1873
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__brl.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 865,
+   "right": 1522,
+   "top": 37,
+   "left": 1873
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 27,
+    "left": 1873
+   },
+   "0.02": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 37,
+    "left": 1873
+   },
+   "0.03": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 37,
+    "left": 1873
+   },
+   "0.05": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 37,
+    "left": 1873
+   },
+   "0.08": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 37,
+    "left": 1873
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__brtl.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "right",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 865,
+   "right": 1522,
+   "top": 1370,
+   "left": 1873
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 1360,
+    "left": 1873
+   },
+   "0.02": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 1370,
+    "left": 1873
+   },
+   "0.03": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 1370,
+    "left": 1873
+   },
+   "0.05": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 1370,
+    "left": 1873
+   },
+   "0.08": {
+    "bottom": 862,
+    "right": 1522,
+    "top": 1370,
+    "left": 1873
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__none.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 5,
+   "top": 110,
+   "left": 0
+  },
+  "ms": 42,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 5,
+    "top": 104,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 5,
+    "top": 110,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 5,
+    "top": 110,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 5,
+    "top": 110,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 5,
+    "top": 110,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__b.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1830,
+   "right": 5,
+   "top": 110,
+   "left": 0
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1830,
+    "right": 5,
+    "top": 104,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1830,
+    "right": 5,
+    "top": 110,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 1830,
+    "right": 5,
+    "top": 110,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 1830,
+    "right": 5,
+    "top": 110,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 1830,
+    "right": 5,
+    "top": 110,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__t.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 5,
+   "top": 2730,
+   "left": 0
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 5,
+    "top": 2724,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 5,
+    "top": 2730,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 5,
+    "top": 2730,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 5,
+    "top": 2730,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 5,
+    "top": 2730,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__br.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "faceUp": [
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1830,
+   "right": 1967,
+   "top": 110,
+   "left": 0
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 104,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 110,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 110,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 110,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 110,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__brt.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1830,
+   "right": 1967,
+   "top": 2730,
+   "left": 0
+  },
+  "ms": 52,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2724,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2730,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2730,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2730,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2730,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__brtl.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1830,
+   "right": 1967,
+   "top": 2730,
+   "left": 2043
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2724,
+    "left": 2043
+   },
+   "0.02": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2730,
+    "left": 2043
+   },
+   "0.03": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2730,
+    "left": 2043
+   },
+   "0.05": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2730,
+    "left": 2043
+   },
+   "0.08": {
+    "bottom": 1830,
+    "right": 1967,
+    "top": 2730,
+    "left": 2043
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__none.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 32,
+   "right": 25,
+   "top": 116,
+   "left": 3
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__r.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 32,
+   "right": 1615,
+   "top": 116,
+   "left": 3
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 32,
+    "right": 1615,
+    "top": 116,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 32,
+    "right": 1615,
+    "top": 116,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 32,
+    "right": 1615,
+    "top": 116,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 32,
+    "right": 1615,
+    "top": 116,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 32,
+    "right": 1615,
+    "top": 116,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__l.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 32,
+   "right": 25,
+   "top": 116,
+   "left": 2919
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 2421
+   },
+   "0.02": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 2858
+   },
+   "0.03": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 2911
+   },
+   "0.05": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 2919
+   },
+   "0.08": {
+    "bottom": 32,
+    "right": 25,
+    "top": 116,
+    "left": 2919
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__bl.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1822,
+   "right": 25,
+   "top": 116,
+   "left": 2919
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1548,
+    "right": 25,
+    "top": 116,
+    "left": 2421
+   },
+   "0.02": {
+    "bottom": 1822,
+    "right": 25,
+    "top": 116,
+    "left": 2842
+   },
+   "0.03": {
+    "bottom": 1822,
+    "right": 25,
+    "top": 116,
+    "left": 2911
+   },
+   "0.05": {
+    "bottom": 1822,
+    "right": 25,
+    "top": 116,
+    "left": 2919
+   },
+   "0.08": {
+    "bottom": 1822,
+    "right": 25,
+    "top": 116,
+    "left": 2919
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__btl.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1822,
+   "right": 25,
+   "top": 3249,
+   "left": 2919
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1548,
+    "right": 25,
+    "top": 3249,
+    "left": 2421
+   },
+   "0.02": {
+    "bottom": 1822,
+    "right": 25,
+    "top": 3249,
+    "left": 2858
+   },
+   "0.03": {
+    "bottom": 1822,
+    "right": 25,
+    "top": 3249,
+    "left": 2911
+   },
+   "0.05": {
+    "bottom": 1822,
+    "right": 25,
+    "top": 3249,
+    "left": 2919
+   },
+   "0.08": {
+    "bottom": 1822,
+    "right": 25,
+    "top": 3249,
+    "left": 2919
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__brtl.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1822,
+   "right": 1615,
+   "top": 3249,
+   "left": 2919
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1548,
+    "right": 1615,
+    "top": 3249,
+    "left": 2421
+   },
+   "0.02": {
+    "bottom": 1822,
+    "right": 1615,
+    "top": 3249,
+    "left": 2858
+   },
+   "0.03": {
+    "bottom": 1822,
+    "right": 1615,
+    "top": 3249,
+    "left": 2911
+   },
+   "0.05": {
+    "bottom": 1822,
+    "right": 1615,
+    "top": 3249,
+    "left": 2919
+   },
+   "0.08": {
+    "bottom": 1822,
+    "right": 1615,
+    "top": 3249,
+    "left": 2919
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__none.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 23,
+   "right": 6,
+   "top": 152,
+   "left": 227
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 23,
+    "right": 3,
+    "top": 148,
+    "left": 227
+   },
+   "0.02": {
+    "bottom": 23,
+    "right": 6,
+    "top": 152,
+    "left": 227
+   },
+   "0.03": {
+    "bottom": 23,
+    "right": 6,
+    "top": 152,
+    "left": 227
+   },
+   "0.05": {
+    "bottom": 23,
+    "right": 6,
+    "top": 152,
+    "left": 227
+   },
+   "0.08": {
+    "bottom": 23,
+    "right": 6,
+    "top": 152,
+    "left": 227
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__t.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 23,
+   "right": 6,
+   "top": 1780,
+   "left": 227
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 23,
+    "right": 3,
+    "top": 1776,
+    "left": 227
+   },
+   "0.02": {
+    "bottom": 23,
+    "right": 6,
+    "top": 1780,
+    "left": 227
+   },
+   "0.03": {
+    "bottom": 23,
+    "right": 6,
+    "top": 1780,
+    "left": 227
+   },
+   "0.05": {
+    "bottom": 23,
+    "right": 6,
+    "top": 1780,
+    "left": 227
+   },
+   "0.08": {
+    "bottom": 23,
+    "right": 6,
+    "top": 1780,
+    "left": 227
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__l.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 23,
+   "right": 6,
+   "top": 152,
+   "left": 2137
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 23,
+    "right": 3,
+    "top": 148,
+    "left": 1362
+   },
+   "0.02": {
+    "bottom": 23,
+    "right": 6,
+    "top": 152,
+    "left": 2059
+   },
+   "0.03": {
+    "bottom": 23,
+    "right": 6,
+    "top": 152,
+    "left": 2137
+   },
+   "0.05": {
+    "bottom": 23,
+    "right": 6,
+    "top": 152,
+    "left": 2137
+   },
+   "0.08": {
+    "bottom": 23,
+    "right": 6,
+    "top": 152,
+    "left": 2137
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__rt.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 23,
+   "right": 1377,
+   "top": 1780,
+   "left": 227
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 23,
+    "right": 1377,
+    "top": 1776,
+    "left": 227
+   },
+   "0.02": {
+    "bottom": 23,
+    "right": 1377,
+    "top": 1780,
+    "left": 227
+   },
+   "0.03": {
+    "bottom": 23,
+    "right": 1377,
+    "top": 1780,
+    "left": 227
+   },
+   "0.05": {
+    "bottom": 23,
+    "right": 1377,
+    "top": 1780,
+    "left": 227
+   },
+   "0.08": {
+    "bottom": 23,
+    "right": 1377,
+    "top": 1780,
+    "left": 227
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__brl.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1757,
+   "right": 1377,
+   "top": 152,
+   "left": 2137
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 896,
+    "right": 1377,
+    "top": 148,
+    "left": 1362
+   },
+   "0.02": {
+    "bottom": 1559,
+    "right": 1377,
+    "top": 152,
+    "left": 2059
+   },
+   "0.03": {
+    "bottom": 1669,
+    "right": 1377,
+    "top": 152,
+    "left": 2137
+   },
+   "0.05": {
+    "bottom": 1757,
+    "right": 1377,
+    "top": 152,
+    "left": 2137
+   },
+   "0.08": {
+    "bottom": 1757,
+    "right": 1377,
+    "top": 152,
+    "left": 2137
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__brtl.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "top",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1757,
+   "right": 1377,
+   "top": 1780,
+   "left": 2137
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 896,
+    "right": 1377,
+    "top": 1776,
+    "left": 1362
+   },
+   "0.02": {
+    "bottom": 1559,
+    "right": 1377,
+    "top": 1780,
+    "left": 2059
+   },
+   "0.03": {
+    "bottom": 1669,
+    "right": 1377,
+    "top": 1780,
+    "left": 2137
+   },
+   "0.05": {
+    "bottom": 1757,
+    "right": 1377,
+    "top": 1780,
+    "left": 2137
+   },
+   "0.08": {
+    "bottom": 1757,
+    "right": 1377,
+    "top": 1780,
+    "left": 2137
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__none.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 26,
+   "right": 15,
+   "top": 3,
+   "left": 229
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 26,
+    "right": 7,
+    "top": 0,
+    "left": 229
+   },
+   "0.02": {
+    "bottom": 26,
+    "right": 15,
+    "top": 3,
+    "left": 229
+   },
+   "0.03": {
+    "bottom": 26,
+    "right": 15,
+    "top": 3,
+    "left": 229
+   },
+   "0.05": {
+    "bottom": 26,
+    "right": 15,
+    "top": 3,
+    "left": 229
+   },
+   "0.08": {
+    "bottom": 26,
+    "right": 15,
+    "top": 3,
+    "left": 229
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__t.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 26,
+   "right": 15,
+   "top": 1808,
+   "left": 229
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 26,
+    "right": 7,
+    "top": 1805,
+    "left": 229
+   },
+   "0.02": {
+    "bottom": 26,
+    "right": 15,
+    "top": 1808,
+    "left": 229
+   },
+   "0.03": {
+    "bottom": 26,
+    "right": 15,
+    "top": 1808,
+    "left": 229
+   },
+   "0.05": {
+    "bottom": 26,
+    "right": 15,
+    "top": 1808,
+    "left": 229
+   },
+   "0.08": {
+    "bottom": 26,
+    "right": 15,
+    "top": 1808,
+    "left": 229
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__l.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 26,
+   "right": 15,
+   "top": 3,
+   "left": 1916
+  },
+  "ms": 42,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 26,
+    "right": 7,
+    "top": 0,
+    "left": 1518
+   },
+   "0.02": {
+    "bottom": 26,
+    "right": 15,
+    "top": 3,
+    "left": 1832
+   },
+   "0.03": {
+    "bottom": 26,
+    "right": 15,
+    "top": 3,
+    "left": 1916
+   },
+   "0.05": {
+    "bottom": 26,
+    "right": 15,
+    "top": 3,
+    "left": 1916
+   },
+   "0.08": {
+    "bottom": 26,
+    "right": 15,
+    "top": 3,
+    "left": 1916
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__bl.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1535,
+   "right": 15,
+   "top": 3,
+   "left": 1916
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 963,
+    "right": 7,
+    "top": 0,
+    "left": 1518
+   },
+   "0.02": {
+    "bottom": 1332,
+    "right": 15,
+    "top": 3,
+    "left": 1832
+   },
+   "0.03": {
+    "bottom": 1442,
+    "right": 15,
+    "top": 3,
+    "left": 1916
+   },
+   "0.05": {
+    "bottom": 1535,
+    "right": 15,
+    "top": 3,
+    "left": 1916
+   },
+   "0.08": {
+    "bottom": 1535,
+    "right": 15,
+    "top": 3,
+    "left": 1916
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__brt.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1535,
+   "right": 1527,
+   "top": 1808,
+   "left": 229
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 963,
+    "right": 1527,
+    "top": 1805,
+    "left": 229
+   },
+   "0.02": {
+    "bottom": 1332,
+    "right": 1527,
+    "top": 1808,
+    "left": 229
+   },
+   "0.03": {
+    "bottom": 1442,
+    "right": 1527,
+    "top": 1808,
+    "left": 229
+   },
+   "0.05": {
+    "bottom": 1535,
+    "right": 1527,
+    "top": 1808,
+    "left": 229
+   },
+   "0.08": {
+    "bottom": 1535,
+    "right": 1527,
+    "top": 1808,
+    "left": 229
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__brtl.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "top",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1535,
+   "right": 1527,
+   "top": 1808,
+   "left": 1916
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 963,
+    "right": 1527,
+    "top": 1805,
+    "left": 1518
+   },
+   "0.02": {
+    "bottom": 1332,
+    "right": 1527,
+    "top": 1808,
+    "left": 1832
+   },
+   "0.03": {
+    "bottom": 1442,
+    "right": 1527,
+    "top": 1808,
+    "left": 1916
+   },
+   "0.05": {
+    "bottom": 1535,
+    "right": 1527,
+    "top": 1808,
+    "left": 1916
+   },
+   "0.08": {
+    "bottom": 1535,
+    "right": 1527,
+    "top": 1808,
+    "left": 1916
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__none.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 87,
+   "right": 100,
+   "top": 87,
+   "left": 0
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 87,
+    "right": 100,
+    "top": 21,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 87,
+    "right": 100,
+    "top": 87,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 87,
+    "right": 100,
+    "top": 87,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 87,
+    "right": 100,
+    "top": 87,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 87,
+    "right": 100,
+    "top": 87,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__l.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 87,
+   "right": 100,
+   "top": 87,
+   "left": 2179
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 87,
+    "right": 100,
+    "top": 21,
+    "left": 2179
+   },
+   "0.02": {
+    "bottom": 87,
+    "right": 100,
+    "top": 87,
+    "left": 2179
+   },
+   "0.03": {
+    "bottom": 87,
+    "right": 100,
+    "top": 87,
+    "left": 2179
+   },
+   "0.05": {
+    "bottom": 87,
+    "right": 100,
+    "top": 87,
+    "left": 2179
+   },
+   "0.08": {
+    "bottom": 87,
+    "right": 100,
+    "top": 87,
+    "left": 2179
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__b.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1684,
+   "right": 100,
+   "top": 87,
+   "left": 0
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 87,
+    "right": 100,
+    "top": 21,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 171,
+    "right": 100,
+    "top": 87,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 311,
+    "right": 100,
+    "top": 87,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 930,
+    "right": 100,
+    "top": 87,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 1684,
+    "right": 100,
+    "top": 87,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__rt.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 87,
+   "right": 2144,
+   "top": 3212,
+   "left": 0
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 87,
+    "right": 1180,
+    "top": 3184,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 87,
+    "right": 2071,
+    "top": 3212,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 87,
+    "right": 2144,
+    "top": 3212,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 87,
+    "right": 2144,
+    "top": 3212,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 87,
+    "right": 2144,
+    "top": 3212,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__rtl.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 87,
+   "right": 2144,
+   "top": 3212,
+   "left": 2179
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 87,
+    "right": 1180,
+    "top": 3184,
+    "left": 2179
+   },
+   "0.02": {
+    "bottom": 87,
+    "right": 2071,
+    "top": 3212,
+    "left": 2179
+   },
+   "0.03": {
+    "bottom": 87,
+    "right": 2144,
+    "top": 3212,
+    "left": 2179
+   },
+   "0.05": {
+    "bottom": 87,
+    "right": 2144,
+    "top": 3212,
+    "left": 2179
+   },
+   "0.08": {
+    "bottom": 87,
+    "right": 2144,
+    "top": 3212,
+    "left": 2179
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__brtl.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1684,
+   "right": 2144,
+   "top": 3212,
+   "left": 2179
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 87,
+    "right": 1180,
+    "top": 3180,
+    "left": 2179
+   },
+   "0.02": {
+    "bottom": 171,
+    "right": 2068,
+    "top": 3212,
+    "left": 2179
+   },
+   "0.03": {
+    "bottom": 311,
+    "right": 2144,
+    "top": 3212,
+    "left": 2179
+   },
+   "0.05": {
+    "bottom": 930,
+    "right": 2144,
+    "top": 3212,
+    "left": 2179
+   },
+   "0.08": {
+    "bottom": 1684,
+    "right": 2144,
+    "top": 3212,
+    "left": 2179
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__none.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 5,
+   "top": 62,
+   "left": 0
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 5,
+    "top": 57,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 5,
+    "top": 62,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 5,
+    "top": 62,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 5,
+    "top": 62,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 5,
+    "top": 62,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__b.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 634,
+   "right": 5,
+   "top": 62,
+   "left": 0
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 634,
+    "right": 5,
+    "top": 57,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 634,
+    "right": 5,
+    "top": 62,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 634,
+    "right": 5,
+    "top": 62,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 634,
+    "right": 5,
+    "top": 62,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 634,
+    "right": 5,
+    "top": 62,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__t.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 5,
+   "top": 1554,
+   "left": 0
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 5,
+    "top": 1549,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 5,
+    "top": 1554,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 5,
+    "top": 1554,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 5,
+    "top": 1554,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 5,
+    "top": 1554,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__bt.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 634,
+   "right": 5,
+   "top": 1554,
+   "left": 0
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 634,
+    "right": 5,
+    "top": 1549,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 634,
+    "right": 5,
+    "top": 1554,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 634,
+    "right": 5,
+    "top": 1554,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 634,
+    "right": 5,
+    "top": 1554,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 634,
+    "right": 5,
+    "top": 1554,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__brl.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 634,
+   "right": 1590,
+   "top": 62,
+   "left": 1498
+  },
+  "ms": 41,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 634,
+    "right": 1156,
+    "top": 57,
+    "left": 1498
+   },
+   "0.02": {
+    "bottom": 634,
+    "right": 1542,
+    "top": 62,
+    "left": 1498
+   },
+   "0.03": {
+    "bottom": 634,
+    "right": 1590,
+    "top": 62,
+    "left": 1498
+   },
+   "0.05": {
+    "bottom": 634,
+    "right": 1590,
+    "top": 62,
+    "left": 1498
+   },
+   "0.08": {
+    "bottom": 634,
+    "right": 1590,
+    "top": 62,
+    "left": 1498
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__brtl.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "top",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 634,
+   "right": 1590,
+   "top": 1554,
+   "left": 1498
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 634,
+    "right": 1156,
+    "top": 1549,
+    "left": 1498
+   },
+   "0.02": {
+    "bottom": 634,
+    "right": 1542,
+    "top": 1554,
+    "left": 1498
+   },
+   "0.03": {
+    "bottom": 634,
+    "right": 1590,
+    "top": 1554,
+    "left": 1498
+   },
+   "0.05": {
+    "bottom": 634,
+    "right": 1590,
+    "top": 1554,
+    "left": 1498
+   },
+   "0.08": {
+    "bottom": 634,
+    "right": 1590,
+    "top": 1554,
+    "left": 1498
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__none.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 4,
+   "right": 204,
+   "top": 24,
+   "left": 615
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 195,
+    "top": 24,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 4,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.03": {
+    "bottom": 4,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.05": {
+    "bottom": 4,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.08": {
+    "bottom": 4,
+    "right": 204,
+    "top": 24,
+    "left": 59
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__l.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 4,
+   "right": 204,
+   "top": 24,
+   "left": 615
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 195,
+    "top": 24,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 4,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.03": {
+    "bottom": 4,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.05": {
+    "bottom": 4,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.08": {
+    "bottom": 4,
+    "right": 204,
+    "top": 24,
+    "left": 59
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__b.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1546,
+   "right": 204,
+   "top": 24,
+   "left": 615
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1471,
+    "right": 195,
+    "top": 24,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.03": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.05": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.08": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 24,
+    "left": 59
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__bl.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1546,
+   "right": 204,
+   "top": 24,
+   "left": 615
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1471,
+    "right": 195,
+    "top": 24,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.03": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.05": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 24,
+    "left": 5
+   },
+   "0.08": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 24,
+    "left": 59
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__btl.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1546,
+   "right": 204,
+   "top": 2005,
+   "left": 615
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1471,
+    "right": 195,
+    "top": 2005,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 2005,
+    "left": 5
+   },
+   "0.03": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 2005,
+    "left": 5
+   },
+   "0.05": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 2005,
+    "left": 5
+   },
+   "0.08": {
+    "bottom": 1546,
+    "right": 204,
+    "top": 2005,
+    "left": 59
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__brtl.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1546,
+   "right": 1781,
+   "top": 2005,
+   "left": 615
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1471,
+    "right": 1772,
+    "top": 2005,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1546,
+    "right": 1781,
+    "top": 2005,
+    "left": 5
+   },
+   "0.03": {
+    "bottom": 1546,
+    "right": 1781,
+    "top": 2005,
+    "left": 5
+   },
+   "0.05": {
+    "bottom": 1546,
+    "right": 1781,
+    "top": 2005,
+    "left": 5
+   },
+   "0.08": {
+    "bottom": 1546,
+    "right": 1781,
+    "top": 2005,
+    "left": 59
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__none.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 10,
+   "top": 3,
+   "left": 97
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 6,
+    "top": 3,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 10,
+    "top": 3,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 10,
+    "top": 3,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 10,
+    "top": 3,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 10,
+    "top": 3,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__r.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 1916,
+   "top": 3,
+   "left": 97
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 1912,
+    "top": 3,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 1916,
+    "top": 3,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1916,
+    "top": 3,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 1916,
+    "top": 3,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 1916,
+    "top": 3,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__l.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 10,
+   "top": 3,
+   "left": 1974
+  },
+  "ms": 53,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 6,
+    "top": 3,
+    "left": 1877
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 10,
+    "top": 3,
+    "left": 1877
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 10,
+    "top": 3,
+    "left": 1877
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 10,
+    "top": 3,
+    "left": 1877
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 10,
+    "top": 3,
+    "left": 1877
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__br.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "faceUp": [
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1716,
+   "right": 1916,
+   "top": 3,
+   "left": 97
+  },
+  "ms": 58,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1584,
+    "right": 1912,
+    "top": 3,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1716,
+    "right": 1916,
+    "top": 3,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 1716,
+    "right": 1916,
+    "top": 3,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 1716,
+    "right": 1916,
+    "top": 3,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 1716,
+    "right": 1916,
+    "top": 3,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__rtl.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 1916,
+   "top": 2169,
+   "left": 1974
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 1912,
+    "top": 2169,
+    "left": 1877
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 1916,
+    "top": 2169,
+    "left": 1877
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1916,
+    "top": 2169,
+    "left": 1877
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 1916,
+    "top": 2169,
+    "left": 1877
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 1916,
+    "top": 2169,
+    "left": 1877
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__brtl.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1716,
+   "right": 1916,
+   "top": 2169,
+   "left": 1974
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1584,
+    "right": 1912,
+    "top": 2169,
+    "left": 1877
+   },
+   "0.02": {
+    "bottom": 1716,
+    "right": 1916,
+    "top": 2169,
+    "left": 1877
+   },
+   "0.03": {
+    "bottom": 1716,
+    "right": 1916,
+    "top": 2169,
+    "left": 1877
+   },
+   "0.05": {
+    "bottom": 1716,
+    "right": 1916,
+    "top": 2169,
+    "left": 1877
+   },
+   "0.08": {
+    "bottom": 1716,
+    "right": 1916,
+    "top": 2169,
+    "left": 1877
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__none.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 61,
+   "right": 0,
+   "top": 248,
+   "left": 15
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 11,
+    "right": 0,
+    "top": 248,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 61,
+    "right": 0,
+    "top": 248,
+    "left": 15
+   },
+   "0.03": {
+    "bottom": 61,
+    "right": 0,
+    "top": 248,
+    "left": 15
+   },
+   "0.05": {
+    "bottom": 61,
+    "right": 0,
+    "top": 248,
+    "left": 15
+   },
+   "0.08": {
+    "bottom": 61,
+    "right": 0,
+    "top": 248,
+    "left": 15
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__t.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 61,
+   "right": 0,
+   "top": 2486,
+   "left": 15
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 11,
+    "right": 0,
+    "top": 2486,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 61,
+    "right": 0,
+    "top": 2486,
+    "left": 15
+   },
+   "0.03": {
+    "bottom": 61,
+    "right": 0,
+    "top": 2486,
+    "left": 15
+   },
+   "0.05": {
+    "bottom": 61,
+    "right": 0,
+    "top": 2486,
+    "left": 15
+   },
+   "0.08": {
+    "bottom": 61,
+    "right": 0,
+    "top": 2486,
+    "left": 15
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__b.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2224,
+   "right": 0,
+   "top": 248,
+   "left": 15
+  },
+  "ms": 55,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2174,
+    "right": 0,
+    "top": 248,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 2224,
+    "right": 0,
+    "top": 248,
+    "left": 15
+   },
+   "0.03": {
+    "bottom": 2224,
+    "right": 0,
+    "top": 248,
+    "left": 15
+   },
+   "0.05": {
+    "bottom": 2224,
+    "right": 0,
+    "top": 248,
+    "left": 15
+   },
+   "0.08": {
+    "bottom": 2224,
+    "right": 0,
+    "top": 248,
+    "left": 15
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__rt.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 61,
+   "right": 2474,
+   "top": 2486,
+   "left": 15
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 11,
+    "right": 2474,
+    "top": 2486,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 61,
+    "right": 2474,
+    "top": 2486,
+    "left": 15
+   },
+   "0.03": {
+    "bottom": 61,
+    "right": 2474,
+    "top": 2486,
+    "left": 15
+   },
+   "0.05": {
+    "bottom": 61,
+    "right": 2474,
+    "top": 2486,
+    "left": 15
+   },
+   "0.08": {
+    "bottom": 61,
+    "right": 2474,
+    "top": 2486,
+    "left": 15
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__rtl.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 61,
+   "right": 2474,
+   "top": 2486,
+   "left": 2346
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 11,
+    "right": 2474,
+    "top": 2486,
+    "left": 2338
+   },
+   "0.02": {
+    "bottom": 61,
+    "right": 2474,
+    "top": 2486,
+    "left": 2346
+   },
+   "0.03": {
+    "bottom": 61,
+    "right": 2474,
+    "top": 2486,
+    "left": 2346
+   },
+   "0.05": {
+    "bottom": 61,
+    "right": 2474,
+    "top": 2486,
+    "left": 2346
+   },
+   "0.08": {
+    "bottom": 61,
+    "right": 2474,
+    "top": 2486,
+    "left": 2346
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__brtl.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "left",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2224,
+   "right": 2474,
+   "top": 2486,
+   "left": 2346
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2174,
+    "right": 2474,
+    "top": 2486,
+    "left": 2338
+   },
+   "0.02": {
+    "bottom": 2224,
+    "right": 2474,
+    "top": 2486,
+    "left": 2346
+   },
+   "0.03": {
+    "bottom": 2224,
+    "right": 2474,
+    "top": 2486,
+    "left": 2346
+   },
+   "0.05": {
+    "bottom": 2224,
+    "right": 2474,
+    "top": 2486,
+    "left": 2346
+   },
+   "0.08": {
+    "bottom": 2224,
+    "right": 2474,
+    "top": 2486,
+    "left": 2346
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__none.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 82,
+   "right": 25,
+   "top": 0,
+   "left": 212
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 7,
+    "right": 6,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 82,
+    "right": 25,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 82,
+    "right": 25,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 82,
+    "right": 25,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 82,
+    "right": 25,
+    "top": 0,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__l.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 82,
+   "right": 25,
+   "top": 0,
+   "left": 1721
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 7,
+    "right": 6,
+    "top": 0,
+    "left": 1512
+   },
+   "0.02": {
+    "bottom": 82,
+    "right": 25,
+    "top": 0,
+    "left": 1512
+   },
+   "0.03": {
+    "bottom": 82,
+    "right": 25,
+    "top": 0,
+    "left": 1512
+   },
+   "0.05": {
+    "bottom": 82,
+    "right": 25,
+    "top": 0,
+    "left": 1512
+   },
+   "0.08": {
+    "bottom": 82,
+    "right": 25,
+    "top": 0,
+    "left": 1512
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__r.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 82,
+   "right": 1790,
+   "top": 0,
+   "left": 212
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 7,
+    "right": 1771,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 82,
+    "right": 1790,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 82,
+    "right": 1790,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 82,
+    "right": 1790,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 82,
+    "right": 1790,
+    "top": 0,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__br.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "faceUp": [
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1921,
+   "right": 1790,
+   "top": 0,
+   "left": 212
+  },
+  "ms": 53,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1846,
+    "right": 1771,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 0,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__brt.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1921,
+   "right": 1790,
+   "top": 2096,
+   "left": 212
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1846,
+    "right": 1771,
+    "top": 2096,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 2096,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 2096,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 2096,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 2096,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__brtl.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1921,
+   "right": 1790,
+   "top": 2096,
+   "left": 1721
+  },
+  "ms": 55,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1846,
+    "right": 1771,
+    "top": 2096,
+    "left": 1512
+   },
+   "0.02": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 2096,
+    "left": 1512
+   },
+   "0.03": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 2096,
+    "left": 1512
+   },
+   "0.05": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 2096,
+    "left": 1512
+   },
+   "0.08": {
+    "bottom": 1921,
+    "right": 1790,
+    "top": 2096,
+    "left": 1512
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__none.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 36,
+   "right": 79,
+   "top": 3,
+   "left": 3
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 18,
+    "right": 8,
+    "top": 3,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 36,
+    "right": 79,
+    "top": 3,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 36,
+    "right": 79,
+    "top": 3,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 36,
+    "right": 79,
+    "top": 3,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 36,
+    "right": 79,
+    "top": 3,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__l.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 36,
+   "right": 79,
+   "top": 3,
+   "left": 1414
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 18,
+    "right": 8,
+    "top": 3,
+    "left": 1411
+   },
+   "0.02": {
+    "bottom": 36,
+    "right": 79,
+    "top": 3,
+    "left": 1411
+   },
+   "0.03": {
+    "bottom": 36,
+    "right": 79,
+    "top": 3,
+    "left": 1411
+   },
+   "0.05": {
+    "bottom": 36,
+    "right": 79,
+    "top": 3,
+    "left": 1411
+   },
+   "0.08": {
+    "bottom": 36,
+    "right": 79,
+    "top": 3,
+    "left": 1411
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__t.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 36,
+   "right": 79,
+   "top": 2045,
+   "left": 3
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 18,
+    "right": 8,
+    "top": 2045,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 36,
+    "right": 79,
+    "top": 2045,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 36,
+    "right": 79,
+    "top": 2045,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 36,
+    "right": 79,
+    "top": 2045,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 36,
+    "right": 79,
+    "top": 2045,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__rt.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 36,
+   "right": 2034,
+   "top": 2045,
+   "left": 3
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 18,
+    "right": 1732,
+    "top": 2045,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 36,
+    "right": 1935,
+    "top": 2045,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 36,
+    "right": 1935,
+    "top": 2045,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 36,
+    "right": 2034,
+    "top": 2045,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 36,
+    "right": 2034,
+    "top": 2045,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__btl.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1763,
+   "right": 79,
+   "top": 2045,
+   "left": 1414
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1745,
+    "right": 8,
+    "top": 2045,
+    "left": 1411
+   },
+   "0.02": {
+    "bottom": 1763,
+    "right": 79,
+    "top": 2045,
+    "left": 1411
+   },
+   "0.03": {
+    "bottom": 1763,
+    "right": 79,
+    "top": 2045,
+    "left": 1411
+   },
+   "0.05": {
+    "bottom": 1763,
+    "right": 79,
+    "top": 2045,
+    "left": 1411
+   },
+   "0.08": {
+    "bottom": 1763,
+    "right": 79,
+    "top": 2045,
+    "left": 1411
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__brtl.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1763,
+   "right": 2034,
+   "top": 2045,
+   "left": 1414
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1745,
+    "right": 1732,
+    "top": 2045,
+    "left": 1411
+   },
+   "0.02": {
+    "bottom": 1763,
+    "right": 1935,
+    "top": 2045,
+    "left": 1411
+   },
+   "0.03": {
+    "bottom": 1763,
+    "right": 1935,
+    "top": 2045,
+    "left": 1411
+   },
+   "0.05": {
+    "bottom": 1763,
+    "right": 2034,
+    "top": 2045,
+    "left": 1411
+   },
+   "0.08": {
+    "bottom": 1763,
+    "right": 2034,
+    "top": 2045,
+    "left": 1411
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__none.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 25,
+   "right": 40,
+   "top": 10,
+   "left": 82
+  },
+  "ms": 41,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 7,
+    "top": 10,
+    "left": 20
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 40,
+    "top": 10,
+    "left": 20
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 40,
+    "top": 10,
+    "left": 20
+   },
+   "0.05": {
+    "bottom": 15,
+    "right": 40,
+    "top": 10,
+    "left": 20
+   },
+   "0.08": {
+    "bottom": 25,
+    "right": 40,
+    "top": 10,
+    "left": 58
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__l.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 25,
+   "right": 40,
+   "top": 10,
+   "left": 605
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 7,
+    "top": 10,
+    "left": 543
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 40,
+    "top": 10,
+    "left": 543
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 40,
+    "top": 10,
+    "left": 543
+   },
+   "0.05": {
+    "bottom": 15,
+    "right": 40,
+    "top": 10,
+    "left": 543
+   },
+   "0.08": {
+    "bottom": 25,
+    "right": 40,
+    "top": 10,
+    "left": 581
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__b.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1667,
+   "right": 40,
+   "top": 10,
+   "left": 82
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 4,
+    "right": 7,
+    "top": 10,
+    "left": 10
+   },
+   "0.02": {
+    "bottom": 159,
+    "right": 40,
+    "top": 10,
+    "left": 20
+   },
+   "0.03": {
+    "bottom": 583,
+    "right": 40,
+    "top": 10,
+    "left": 20
+   },
+   "0.05": {
+    "bottom": 1667,
+    "right": 40,
+    "top": 10,
+    "left": 20
+   },
+   "0.08": {
+    "bottom": 1667,
+    "right": 40,
+    "top": 10,
+    "left": 55
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__rl.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 25,
+   "right": 2218,
+   "top": 10,
+   "left": 605
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 2185,
+    "top": 10,
+    "left": 543
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 2218,
+    "top": 10,
+    "left": 543
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 2218,
+    "top": 10,
+    "left": 543
+   },
+   "0.05": {
+    "bottom": 15,
+    "right": 2218,
+    "top": 10,
+    "left": 543
+   },
+   "0.08": {
+    "bottom": 25,
+    "right": 2218,
+    "top": 10,
+    "left": 581
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__rtl.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 25,
+   "right": 2218,
+   "top": 2327,
+   "left": 605
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 2185,
+    "top": 2327,
+    "left": 543
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 2218,
+    "top": 2327,
+    "left": 543
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 2218,
+    "top": 2327,
+    "left": 543
+   },
+   "0.05": {
+    "bottom": 15,
+    "right": 2218,
+    "top": 2327,
+    "left": 543
+   },
+   "0.08": {
+    "bottom": 25,
+    "right": 2218,
+    "top": 2327,
+    "left": 581
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__brtl.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1667,
+   "right": 2218,
+   "top": 2327,
+   "left": 605
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 4,
+    "right": 2185,
+    "top": 2327,
+    "left": 533
+   },
+   "0.02": {
+    "bottom": 159,
+    "right": 2218,
+    "top": 2327,
+    "left": 543
+   },
+   "0.03": {
+    "bottom": 583,
+    "right": 2218,
+    "top": 2327,
+    "left": 543
+   },
+   "0.05": {
+    "bottom": 1667,
+    "right": 2218,
+    "top": 2327,
+    "left": 543
+   },
+   "0.08": {
+    "bottom": 1667,
+    "right": 2218,
+    "top": 2327,
+    "left": 578
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__none.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 21,
+   "right": 0,
+   "top": 0,
+   "left": 479
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 21,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 21,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 21,
+    "right": 0,
+    "top": 0,
+    "left": 30
+   },
+   "0.08": {
+    "bottom": 21,
+    "right": 0,
+    "top": 0,
+    "left": 156
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__l.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 21,
+   "right": 0,
+   "top": 0,
+   "left": 479
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 0,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 21,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 21,
+    "right": 0,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 21,
+    "right": 0,
+    "top": 0,
+    "left": 30
+   },
+   "0.08": {
+    "bottom": 21,
+    "right": 0,
+    "top": 0,
+    "left": 156
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__t.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 21,
+   "right": 0,
+   "top": 1927,
+   "left": 479
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 1927,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 21,
+    "right": 0,
+    "top": 1927,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 21,
+    "right": 0,
+    "top": 1927,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 21,
+    "right": 0,
+    "top": 1927,
+    "left": 30
+   },
+   "0.08": {
+    "bottom": 21,
+    "right": 0,
+    "top": 1927,
+    "left": 156
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__bt.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1646,
+   "right": 0,
+   "top": 1927,
+   "left": 479
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1625,
+    "right": 0,
+    "top": 1927,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1646,
+    "right": 0,
+    "top": 1927,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 1646,
+    "right": 0,
+    "top": 1927,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 1646,
+    "right": 0,
+    "top": 1927,
+    "left": 30
+   },
+   "0.08": {
+    "bottom": 1646,
+    "right": 0,
+    "top": 1927,
+    "left": 156
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__brt.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1646,
+   "right": 1517,
+   "top": 1927,
+   "left": 479
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1625,
+    "right": 1517,
+    "top": 1927,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1646,
+    "right": 1517,
+    "top": 1927,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 1646,
+    "right": 1517,
+    "top": 1927,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 1646,
+    "right": 1517,
+    "top": 1927,
+    "left": 30
+   },
+   "0.08": {
+    "bottom": 1646,
+    "right": 1517,
+    "top": 1927,
+    "left": 156
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__brtl.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 1646,
+   "right": 1517,
+   "top": 1927,
+   "left": 479
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1625,
+    "right": 1517,
+    "top": 1927,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1646,
+    "right": 1517,
+    "top": 1927,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 1646,
+    "right": 1517,
+    "top": 1927,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 1646,
+    "right": 1517,
+    "top": 1927,
+    "left": 30
+   },
+   "0.08": {
+    "bottom": 1646,
+    "right": 1517,
+    "top": 1927,
+    "left": 156
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__none.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 44,
+   "right": 272,
+   "top": 16,
+   "left": 11
+  },
+  "ms": 55,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 9,
+    "right": 139,
+    "top": 16,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 44,
+    "right": 139,
+    "top": 16,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 44,
+    "right": 139,
+    "top": 16,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 44,
+    "right": 139,
+    "top": 16,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 44,
+    "right": 188,
+    "top": 16,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__r.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 44,
+   "right": 1710,
+   "top": 16,
+   "left": 11
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 9,
+    "right": 1577,
+    "top": 16,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 44,
+    "right": 1577,
+    "top": 16,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 44,
+    "right": 1577,
+    "top": 16,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 44,
+    "right": 1577,
+    "top": 16,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 44,
+    "right": 1626,
+    "top": 16,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__b.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1702,
+   "right": 272,
+   "top": 16,
+   "left": 11
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1667,
+    "right": 139,
+    "top": 16,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1702,
+    "right": 139,
+    "top": 16,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 1702,
+    "right": 139,
+    "top": 16,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 1702,
+    "right": 139,
+    "top": 16,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 1702,
+    "right": 188,
+    "top": 16,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__bl.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1702,
+   "right": 272,
+   "top": 16,
+   "left": 1629
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1667,
+    "right": 139,
+    "top": 16,
+    "left": 1618
+   },
+   "0.02": {
+    "bottom": 1702,
+    "right": 139,
+    "top": 16,
+    "left": 1618
+   },
+   "0.03": {
+    "bottom": 1702,
+    "right": 139,
+    "top": 16,
+    "left": 1618
+   },
+   "0.05": {
+    "bottom": 1702,
+    "right": 139,
+    "top": 16,
+    "left": 1618
+   },
+   "0.08": {
+    "bottom": 1702,
+    "right": 188,
+    "top": 16,
+    "left": 1618
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__brt.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1702,
+   "right": 1710,
+   "top": 1744,
+   "left": 11
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1667,
+    "right": 1577,
+    "top": 1744,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 1702,
+    "right": 1577,
+    "top": 1744,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 1702,
+    "right": 1577,
+    "top": 1744,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 1702,
+    "right": 1577,
+    "top": 1744,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 1702,
+    "right": 1626,
+    "top": 1744,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__brtl.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1702,
+   "right": 1710,
+   "top": 1744,
+   "left": 1629
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1667,
+    "right": 1577,
+    "top": 1744,
+    "left": 1618
+   },
+   "0.02": {
+    "bottom": 1702,
+    "right": 1577,
+    "top": 1744,
+    "left": 1618
+   },
+   "0.03": {
+    "bottom": 1702,
+    "right": 1577,
+    "top": 1744,
+    "left": 1618
+   },
+   "0.05": {
+    "bottom": 1702,
+    "right": 1577,
+    "top": 1744,
+    "left": 1618
+   },
+   "0.08": {
+    "bottom": 1702,
+    "right": 1626,
+    "top": 1744,
+    "left": 1618
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__none.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 156,
+   "right": 7,
+   "top": 59,
+   "left": 16
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 156,
+    "right": 4,
+    "top": 21,
+    "left": 4
+   },
+   "0.02": {
+    "bottom": 156,
+    "right": 7,
+    "top": 59,
+    "left": 4
+   },
+   "0.03": {
+    "bottom": 156,
+    "right": 7,
+    "top": 59,
+    "left": 4
+   },
+   "0.05": {
+    "bottom": 156,
+    "right": 7,
+    "top": 59,
+    "left": 4
+   },
+   "0.08": {
+    "bottom": 156,
+    "right": 7,
+    "top": 59,
+    "left": 4
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__b.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2112,
+   "right": 7,
+   "top": 59,
+   "left": 16
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2112,
+    "right": 4,
+    "top": 21,
+    "left": 4
+   },
+   "0.02": {
+    "bottom": 2112,
+    "right": 7,
+    "top": 59,
+    "left": 4
+   },
+   "0.03": {
+    "bottom": 2112,
+    "right": 7,
+    "top": 59,
+    "left": 4
+   },
+   "0.05": {
+    "bottom": 2112,
+    "right": 7,
+    "top": 59,
+    "left": 4
+   },
+   "0.08": {
+    "bottom": 2112,
+    "right": 7,
+    "top": 59,
+    "left": 4
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__t.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 156,
+   "right": 7,
+   "top": 2416,
+   "left": 16
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 156,
+    "right": 4,
+    "top": 2378,
+    "left": 4
+   },
+   "0.02": {
+    "bottom": 156,
+    "right": 7,
+    "top": 2416,
+    "left": 4
+   },
+   "0.03": {
+    "bottom": 156,
+    "right": 7,
+    "top": 2416,
+    "left": 4
+   },
+   "0.05": {
+    "bottom": 156,
+    "right": 7,
+    "top": 2416,
+    "left": 4
+   },
+   "0.08": {
+    "bottom": 156,
+    "right": 7,
+    "top": 2416,
+    "left": 4
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__rt.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 156,
+   "right": 2320,
+   "top": 2416,
+   "left": 16
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 156,
+    "right": 2312,
+    "top": 2378,
+    "left": 4
+   },
+   "0.02": {
+    "bottom": 156,
+    "right": 2320,
+    "top": 2416,
+    "left": 4
+   },
+   "0.03": {
+    "bottom": 156,
+    "right": 2320,
+    "top": 2416,
+    "left": 4
+   },
+   "0.05": {
+    "bottom": 156,
+    "right": 2320,
+    "top": 2416,
+    "left": 4
+   },
+   "0.08": {
+    "bottom": 156,
+    "right": 2320,
+    "top": 2416,
+    "left": 4
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__brt.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2112,
+   "right": 2320,
+   "top": 2416,
+   "left": 16
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2112,
+    "right": 2312,
+    "top": 2378,
+    "left": 4
+   },
+   "0.02": {
+    "bottom": 2112,
+    "right": 2320,
+    "top": 2416,
+    "left": 4
+   },
+   "0.03": {
+    "bottom": 2112,
+    "right": 2320,
+    "top": 2416,
+    "left": 4
+   },
+   "0.05": {
+    "bottom": 2112,
+    "right": 2320,
+    "top": 2416,
+    "left": 4
+   },
+   "0.08": {
+    "bottom": 2112,
+    "right": 2320,
+    "top": 2416,
+    "left": 4
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__brtl.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "top",
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2112,
+   "right": 2320,
+   "top": 2416,
+   "left": 2630
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2112,
+    "right": 2312,
+    "top": 2378,
+    "left": 2618
+   },
+   "0.02": {
+    "bottom": 2112,
+    "right": 2320,
+    "top": 2416,
+    "left": 2618
+   },
+   "0.03": {
+    "bottom": 2112,
+    "right": 2320,
+    "top": 2416,
+    "left": 2618
+   },
+   "0.05": {
+    "bottom": 2112,
+    "right": 2320,
+    "top": 2416,
+    "left": 2618
+   },
+   "0.08": {
+    "bottom": 2112,
+    "right": 2320,
+    "top": 2416,
+    "left": 2618
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__none.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 0,
+   "top": 122,
+   "left": 0
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 113,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 122,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 122,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 122,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 122,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__l.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 0,
+   "top": 122,
+   "left": 1410
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 113,
+    "left": 1410
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 122,
+    "left": 1410
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 122,
+    "left": 1410
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 122,
+    "left": 1410
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 122,
+    "left": 1410
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__t.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 0,
+   "top": 2325,
+   "left": 0
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 0,
+    "top": 2316,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 0,
+    "top": 2325,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 0,
+    "top": 2325,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 0,
+    "top": 2325,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 0,
+    "top": 2325,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__rl.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "tenpai": [
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 2138,
+   "top": 122,
+   "left": 1410
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 728,
+    "top": 113,
+    "left": 1410
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 836,
+    "top": 122,
+    "left": 1410
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1242,
+    "top": 122,
+    "left": 1410
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 2138,
+    "top": 122,
+    "left": 1410
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 2138,
+    "top": 122,
+    "left": 1410
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__btl.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 2274,
+   "right": 0,
+   "top": 2325,
+   "left": 1410
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1117,
+    "right": 0,
+    "top": 2316,
+    "left": 1410
+   },
+   "0.02": {
+    "bottom": 2274,
+    "right": 0,
+    "top": 2325,
+    "left": 1410
+   },
+   "0.03": {
+    "bottom": 2274,
+    "right": 0,
+    "top": 2325,
+    "left": 1410
+   },
+   "0.05": {
+    "bottom": 2274,
+    "right": 0,
+    "top": 2325,
+    "left": 1410
+   },
+   "0.08": {
+    "bottom": 2274,
+    "right": 0,
+    "top": 2325,
+    "left": 1410
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__brtl.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 2274,
+   "right": 2138,
+   "top": 2325,
+   "left": 1410
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1117,
+    "right": 728,
+    "top": 2316,
+    "left": 1410
+   },
+   "0.02": {
+    "bottom": 2274,
+    "right": 836,
+    "top": 2325,
+    "left": 1410
+   },
+   "0.03": {
+    "bottom": 2274,
+    "right": 1242,
+    "top": 2325,
+    "left": 1410
+   },
+   "0.05": {
+    "bottom": 2274,
+    "right": 2138,
+    "top": 2325,
+    "left": 1410
+   },
+   "0.08": {
+    "bottom": 2274,
+    "right": 2138,
+    "top": 2325,
+    "left": 1410
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__none.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 33,
+   "top": 98,
+   "left": 9
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 26,
+    "top": 55,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 33,
+    "top": 98,
+    "left": 9
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 33,
+    "top": 98,
+    "left": 9
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 33,
+    "top": 98,
+    "left": 9
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 33,
+    "top": 98,
+    "left": 9
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__l.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 33,
+   "top": 98,
+   "left": 1861
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 26,
+    "top": 55,
+    "left": 1861
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 33,
+    "top": 98,
+    "left": 1861
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 33,
+    "top": 98,
+    "left": 1861
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 33,
+    "top": 98,
+    "left": 1861
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 33,
+    "top": 98,
+    "left": 1861
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__r.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 2538,
+   "top": 98,
+   "left": 9
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 2430,
+    "top": 55,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 2538,
+    "top": 98,
+    "left": 9
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 2538,
+    "top": 98,
+    "left": 9
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 2538,
+    "top": 98,
+    "left": 9
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 2538,
+    "top": 98,
+    "left": 9
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__bt.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2108,
+   "right": 33,
+   "top": 2144,
+   "left": 9
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 927,
+    "right": 26,
+    "top": 1608,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 927,
+    "right": 33,
+    "top": 2144,
+    "left": 9
+   },
+   "0.03": {
+    "bottom": 2108,
+    "right": 33,
+    "top": 2144,
+    "left": 9
+   },
+   "0.05": {
+    "bottom": 2108,
+    "right": 33,
+    "top": 2144,
+    "left": 9
+   },
+   "0.08": {
+    "bottom": 2108,
+    "right": 33,
+    "top": 2144,
+    "left": 9
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__rtl.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "top",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 2538,
+   "top": 2144,
+   "left": 1861
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 2430,
+    "top": 1608,
+    "left": 1861
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 2538,
+    "top": 2144,
+    "left": 1861
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 2538,
+    "top": 2144,
+    "left": 1861
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 2538,
+    "top": 2144,
+    "left": 1861
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 2538,
+    "top": 2144,
+    "left": 1861
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__brtl.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "top",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 2108,
+   "right": 2538,
+   "top": 2144,
+   "left": 1861
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 927,
+    "right": 2430,
+    "top": 1608,
+    "left": 1861
+   },
+   "0.02": {
+    "bottom": 927,
+    "right": 2538,
+    "top": 2144,
+    "left": 1861
+   },
+   "0.03": {
+    "bottom": 2108,
+    "right": 2538,
+    "top": 2144,
+    "left": 1861
+   },
+   "0.05": {
+    "bottom": 2108,
+    "right": 2538,
+    "top": 2144,
+    "left": 1861
+   },
+   "0.08": {
+    "bottom": 2108,
+    "right": 2538,
+    "top": 2144,
+    "left": 1861
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__none.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 4,
+   "top": 0,
+   "left": 546
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__l.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 4,
+   "top": 0,
+   "left": 2263
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__b.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1780,
+   "right": 4,
+   "top": 0,
+   "left": 546
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   },
+   "0.02": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   },
+   "0.03": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   },
+   "0.05": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   },
+   "0.08": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 132
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__bl.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1780,
+   "right": 4,
+   "top": 0,
+   "left": 2263
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   },
+   "0.02": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   },
+   "0.03": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   },
+   "0.05": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   },
+   "0.08": {
+    "bottom": 1780,
+    "right": 4,
+    "top": 0,
+    "left": 1849
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__brt.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "right",
+   "bottom",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 1780,
+   "right": 2650,
+   "top": 1388,
+   "left": 546
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1780,
+    "right": 2198,
+    "top": 1375,
+    "left": 132
+   },
+   "0.02": {
+    "bottom": 1780,
+    "right": 2400,
+    "top": 1388,
+    "left": 132
+   },
+   "0.03": {
+    "bottom": 1780,
+    "right": 2650,
+    "top": 1388,
+    "left": 132
+   },
+   "0.05": {
+    "bottom": 1780,
+    "right": 2650,
+    "top": 1388,
+    "left": 132
+   },
+   "0.08": {
+    "bottom": 1780,
+    "right": 2650,
+    "top": 1388,
+    "left": 132
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__brtl.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "left",
+   "bottom",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 1780,
+   "right": 2650,
+   "top": 1388,
+   "left": 2263
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1780,
+    "right": 2198,
+    "top": 1375,
+    "left": 1849
+   },
+   "0.02": {
+    "bottom": 1780,
+    "right": 2400,
+    "top": 1388,
+    "left": 1849
+   },
+   "0.03": {
+    "bottom": 1780,
+    "right": 2650,
+    "top": 1388,
+    "left": 1849
+   },
+   "0.05": {
+    "bottom": 1780,
+    "right": 2650,
+    "top": 1388,
+    "left": 1849
+   },
+   "0.08": {
+    "bottom": 1780,
+    "right": 2650,
+    "top": 1388,
+    "left": 1849
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__none.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 5,
+   "right": 15,
+   "top": 110,
+   "left": 80
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 5,
+    "right": 15,
+    "top": 85,
+    "left": 25
+   },
+   "0.02": {
+    "bottom": 5,
+    "right": 15,
+    "top": 110,
+    "left": 25
+   },
+   "0.03": {
+    "bottom": 5,
+    "right": 15,
+    "top": 110,
+    "left": 25
+   },
+   "0.05": {
+    "bottom": 5,
+    "right": 15,
+    "top": 110,
+    "left": 25
+   },
+   "0.08": {
+    "bottom": 5,
+    "right": 15,
+    "top": 110,
+    "left": 25
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__t.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 5,
+   "right": 15,
+   "top": 1454,
+   "left": 80
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 5,
+    "right": 15,
+    "top": 1429,
+    "left": 25
+   },
+   "0.02": {
+    "bottom": 5,
+    "right": 15,
+    "top": 1454,
+    "left": 25
+   },
+   "0.03": {
+    "bottom": 5,
+    "right": 15,
+    "top": 1454,
+    "left": 25
+   },
+   "0.05": {
+    "bottom": 5,
+    "right": 15,
+    "top": 1454,
+    "left": 25
+   },
+   "0.08": {
+    "bottom": 5,
+    "right": 15,
+    "top": 1454,
+    "left": 25
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__r.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 5,
+   "right": 1560,
+   "top": 110,
+   "left": 80
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 85,
+    "left": 25
+   },
+   "0.02": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 110,
+    "left": 25
+   },
+   "0.03": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 110,
+    "left": 25
+   },
+   "0.05": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 110,
+    "left": 25
+   },
+   "0.08": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 110,
+    "left": 25
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__bl.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "faceUp": [
+   "left",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1515,
+   "right": 15,
+   "top": 110,
+   "left": 1554
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1515,
+    "right": 15,
+    "top": 85,
+    "left": 1499
+   },
+   "0.02": {
+    "bottom": 1515,
+    "right": 15,
+    "top": 110,
+    "left": 1499
+   },
+   "0.03": {
+    "bottom": 1515,
+    "right": 15,
+    "top": 110,
+    "left": 1499
+   },
+   "0.05": {
+    "bottom": 1515,
+    "right": 15,
+    "top": 110,
+    "left": 1499
+   },
+   "0.08": {
+    "bottom": 1515,
+    "right": 15,
+    "top": 110,
+    "left": 1499
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__rtl.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "left",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 5,
+   "right": 1560,
+   "top": 1454,
+   "left": 1554
+  },
+  "ms": 42,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 1429,
+    "left": 1499
+   },
+   "0.02": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 1454,
+    "left": 1499
+   },
+   "0.03": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 1454,
+    "left": 1499
+   },
+   "0.05": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 1454,
+    "left": 1499
+   },
+   "0.08": {
+    "bottom": 5,
+    "right": 1560,
+    "top": 1454,
+    "left": 1499
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__brtl.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "left",
+   "bottom",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 1515,
+   "right": 1560,
+   "top": 1454,
+   "left": 1554
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1515,
+    "right": 1560,
+    "top": 1429,
+    "left": 1499
+   },
+   "0.02": {
+    "bottom": 1515,
+    "right": 1560,
+    "top": 1454,
+    "left": 1499
+   },
+   "0.03": {
+    "bottom": 1515,
+    "right": 1560,
+    "top": 1454,
+    "left": 1499
+   },
+   "0.05": {
+    "bottom": 1515,
+    "right": 1560,
+    "top": 1454,
+    "left": 1499
+   },
+   "0.08": {
+    "bottom": 1515,
+    "right": 1560,
+    "top": 1454,
+    "left": 1499
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__none.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 4,
+   "right": 0,
+   "top": 263,
+   "left": 39
+  },
+  "ms": 42,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 4,
+    "right": 0,
+    "top": 250,
+    "left": 39
+   },
+   "0.02": {
+    "bottom": 4,
+    "right": 0,
+    "top": 263,
+    "left": 39
+   },
+   "0.03": {
+    "bottom": 4,
+    "right": 0,
+    "top": 263,
+    "left": 39
+   },
+   "0.05": {
+    "bottom": 4,
+    "right": 0,
+    "top": 263,
+    "left": 39
+   },
+   "0.08": {
+    "bottom": 4,
+    "right": 0,
+    "top": 263,
+    "left": 39
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__b.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 771,
+   "right": 0,
+   "top": 263,
+   "left": 39
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 771,
+    "right": 0,
+    "top": 250,
+    "left": 39
+   },
+   "0.02": {
+    "bottom": 771,
+    "right": 0,
+    "top": 263,
+    "left": 39
+   },
+   "0.03": {
+    "bottom": 771,
+    "right": 0,
+    "top": 263,
+    "left": 39
+   },
+   "0.05": {
+    "bottom": 771,
+    "right": 0,
+    "top": 263,
+    "left": 39
+   },
+   "0.08": {
+    "bottom": 771,
+    "right": 0,
+    "top": 263,
+    "left": 39
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__l.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 4,
+   "right": 0,
+   "top": 263,
+   "left": 1292
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 4,
+    "right": 0,
+    "top": 250,
+    "left": 924
+   },
+   "0.02": {
+    "bottom": 4,
+    "right": 0,
+    "top": 263,
+    "left": 1292
+   },
+   "0.03": {
+    "bottom": 4,
+    "right": 0,
+    "top": 263,
+    "left": 1292
+   },
+   "0.05": {
+    "bottom": 4,
+    "right": 0,
+    "top": 263,
+    "left": 1292
+   },
+   "0.08": {
+    "bottom": 4,
+    "right": 0,
+    "top": 263,
+    "left": 1292
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__br.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "faceUp": [
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 771,
+   "right": 1042,
+   "top": 263,
+   "left": 39
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 771,
+    "right": 292,
+    "top": 250,
+    "left": 39
+   },
+   "0.02": {
+    "bottom": 771,
+    "right": 296,
+    "top": 263,
+    "left": 39
+   },
+   "0.03": {
+    "bottom": 771,
+    "right": 919,
+    "top": 263,
+    "left": 39
+   },
+   "0.05": {
+    "bottom": 771,
+    "right": 1042,
+    "top": 263,
+    "left": 39
+   },
+   "0.08": {
+    "bottom": 771,
+    "right": 1042,
+    "top": 263,
+    "left": 39
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__brt.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 771,
+   "right": 1042,
+   "top": 1554,
+   "left": 39
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 771,
+    "right": 292,
+    "top": 1541,
+    "left": 39
+   },
+   "0.02": {
+    "bottom": 771,
+    "right": 296,
+    "top": 1554,
+    "left": 39
+   },
+   "0.03": {
+    "bottom": 771,
+    "right": 919,
+    "top": 1554,
+    "left": 39
+   },
+   "0.05": {
+    "bottom": 771,
+    "right": 1042,
+    "top": 1554,
+    "left": 39
+   },
+   "0.08": {
+    "bottom": 771,
+    "right": 1042,
+    "top": 1554,
+    "left": 39
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__brtl.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 771,
+   "right": 1042,
+   "top": 1554,
+   "left": 1292
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 771,
+    "right": 292,
+    "top": 1541,
+    "left": 924
+   },
+   "0.02": {
+    "bottom": 771,
+    "right": 296,
+    "top": 1554,
+    "left": 1292
+   },
+   "0.03": {
+    "bottom": 771,
+    "right": 919,
+    "top": 1554,
+    "left": 1292
+   },
+   "0.05": {
+    "bottom": 771,
+    "right": 1042,
+    "top": 1554,
+    "left": 1292
+   },
+   "0.08": {
+    "bottom": 771,
+    "right": 1042,
+    "top": 1554,
+    "left": 1292
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__none.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 78,
+   "right": 35,
+   "top": 61,
+   "left": 9
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 74,
+    "right": 29,
+    "top": 33,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 74,
+    "right": 35,
+    "top": 61,
+    "left": 9
+   },
+   "0.03": {
+    "bottom": 74,
+    "right": 35,
+    "top": 61,
+    "left": 9
+   },
+   "0.05": {
+    "bottom": 74,
+    "right": 35,
+    "top": 61,
+    "left": 9
+   },
+   "0.08": {
+    "bottom": 78,
+    "right": 35,
+    "top": 61,
+    "left": 9
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__b.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1298,
+   "right": 35,
+   "top": 61,
+   "left": 9
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1294,
+    "right": 29,
+    "top": 33,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 1294,
+    "right": 35,
+    "top": 61,
+    "left": 9
+   },
+   "0.03": {
+    "bottom": 1294,
+    "right": 35,
+    "top": 61,
+    "left": 9
+   },
+   "0.05": {
+    "bottom": 1294,
+    "right": 35,
+    "top": 61,
+    "left": 9
+   },
+   "0.08": {
+    "bottom": 1298,
+    "right": 35,
+    "top": 61,
+    "left": 9
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__r.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 78,
+   "right": 1408,
+   "top": 61,
+   "left": 9
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 74,
+    "right": 1402,
+    "top": 33,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 74,
+    "right": 1408,
+    "top": 61,
+    "left": 9
+   },
+   "0.03": {
+    "bottom": 74,
+    "right": 1408,
+    "top": 61,
+    "left": 9
+   },
+   "0.05": {
+    "bottom": 74,
+    "right": 1408,
+    "top": 61,
+    "left": 9
+   },
+   "0.08": {
+    "bottom": 78,
+    "right": 1408,
+    "top": 61,
+    "left": 9
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__bt.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1298,
+   "right": 35,
+   "top": 1454,
+   "left": 9
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1294,
+    "right": 29,
+    "top": 1426,
+    "left": 9
+   },
+   "0.02": {
+    "bottom": 1294,
+    "right": 35,
+    "top": 1454,
+    "left": 9
+   },
+   "0.03": {
+    "bottom": 1294,
+    "right": 35,
+    "top": 1454,
+    "left": 9
+   },
+   "0.05": {
+    "bottom": 1294,
+    "right": 35,
+    "top": 1454,
+    "left": 9
+   },
+   "0.08": {
+    "bottom": 1298,
+    "right": 35,
+    "top": 1454,
+    "left": 9
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__brl.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1298,
+   "right": 1408,
+   "top": 61,
+   "left": 1256
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1294,
+    "right": 1402,
+    "top": 33,
+    "left": 1256
+   },
+   "0.02": {
+    "bottom": 1294,
+    "right": 1408,
+    "top": 61,
+    "left": 1256
+   },
+   "0.03": {
+    "bottom": 1294,
+    "right": 1408,
+    "top": 61,
+    "left": 1256
+   },
+   "0.05": {
+    "bottom": 1294,
+    "right": 1408,
+    "top": 61,
+    "left": 1256
+   },
+   "0.08": {
+    "bottom": 1298,
+    "right": 1408,
+    "top": 61,
+    "left": 1256
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__brtl.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "right",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1298,
+   "right": 1408,
+   "top": 1454,
+   "left": 1256
+  },
+  "ms": 53,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1294,
+    "right": 1402,
+    "top": 1426,
+    "left": 1256
+   },
+   "0.02": {
+    "bottom": 1294,
+    "right": 1408,
+    "top": 1454,
+    "left": 1256
+   },
+   "0.03": {
+    "bottom": 1294,
+    "right": 1408,
+    "top": 1454,
+    "left": 1256
+   },
+   "0.05": {
+    "bottom": 1294,
+    "right": 1408,
+    "top": 1454,
+    "left": 1256
+   },
+   "0.08": {
+    "bottom": 1298,
+    "right": 1408,
+    "top": 1454,
+    "left": 1256
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__none.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 4,
+   "top": 0,
+   "left": 264
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__l.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 4,
+   "top": 0,
+   "left": 1086
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 822
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 822
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 822
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 822
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 4,
+    "top": 0,
+    "left": 822
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__t.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 4,
+   "top": 1707,
+   "left": 264
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 4,
+    "top": 1707,
+    "left": 0
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 4,
+    "top": 1707,
+    "left": 0
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 4,
+    "top": 1707,
+    "left": 0
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 4,
+    "top": 1707,
+    "left": 0
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 4,
+    "top": 1707,
+    "left": 0
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__rl.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "tenpai": [
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 1722,
+   "top": 0,
+   "left": 1086
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 0,
+    "left": 822
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 0,
+    "left": 822
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 0,
+    "left": 822
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 0,
+    "left": 822
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 0,
+    "left": 822
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__rtl.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "top",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 1722,
+   "top": 1707,
+   "left": 1086
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__brtl.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1926,
+   "right": 1722,
+   "top": 1707,
+   "left": 1086
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1926,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   },
+   "0.02": {
+    "bottom": 1926,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   },
+   "0.03": {
+    "bottom": 1926,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   },
+   "0.05": {
+    "bottom": 1926,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   },
+   "0.08": {
+    "bottom": 1926,
+    "right": 1722,
+    "top": 1707,
+    "left": 822
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__none.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 44,
+   "right": 41,
+   "top": 0,
+   "left": 71
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 44,
+    "right": 25,
+    "top": 0,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 44,
+    "right": 41,
+    "top": 0,
+    "left": 7
+   },
+   "0.03": {
+    "bottom": 44,
+    "right": 41,
+    "top": 0,
+    "left": 7
+   },
+   "0.05": {
+    "bottom": 44,
+    "right": 41,
+    "top": 0,
+    "left": 7
+   },
+   "0.08": {
+    "bottom": 44,
+    "right": 41,
+    "top": 0,
+    "left": 7
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__b.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1122,
+   "right": 41,
+   "top": 0,
+   "left": 71
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1122,
+    "right": 25,
+    "top": 0,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 1122,
+    "right": 41,
+    "top": 0,
+    "left": 7
+   },
+   "0.03": {
+    "bottom": 1122,
+    "right": 41,
+    "top": 0,
+    "left": 7
+   },
+   "0.05": {
+    "bottom": 1122,
+    "right": 41,
+    "top": 0,
+    "left": 7
+   },
+   "0.08": {
+    "bottom": 1122,
+    "right": 41,
+    "top": 0,
+    "left": 7
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__t.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 44,
+   "right": 41,
+   "top": 1132,
+   "left": 71
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 44,
+    "right": 25,
+    "top": 835,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 44,
+    "right": 41,
+    "top": 1078,
+    "left": 7
+   },
+   "0.03": {
+    "bottom": 44,
+    "right": 41,
+    "top": 1132,
+    "left": 7
+   },
+   "0.05": {
+    "bottom": 44,
+    "right": 41,
+    "top": 1132,
+    "left": 7
+   },
+   "0.08": {
+    "bottom": 44,
+    "right": 41,
+    "top": 1132,
+    "left": 7
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__br.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "faceUp": [
+   "right",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 1122,
+   "right": 1438,
+   "top": 0,
+   "left": 71
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1122,
+    "right": 1422,
+    "top": 0,
+    "left": 7
+   },
+   "0.02": {
+    "bottom": 1122,
+    "right": 1438,
+    "top": 0,
+    "left": 7
+   },
+   "0.03": {
+    "bottom": 1122,
+    "right": 1438,
+    "top": 0,
+    "left": 7
+   },
+   "0.05": {
+    "bottom": 1122,
+    "right": 1438,
+    "top": 0,
+    "left": 7
+   },
+   "0.08": {
+    "bottom": 1122,
+    "right": 1438,
+    "top": 0,
+    "left": 7
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__btl.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1122,
+   "right": 41,
+   "top": 1132,
+   "left": 1104
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1122,
+    "right": 25,
+    "top": 835,
+    "left": 1040
+   },
+   "0.02": {
+    "bottom": 1122,
+    "right": 41,
+    "top": 1078,
+    "left": 1040
+   },
+   "0.03": {
+    "bottom": 1122,
+    "right": 41,
+    "top": 1132,
+    "left": 1040
+   },
+   "0.05": {
+    "bottom": 1122,
+    "right": 41,
+    "top": 1132,
+    "left": 1040
+   },
+   "0.08": {
+    "bottom": 1122,
+    "right": 41,
+    "top": 1132,
+    "left": 1040
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__brtl.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "top",
+   "bottom",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 1122,
+   "right": 1438,
+   "top": 1132,
+   "left": 1104
+  },
+  "ms": 51,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 1122,
+    "right": 1422,
+    "top": 835,
+    "left": 1040
+   },
+   "0.02": {
+    "bottom": 1122,
+    "right": 1438,
+    "top": 1078,
+    "left": 1040
+   },
+   "0.03": {
+    "bottom": 1122,
+    "right": 1438,
+    "top": 1132,
+    "left": 1040
+   },
+   "0.05": {
+    "bottom": 1122,
+    "right": 1438,
+    "top": 1132,
+    "left": 1040
+   },
+   "0.08": {
+    "bottom": 1122,
+    "right": 1438,
+    "top": 1132,
+    "left": 1040
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__none.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 27,
+   "right": 46,
+   "top": 0,
+   "left": 217
+  },
+  "ms": 43,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 23,
+    "right": 21,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 27,
+    "right": 43,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 27,
+    "right": 43,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 27,
+    "right": 43,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 27,
+    "right": 43,
+    "top": 0,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__b.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom"
+  ],
+  "faceUp": [
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2393,
+   "right": 46,
+   "top": 0,
+   "left": 217
+  },
+  "ms": 52,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2389,
+    "right": 21,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 2393,
+    "right": 43,
+    "top": 0,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 2393,
+    "right": 43,
+    "top": 0,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 2393,
+    "right": 43,
+    "top": 0,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 2393,
+    "right": 43,
+    "top": 0,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__l.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 27,
+   "right": 46,
+   "top": 0,
+   "left": 2868
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 23,
+    "right": 21,
+    "top": 0,
+    "left": 1434
+   },
+   "0.02": {
+    "bottom": 27,
+    "right": 43,
+    "top": 0,
+    "left": 2377
+   },
+   "0.03": {
+    "bottom": 27,
+    "right": 43,
+    "top": 0,
+    "left": 2654
+   },
+   "0.05": {
+    "bottom": 27,
+    "right": 43,
+    "top": 0,
+    "left": 2654
+   },
+   "0.08": {
+    "bottom": 27,
+    "right": 43,
+    "top": 0,
+    "left": 2654
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__bt.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2393,
+   "right": 46,
+   "top": 2678,
+   "left": 217
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2389,
+    "right": 21,
+    "top": 0,
+    "left": 3
+   },
+   "0.02": {
+    "bottom": 2393,
+    "right": 43,
+    "top": 327,
+    "left": 3
+   },
+   "0.03": {
+    "bottom": 2393,
+    "right": 43,
+    "top": 698,
+    "left": 3
+   },
+   "0.05": {
+    "bottom": 2393,
+    "right": 43,
+    "top": 2678,
+    "left": 3
+   },
+   "0.08": {
+    "bottom": 2393,
+    "right": 43,
+    "top": 2678,
+    "left": 3
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__rtl.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "left",
+   "top"
+  ],
+  "patterns": {
+   "bottom": 27,
+   "right": 3091,
+   "top": 2678,
+   "left": 2868
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 23,
+    "right": 3066,
+    "top": 0,
+    "left": 1434
+   },
+   "0.02": {
+    "bottom": 27,
+    "right": 3088,
+    "top": 327,
+    "left": 2377
+   },
+   "0.03": {
+    "bottom": 27,
+    "right": 3088,
+    "top": 698,
+    "left": 2654
+   },
+   "0.05": {
+    "bottom": 27,
+    "right": 3088,
+    "top": 2678,
+    "left": 2654
+   },
+   "0.08": {
+    "bottom": 27,
+    "right": 3088,
+    "top": 2678,
+    "left": 2654
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__brtl.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "right",
+   "left",
+   "top",
+   "bottom"
+  ],
+  "patterns": {
+   "bottom": 2393,
+   "right": 3091,
+   "top": 2678,
+   "left": 2868
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2389,
+    "right": 3066,
+    "top": 0,
+    "left": 1434
+   },
+   "0.02": {
+    "bottom": 2393,
+    "right": 3088,
+    "top": 327,
+    "left": 2377
+   },
+   "0.03": {
+    "bottom": 2393,
+    "right": 3088,
+    "top": 698,
+    "left": 2654
+   },
+   "0.05": {
+    "bottom": 2393,
+    "right": 3088,
+    "top": 2678,
+    "left": 2654
+   },
+   "0.08": {
+    "bottom": 2393,
+    "right": 3088,
+    "top": 2678,
+    "left": 2654
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__none.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 12,
+   "right": 9,
+   "top": 418,
+   "left": 115
+  },
+  "ms": 47,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 7,
+    "right": 0,
+    "top": 298,
+    "left": 81
+   },
+   "0.02": {
+    "bottom": 12,
+    "right": 9,
+    "top": 418,
+    "left": 81
+   },
+   "0.03": {
+    "bottom": 12,
+    "right": 9,
+    "top": 418,
+    "left": 81
+   },
+   "0.05": {
+    "bottom": 12,
+    "right": 9,
+    "top": 418,
+    "left": 81
+   },
+   "0.08": {
+    "bottom": 12,
+    "right": 9,
+    "top": 418,
+    "left": 87
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__t.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 12,
+   "right": 9,
+   "top": 3069,
+   "left": 115
+  },
+  "ms": 56,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 7,
+    "right": 0,
+    "top": 2949,
+    "left": 81
+   },
+   "0.02": {
+    "bottom": 12,
+    "right": 9,
+    "top": 3069,
+    "left": 81
+   },
+   "0.03": {
+    "bottom": 12,
+    "right": 9,
+    "top": 3069,
+    "left": 81
+   },
+   "0.05": {
+    "bottom": 12,
+    "right": 9,
+    "top": 3069,
+    "left": 81
+   },
+   "0.08": {
+    "bottom": 12,
+    "right": 9,
+    "top": 3069,
+    "left": 87
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__l.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 12,
+   "right": 9,
+   "top": 418,
+   "left": 2817
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 7,
+    "right": 0,
+    "top": 298,
+    "left": 2783
+   },
+   "0.02": {
+    "bottom": 12,
+    "right": 9,
+    "top": 418,
+    "left": 2783
+   },
+   "0.03": {
+    "bottom": 12,
+    "right": 9,
+    "top": 418,
+    "left": 2783
+   },
+   "0.05": {
+    "bottom": 12,
+    "right": 9,
+    "top": 418,
+    "left": 2783
+   },
+   "0.08": {
+    "bottom": 12,
+    "right": 9,
+    "top": 418,
+    "left": 2789
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__tl.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 12,
+   "right": 9,
+   "top": 3069,
+   "left": 2817
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 7,
+    "right": 0,
+    "top": 2949,
+    "left": 2783
+   },
+   "0.02": {
+    "bottom": 12,
+    "right": 9,
+    "top": 3069,
+    "left": 2783
+   },
+   "0.03": {
+    "bottom": 12,
+    "right": 9,
+    "top": 3069,
+    "left": 2783
+   },
+   "0.05": {
+    "bottom": 12,
+    "right": 9,
+    "top": 3069,
+    "left": 2783
+   },
+   "0.08": {
+    "bottom": 12,
+    "right": 9,
+    "top": 3069,
+    "left": 2789
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__brt.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 3058,
+   "right": 2953,
+   "top": 3069,
+   "left": 115
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3053,
+    "right": 2944,
+    "top": 2949,
+    "left": 81
+   },
+   "0.02": {
+    "bottom": 3058,
+    "right": 2953,
+    "top": 3069,
+    "left": 81
+   },
+   "0.03": {
+    "bottom": 3058,
+    "right": 2953,
+    "top": 3069,
+    "left": 81
+   },
+   "0.05": {
+    "bottom": 3058,
+    "right": 2953,
+    "top": 3069,
+    "left": 81
+   },
+   "0.08": {
+    "bottom": 3058,
+    "right": 2953,
+    "top": 3069,
+    "left": 87
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__brtl.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "bottom",
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 3058,
+   "right": 2953,
+   "top": 3069,
+   "left": 2817
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 3053,
+    "right": 2944,
+    "top": 2949,
+    "left": 2783
+   },
+   "0.02": {
+    "bottom": 3058,
+    "right": 2953,
+    "top": 3069,
+    "left": 2783
+   },
+   "0.03": {
+    "bottom": 3058,
+    "right": 2953,
+    "top": 3069,
+    "left": 2783
+   },
+   "0.05": {
+    "bottom": 3058,
+    "right": 2953,
+    "top": 3069,
+    "left": 2783
+   },
+   "0.08": {
+    "bottom": 3058,
+    "right": 2953,
+    "top": 3069,
+    "left": 2789
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__none.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [],
+  "patterns": {
+   "bottom": 0,
+   "right": 85,
+   "top": 0,
+   "left": 67
+  },
+  "ms": 52,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 85,
+    "top": 0,
+    "left": 64
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 85,
+    "top": 0,
+    "left": 64
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 85,
+    "top": 0,
+    "left": 64
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 85,
+    "top": 0,
+    "left": 64
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 85,
+    "top": 0,
+    "left": 64
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__r.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 2103,
+   "top": 0,
+   "left": 67
+  },
+  "ms": 46,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 822,
+    "top": 0,
+    "left": 64
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 2103,
+    "top": 0,
+    "left": 64
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 2103,
+    "top": 0,
+    "left": 64
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 2103,
+    "top": 0,
+    "left": 64
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 2103,
+    "top": 0,
+    "left": 64
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__t.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "tenpai": [
+   "top"
+  ],
+  "faceUp": [
+   "top"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 85,
+   "top": 2119,
+   "left": 67
+  },
+  "ms": 44,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 85,
+    "top": 1341,
+    "left": 64
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 85,
+    "top": 2119,
+    "left": 64
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 85,
+    "top": 2119,
+    "left": 64
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 85,
+    "top": 2119,
+    "left": 64
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 85,
+    "top": 2119,
+    "left": 64
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__tl.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 0,
+   "right": 85,
+   "top": 2119,
+   "left": 2019
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 0,
+    "right": 85,
+    "top": 1341,
+    "left": 2016
+   },
+   "0.02": {
+    "bottom": 0,
+    "right": 85,
+    "top": 2119,
+    "left": 2016
+   },
+   "0.03": {
+    "bottom": 0,
+    "right": 85,
+    "top": 2119,
+    "left": 2016
+   },
+   "0.05": {
+    "bottom": 0,
+    "right": 85,
+    "top": 2119,
+    "left": 2016
+   },
+   "0.08": {
+    "bottom": 0,
+    "right": 85,
+    "top": 2119,
+    "left": 2016
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__brl.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 2277,
+   "right": 2103,
+   "top": 0,
+   "left": 2019
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2277,
+    "right": 822,
+    "top": 0,
+    "left": 2016
+   },
+   "0.02": {
+    "bottom": 2277,
+    "right": 2103,
+    "top": 0,
+    "left": 2016
+   },
+   "0.03": {
+    "bottom": 2277,
+    "right": 2103,
+    "top": 0,
+    "left": 2016
+   },
+   "0.05": {
+    "bottom": 2277,
+    "right": 2103,
+    "top": 0,
+    "left": 2016
+   },
+   "0.08": {
+    "bottom": 2277,
+    "right": 2103,
+    "top": 0,
+    "left": 2016
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__brtl.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "bottom",
+   "top",
+   "right",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 2277,
+   "right": 2103,
+   "top": 2119,
+   "left": 2019
+  },
+  "ms": 52,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2277,
+    "right": 822,
+    "top": 1341,
+    "left": 2016
+   },
+   "0.02": {
+    "bottom": 2277,
+    "right": 2103,
+    "top": 2119,
+    "left": 2016
+   },
+   "0.03": {
+    "bottom": 2277,
+    "right": 2103,
+    "top": 2119,
+    "left": 2016
+   },
+   "0.05": {
+    "bottom": 2277,
+    "right": 2103,
+    "top": 2119,
+    "left": 2016
+   },
+   "0.08": {
+    "bottom": 2277,
+    "right": 2103,
+    "top": 2119,
+    "left": 2016
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__none.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "tenpai": [],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 113,
+   "right": 137,
+   "top": 3,
+   "left": 306
+  },
+  "ms": 48,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 109,
+    "right": 21,
+    "top": 0,
+    "left": 203
+   },
+   "0.02": {
+    "bottom": 113,
+    "right": 137,
+    "top": 0,
+    "left": 203
+   },
+   "0.03": {
+    "bottom": 113,
+    "right": 137,
+    "top": 0,
+    "left": 203
+   },
+   "0.05": {
+    "bottom": 113,
+    "right": 137,
+    "top": 0,
+    "left": 203
+   },
+   "0.08": {
+    "bottom": 113,
+    "right": 137,
+    "top": 3,
+    "left": 203
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__r.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "tenpai": [
+   "right"
+  ],
+  "faceUp": [
+   "right"
+  ],
+  "patterns": {
+   "bottom": 113,
+   "right": 2610,
+   "top": 3,
+   "left": 306
+  },
+  "ms": 53,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 109,
+    "right": 2494,
+    "top": 0,
+    "left": 203
+   },
+   "0.02": {
+    "bottom": 113,
+    "right": 2610,
+    "top": 0,
+    "left": 203
+   },
+   "0.03": {
+    "bottom": 113,
+    "right": 2610,
+    "top": 0,
+    "left": 203
+   },
+   "0.05": {
+    "bottom": 113,
+    "right": 2610,
+    "top": 0,
+    "left": 203
+   },
+   "0.08": {
+    "bottom": 113,
+    "right": 2610,
+    "top": 3,
+    "left": 203
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__l.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "tenpai": [
+   "left"
+  ],
+  "faceUp": [
+   "left"
+  ],
+  "patterns": {
+   "bottom": 113,
+   "right": 137,
+   "top": 3,
+   "left": 3025
+  },
+  "ms": 50,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 109,
+    "right": 21,
+    "top": 0,
+    "left": 2922
+   },
+   "0.02": {
+    "bottom": 113,
+    "right": 137,
+    "top": 0,
+    "left": 2922
+   },
+   "0.03": {
+    "bottom": 113,
+    "right": 137,
+    "top": 0,
+    "left": 2922
+   },
+   "0.05": {
+    "bottom": 113,
+    "right": 137,
+    "top": 0,
+    "left": 2922
+   },
+   "0.08": {
+    "bottom": 113,
+    "right": 137,
+    "top": 3,
+    "left": 2922
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__tl.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left"
+  ],
+  "patterns": {
+   "bottom": 113,
+   "right": 137,
+   "top": 3257,
+   "left": 3025
+  },
+  "ms": 45,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 109,
+    "right": 21,
+    "top": 2531,
+    "left": 2922
+   },
+   "0.02": {
+    "bottom": 113,
+    "right": 137,
+    "top": 3039,
+    "left": 2922
+   },
+   "0.03": {
+    "bottom": 113,
+    "right": 137,
+    "top": 3254,
+    "left": 2922
+   },
+   "0.05": {
+    "bottom": 113,
+    "right": 137,
+    "top": 3254,
+    "left": 2922
+   },
+   "0.08": {
+    "bottom": 113,
+    "right": 137,
+    "top": 3257,
+    "left": 2922
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__rtl.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 113,
+   "right": 2610,
+   "top": 3257,
+   "left": 3025
+  },
+  "ms": 49,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 109,
+    "right": 2494,
+    "top": 2531,
+    "left": 2922
+   },
+   "0.02": {
+    "bottom": 113,
+    "right": 2610,
+    "top": 3039,
+    "left": 2922
+   },
+   "0.03": {
+    "bottom": 113,
+    "right": 2610,
+    "top": 3254,
+    "left": 2922
+   },
+   "0.05": {
+    "bottom": 113,
+    "right": 2610,
+    "top": 3254,
+    "left": 2922
+   },
+   "0.08": {
+    "bottom": 113,
+    "right": 2610,
+    "top": 3257,
+    "left": 2922
+   }
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__brtl.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "faceUp": [
+   "top",
+   "left",
+   "bottom",
+   "right"
+  ],
+  "patterns": {
+   "bottom": 2971,
+   "right": 2610,
+   "top": 3257,
+   "left": 3025
+  },
+  "ms": 56,
+  "feltPatterns": {
+   "0.01": {
+    "bottom": 2967,
+    "right": 2494,
+    "top": 2531,
+    "left": 2922
+   },
+   "0.02": {
+    "bottom": 2971,
+    "right": 2610,
+    "top": 3039,
+    "left": 2922
+   },
+   "0.03": {
+    "bottom": 2971,
+    "right": 2610,
+    "top": 3254,
+    "left": 2922
+   },
+   "0.05": {
+    "bottom": 2971,
+    "right": 2610,
+    "top": 3254,
+    "left": 2922
+   },
+   "0.08": {
+    "bottom": 2971,
+    "right": 2610,
+    "top": 3257,
+    "left": 2922
+   }
+  }
+ }
+]

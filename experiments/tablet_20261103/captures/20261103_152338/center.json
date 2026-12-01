@@ -1,0 +1,46 @@
+{
+ "dora_indicators": [],
+ "dora_from": null,
+ "ura_dora_indicators": [],
+ "hand_side_indicators": [],
+ "riichi": {
+  "bottom": false,
+  "right": false,
+  "top": true,
+  "left": true
+ },
+ "riichi_conf": {
+  "bottom": 0.0,
+  "right": 0.0,
+  "top": 0.9,
+  "left": 0.9
+ },
+ "last_discards": {
+  "bottom": "5z",
+  "right": null,
+  "top": "5z",
+  "left": "5z"
+ },
+ "last_discards_conf": {
+  "bottom": 0.28,
+  "right": 0.0,
+  "top": 0.217,
+  "left": 0.24
+ },
+ "rivers": {
+  "bottom": [
+   "5z"
+  ],
+  "right": [],
+  "top": [
+   "5z"
+  ],
+  "left": [
+   "5z"
+  ]
+ },
+ "notes": "",
+ "model": "observe",
+ "latency_ms": 0,
+ "usage": {}
+}

@@ -1,0 +1,3386 @@
+[
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__none.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__r.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__b.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__bl.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__btl.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k25__brtl.jpg",
+  "scene": "k25",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__none.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__r.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__b.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__br.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__btl.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k28__brtl.jpg",
+  "scene": "k28",
+  "set": "bcd",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 272,
+   "x2": 735,
+   "y1": 137,
+   "y2": 727
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__none.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__l.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__t.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__tl.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__btl.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k15__brtl.jpg",
+  "scene": "k15",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__none.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__l.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__b.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__bt.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__brl.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k26__brtl.jpg",
+  "scene": "k26",
+  "set": "bcd",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 320,
+   "x2": 760,
+   "y1": 142,
+   "y2": 717
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__none.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__b.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__r.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__bt.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__rtl.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k12__brtl.jpg",
+  "scene": "k12",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__none.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__b.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__t.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__br.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__btl.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\k16__brtl.jpg",
+  "scene": "k16",
+  "set": "bcd",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 280,
+   "x2": 745,
+   "y1": 173,
+   "y2": 713
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__none.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 277,
+   "x2": 760,
+   "y1": 159,
+   "y2": 832
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__r.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 277,
+   "x2": 760,
+   "y1": 159,
+   "y2": 832
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__b.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 277,
+   "x2": 760,
+   "y1": 159,
+   "y2": 832
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__bl.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "grid": {
+   "x1": 277,
+   "x2": 760,
+   "y1": 159,
+   "y2": 832
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__btl.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 277,
+   "x2": 760,
+   "y1": 159,
+   "y2": 832
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_123140__brtl.jpg",
+  "scene": "20261031_123140",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 277,
+   "x2": 760,
+   "y1": 159,
+   "y2": 832
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__none.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__r.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__t.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__rt.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__brl.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_124654__brtl.jpg",
+  "scene": "20261031_124654",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__none.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__t.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__l.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__tl.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__brl.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_125839__brtl.jpg",
+  "scene": "20261031_125839",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 263,
+   "x2": 763,
+   "y1": 171,
+   "y2": 821
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__none.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__b.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__t.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__br.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__brt.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_131411__brtl.jpg",
+  "scene": "20261031_131411",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__none.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__r.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__l.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__bl.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__btl.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132239__brtl.jpg",
+  "scene": "20261031_132239",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__none.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__t.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__l.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__rt.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__brl.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_132954__brtl.jpg",
+  "scene": "20261031_132954",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__none.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__t.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__l.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__bl.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__brt.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133030__brtl.jpg",
+  "scene": "20261031_133030",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__none.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__l.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__b.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__rt.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__rtl.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_133826__brtl.jpg",
+  "scene": "20261031_133826",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 266,
+   "x2": 673,
+   "y1": 227,
+   "y2": 814
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__none.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 237,
+   "x2": 722,
+   "y1": 173,
+   "y2": 886
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__b.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 237,
+   "x2": 722,
+   "y1": 173,
+   "y2": 886
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__t.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 237,
+   "x2": 722,
+   "y1": 173,
+   "y2": 886
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__bt.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "grid": {
+   "x1": 237,
+   "x2": 722,
+   "y1": 173,
+   "y2": 886
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__brl.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 237,
+   "x2": 722,
+   "y1": 173,
+   "y2": 886
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_143104__brtl.jpg",
+  "scene": "20261031_143104",
+  "set": "visit",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 237,
+   "x2": 722,
+   "y1": 173,
+   "y2": 886
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__none.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__l.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__b.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__bl.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__btl.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_164501__brtl.jpg",
+  "scene": "20261031_164501",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__none.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__r.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__l.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__br.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__rtl.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165043__brtl.jpg",
+  "scene": "20261031_165043",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__none.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__t.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__b.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__rt.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__rtl.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_165614__brtl.jpg",
+  "scene": "20261031_165614",
+  "set": "visit",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__none.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__l.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__r.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__br.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__brt.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_170105__brtl.jpg",
+  "scene": "20261031_170105",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__none.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__l.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__t.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__rt.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__btl.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171025__brtl.jpg",
+  "scene": "20261031_171025",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__none.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__l.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__b.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__rl.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__rtl.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171245__brtl.jpg",
+  "scene": "20261031_171245",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__none.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__l.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__t.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__bt.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__brt.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_171505__brtl.jpg",
+  "scene": "20261031_171505",
+  "set": "visit",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__none.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__r.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__b.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__bl.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__brt.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261031_183627__brtl.jpg",
+  "scene": "20261031_183627",
+  "set": "visit",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 265,
+   "x2": 706,
+   "y1": 198,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__none.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 382,
+   "x2": 798,
+   "y1": 214,
+   "y2": 766
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__b.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 382,
+   "x2": 798,
+   "y1": 214,
+   "y2": 766
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__t.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 382,
+   "x2": 798,
+   "y1": 214,
+   "y2": 766
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__rt.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 382,
+   "x2": 798,
+   "y1": 214,
+   "y2": 766
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__brt.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 382,
+   "x2": 798,
+   "y1": 214,
+   "y2": 766
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_121515__brtl.jpg",
+  "scene": "20261107_121515",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 382,
+   "x2": 798,
+   "y1": 214,
+   "y2": 766
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__none.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__l.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__t.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__rl.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__btl.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123102__brtl.jpg",
+  "scene": "20261107_123102",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__none.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 352,
+   "x2": 764,
+   "y1": 237,
+   "y2": 788
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__l.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 352,
+   "x2": 764,
+   "y1": 237,
+   "y2": 788
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__r.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 352,
+   "x2": 764,
+   "y1": 237,
+   "y2": 788
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__bt.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "grid": {
+   "x1": 352,
+   "x2": 764,
+   "y1": 237,
+   "y2": 788
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__rtl.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 352,
+   "x2": 764,
+   "y1": 237,
+   "y2": 788
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_123721__brtl.jpg",
+  "scene": "20261107_123721",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 352,
+   "x2": 764,
+   "y1": 237,
+   "y2": 788
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__none.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__l.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__b.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__bl.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__brt.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_124650__brtl.jpg",
+  "scene": "20261107_124650",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 351,
+   "x2": 765,
+   "y1": 236,
+   "y2": 789
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__none.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [],
+  "grid": {
+   "x1": 356,
+   "x2": 770,
+   "y1": 237,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__t.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 356,
+   "x2": 770,
+   "y1": 237,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__r.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 356,
+   "x2": 770,
+   "y1": 237,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__bl.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "left"
+  ],
+  "grid": {
+   "x1": 356,
+   "x2": 770,
+   "y1": 237,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__rtl.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 356,
+   "x2": 770,
+   "y1": 237,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_125510__brtl.jpg",
+  "scene": "20261107_125510",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 356,
+   "x2": 770,
+   "y1": 237,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__none.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 357,
+   "x2": 769,
+   "y1": 238,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__b.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 357,
+   "x2": 769,
+   "y1": 238,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__l.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 357,
+   "x2": 769,
+   "y1": 238,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__br.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "grid": {
+   "x1": 357,
+   "x2": 769,
+   "y1": 238,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__brt.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 357,
+   "x2": 769,
+   "y1": 238,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_130623__brtl.jpg",
+  "scene": "20261107_130623",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 357,
+   "x2": 769,
+   "y1": 238,
+   "y2": 790
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__none.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 346,
+   "x2": 748,
+   "y1": 235,
+   "y2": 770
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__b.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 346,
+   "x2": 748,
+   "y1": 235,
+   "y2": 770
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__r.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 346,
+   "x2": 748,
+   "y1": 235,
+   "y2": 770
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__bt.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "grid": {
+   "x1": 346,
+   "x2": 748,
+   "y1": 235,
+   "y2": 770
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__brl.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 346,
+   "x2": 748,
+   "y1": 235,
+   "y2": 770
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_140015__brtl.jpg",
+  "scene": "20261107_140015",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 346,
+   "x2": 748,
+   "y1": 235,
+   "y2": 770
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__none.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__l.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__t.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__rl.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__rtl.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153029__brtl.jpg",
+  "scene": "20261107_153029",
+  "set": "visit1107",
+  "winner": "left",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__none.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__b.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__t.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__br.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__btl.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153311__brtl.jpg",
+  "scene": "20261107_153311",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__none.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__b.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__l.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__bt.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "top"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__rtl.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_153939__brtl.jpg",
+  "scene": "20261107_153939",
+  "set": "visit1107",
+  "winner": "bottom",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__none.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__t.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__l.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__tl.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__brt.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154417__brtl.jpg",
+  "scene": "20261107_154417",
+  "set": "visit1107",
+  "winner": "top",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__none.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__r.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__t.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "top"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__tl.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__brl.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_154904__brtl.jpg",
+  "scene": "20261107_154904",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 367,
+   "x2": 770,
+   "y1": 237,
+   "y2": 773
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__none.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [],
+  "grid": {
+   "x1": 431,
+   "x2": 837,
+   "y1": 255,
+   "y2": 795
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__r.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "right"
+  ],
+  "grid": {
+   "x1": 431,
+   "x2": 837,
+   "y1": 255,
+   "y2": 795
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__l.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "left"
+  ],
+  "grid": {
+   "x1": 431,
+   "x2": 837,
+   "y1": 255,
+   "y2": 795
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__tl.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 431,
+   "x2": 837,
+   "y1": 255,
+   "y2": 795
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__rtl.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 431,
+   "x2": 837,
+   "y1": 255,
+   "y2": 795
+  }
+ },
+ {
+  "file": "C:\\Users\\jjh7757\\dev\\mahjong_calc\\experiments\\draw_reveal\\out\\20261107_155553__brtl.jpg",
+  "scene": "20261107_155553",
+  "set": "visit1107",
+  "winner": "right",
+  "tenpai": [
+   "bottom",
+   "right",
+   "top",
+   "left"
+  ],
+  "grid": {
+   "x1": 431,
+   "x2": 837,
+   "y1": 255,
+   "y2": 795
+  }
+ }
+]

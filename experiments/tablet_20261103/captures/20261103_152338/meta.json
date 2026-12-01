@@ -1,0 +1,120 @@
+{
+ "time": "2026-11-03T15:23:42.942827",
+ "capture_long_side_px": null,
+ "setup": {
+  "source": "gallery",
+  "remote_url": null,
+  "zoom": null,
+  "height_cm": null,
+  "tracking": true,
+  "rectify": false,
+  "tracked_riichi": [],
+  "tracked_double_riichi": [],
+  "tracked_ippatsu": [],
+  "tracked_discard": null,
+  "tracked_dora": null,
+  "preview_long_side": null
+ },
+ "game": {
+  "round": "동1국",
+  "names": [
+   "플레이어 1",
+   "플레이어 2",
+   "플레이어 3",
+   "플레이어 4"
+  ],
+  "bottom_seat": 0,
+  "dealer": 0,
+  "honba": 0,
+  "riichi_seats": []
+ },
+ "winner_side": "right",
+ "timings_ms": {
+  "shrink": 121,
+  "analyze": 283,
+  "crop": 62,
+  "read": 3607,
+  "pick": 0
+ },
+ "layout_mode": "grid",
+ "tracked_mode": {},
+ "call_ms": {
+  "local_dora": 1482,
+  "seat_right": 2510,
+  "last3": 3607
+ },
+ "server_timing": {},
+ "local_shadow": {},
+ "fixed_analysis": {
+  "felt_iou": 1.0,
+  "moved": false,
+  "face_up": [
+   "right"
+  ],
+  "dora_box": null,
+  "hand_colors": {
+   "bottom": {
+    "back": 0.0,
+    "white": 0.186
+   },
+   "right": {
+    "back": 0.0,
+    "white": 0.191
+   },
+   "top": {
+    "back": 0.0,
+    "white": 0.13
+   },
+   "left": {
+    "back": 0.0,
+    "white": 0.192
+   }
+  },
+  "tile_patterns": {
+   "bottom": 36,
+   "right": 1609,
+   "top": 123,
+   "left": 4
+  }
+ },
+ "warnings": [],
+ "error": null,
+ "merge": {
+  "winner": 1,
+  "is_tsumo": false,
+  "loser": null,
+  "closed": [
+   "5z",
+   "5z",
+   "5z",
+   "5z",
+   "5z",
+   "5z",
+   "5z",
+   "5z",
+   "5z",
+   "5z",
+   "4z",
+   "5z",
+   "5z"
+  ],
+  "win_tile": "5z",
+  "melds": [],
+  "red_count": 0,
+  "hand_valid": false,
+  "uncertain": [],
+  "flags": [
+   "winTileUnknown: 이 손패로 화료할 수 있는 패가 없습니다. 손패를 잘못 읽었는지 확인하세요",
+   "tileCountMismatch: 손패가 14장이어야 하는데 13장 읽혔습니다"
+  ],
+  "riichi": false,
+  "double_riichi": false,
+  "ippatsu": false,
+  "riichi_seats_photo": [
+   2,
+   3
+  ],
+  "dora_indicators": [],
+  "ura_indicators": []
+ }
+}

@@ -1,0 +1,12 @@
+{"_note": "2026-11-24 이 세션 판정(사용자 미확인). A·B 두 하위 에이전트 답이 갈린 곳(시작 손패 7번째 · 3순 버림, 9순 뽑기)만 원본을 잘라 확인. 6순 치 패 7s 는 A·B 같음 · 따로 확인 못 함. 9순은 8s 늦은 론 뒤라 채점 밖(뽑은 패가 손에 가려 확정 못 함).",
+ "start_hand": ["C","C","5p","5p","6p","6p","2s","F","6s","8s","1m","9m","9m"],
+ "turns": [
+  {"n":1,"draw":"E","discard":"E","tsumogiri":true},
+  {"n":2,"draw":"8p","discard":"1m"},
+  {"n":3,"draw":"7p","discard":"F"},
+  {"n":4,"draw":"0s","discard":"9m"},
+  {"n":5,"draw":"W","discard":"9m"},
+  {"n":6,"draw":null,"call":{"type":"chi","tile":"7s","meld":["0s","6s","7s"]},"discard":"W"},
+  {"n":7,"draw":"1m","discard":"1m","tsumogiri":true},
+  {"n":8,"draw":"1s","discard":"8s"}],
+ "end": {"how":"오른쪽 사람이 촬영자 8순 버림 8s 로 론(촬영자가 9순 뽑은 뒤 늦게 선언)", "frame": 659}}

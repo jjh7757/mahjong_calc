@@ -1,0 +1,11 @@
+Edit this image. Change ONLY the gray cable moldings described below; keep every other pixel the same (tables, chairs, counter, devices, TV, labels, insets, phone, cloud).
+
+ERASE (replace with plain floor tiles / plain wooden counter side):
+A) The long gray floor molding that runs along the bottom-right front edge of the room floor, from below the front-middle table to the right corner of the room under the counter.
+B) The vertical gray molding that goes down the right side of the wooden counter from the white router to the floor, and its floor continuation to the right corner.
+
+ADD:
+C) From under the front-middle table and from under the front-right table, a gray floor molding that goes straight up-right across the floor to the LEFT end of the wooden counter and joins the bundle of blue cables that rises into the large black switch on the counter.
+
+KEEP: the thin cable from the white router to the vertical wall molding on the right wall that leads to the cloud. The router must have no other cable except the short one to the small black mini PC.
+No new text.
