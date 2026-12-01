@@ -972,7 +972,8 @@ class _PaifuScreenState extends State<PaifuScreen> {
       return ReviewBubble.stage(
         st,
         step: _step,
-        sentence: stageSentence(
+        // Mortal 등급을 쓰는 판은 남의 리치 단계에서 "수비 판단은 평가하지 않습니다" 를 뺀다(Mortal 은 수비 차례도 매김).
+        sentence: (_review.review.mortalUsable ? mortalStageSentence : stageSentence)(
           st,
           seatLabel: _seatLabel,
           result: endResultText(_p.result, points: _points),
@@ -990,13 +991,19 @@ class _PaifuScreenState extends State<PaifuScreen> {
   }
 
   /// 이 걸음에서 최선 보기를 켤 수 있는가(손패를 아는 내 버림 걸음).
-  bool _bestAvailable(TurnReview? t) => t != null && t.options.isNotEmpty && t.before != null;
+  /// Mortal 결정이 붙은 차례는 끈다 — 막대 · ★ · 설명 줄이 엔진 유효패 · 엔진 최선이라(설계서 mortal_review_design_1201.md 12절).
+  bool _bestAvailable(TurnReview? t) => t != null && t.mortal == null && t.options.isNotEmpty && t.before != null;
+
+  /// 참고값(mahjong-helper 엔진 값) 펼침을 보이는가: 켰고, 지금 걸음이 Mortal 차례가 아님(12절 — Mortal 차례는 숨김).
+  bool _engineShown(TurnReview? t) => _showEngine && t?.mortal == null;
+
+  void _snack(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
 
   void _toggleBest(TurnReview? t) {
     if (!_bestAvailable(t)) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('이 걸음은 손패 기록이 없습니다')));
+      _snack(t?.mortal != null ? 'Mortal 등급 차례에는 최선 보기가 없습니다' : '이 걸음은 손패 기록이 없습니다');
       return;
     }
     setState(() {
@@ -1010,10 +1017,10 @@ class _PaifuScreenState extends State<PaifuScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (_showCandidates) ReviewCandidates(t),
-          if (_showCandidates && t?.mortal != null) ...[const Divider(height: 16), MortalCandidates(t)],
-          if (_showCandidates && _showEngine) const Divider(height: 16),
-          if (_showEngine) EngineReviewFold(turn: t, engine: _engine, seatLabel: _seatLabel),
+          // Mortal 차례는 엔진 후보(샹텐 · 유효패 · 엔진 최선) 대신 Mortal 후보 순위만(설계서 mortal_review_design_1201.md 12절).
+          if (_showCandidates) t?.mortal != null ? MortalCandidates(t) : ReviewCandidates(t),
+          if (_showCandidates && _engineShown(t)) const Divider(height: 16),
+          if (_engineShown(t)) EngineReviewFold(turn: t, engine: _engine, seatLabel: _seatLabel),
         ],
       );
 
@@ -1086,9 +1093,13 @@ class _PaifuScreenState extends State<PaifuScreen> {
             setState(() => _showCandidates = !_showCandidates);
           }),
           toggle('참고값', const ValueKey('paifu-fold-engine-btn'), _showEngine, () {
+            if (t?.mortal != null) {
+              _snack('Mortal 등급 차례에는 참고값이 없습니다');
+              return;
+            }
             if (!_showEngine) _setAskOpen(false);
             setState(() => _showEngine = !_showEngine);
-          }),
+          }, dim: t?.mortal != null),
           if (kReviewAskEnabled) toggle('질문', const ValueKey('paifu-ask-btn'), _askOpen, () => _setAskOpen(!_askOpen)),
           if (_playing)
             IconButton(tooltip: '멈춤', icon: const Icon(Icons.pause), onPressed: _stop),
@@ -1122,7 +1133,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
       onBarTap: (tile) => setState(() => _barTile = _barTile == tile ? null : tile),
     );
     final info = before != null && _barTile != null ? barInfoLine(t!, _barTile!) : null;
-    final folded = !_showCandidates && !_showEngine;
+    final folded = !_showCandidates && !_engineShown(t);
     final strip = ReviewMoveStrip(
       entries: _strip,
       step: _step,

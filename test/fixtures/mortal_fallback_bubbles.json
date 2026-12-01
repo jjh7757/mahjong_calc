@@ -1,0 +1,2649 @@
+{
+ "L16_135321": {
+  "1": {
+   "title": "9통 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "6": {
+   "title": "2통 버림 · 부정확",
+   "corner": "−12장",
+   "lines": [
+    "내 버림 2통 · 유효패 34장",
+    "최선 백(또는 중) · 유효패 46장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "백(또는 중)을 버렸다면 유효패가 12장 더 많았습니다."
+  },
+  "11": {
+   "title": "중 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 중 · 유효패 34장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "16": {
+   "title": "8삭 버림 · 부정확",
+   "corner": "−4장",
+   "lines": [
+    "내 버림 8삭 · 유효패 34장",
+    "최선 백(또는 발) · 유효패 38장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "백(또는 발)을 버렸다면 유효패가 4장 더 많았습니다."
+  },
+  "21": {
+   "title": "백 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 백 · 유효패 48장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "26": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 유효패 56장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "31": {
+   "title": "6만 버림 · 좋음",
+   "corner": "−2장",
+   "lines": [
+    "내 버림 6만 · 유효패 36장",
+    "최선 5삭 · 유효패 38장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(5삭)과 2장 차이로 거의 같습니다."
+  },
+  "36": {
+   "title": "2통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2통 · 유효패 36장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "41": {
+   "title": "2통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2통 · 유효패 36장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "46": {
+   "title": "6통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 6통 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "51": {
+   "title": "9삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9삭 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "56": {
+   "title": "8만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8만 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "61": {
+   "title": "8통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8통 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "66": {
+   "title": "동 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 동 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "71": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "76": {
+   "title": "백 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 백 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "81": {
+   "title": "4만 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물이 아닙니다."
+  },
+  "86": {
+   "title": "4만 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  }
+ },
+ "h3_143158": {
+  "2": {
+   "title": "8삭 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "7": {
+   "title": "9삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9삭 · 유효패 9장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "12": {
+   "title": "1삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1삭 · 유효패 9장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "17": {
+   "title": "3통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 3통 · 대기 3장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "22": {
+   "title": "발 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "h3_143539": {
+  "1": {
+   "title": "서 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "6": {
+   "title": "북 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 북 · 유효패 27장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "11": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 유효패 48장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "16": {
+   "title": "남 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 남 · 유효패 61장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "21": {
+   "title": "9삭 버림 · 좋음",
+   "corner": "−3장",
+   "lines": [
+    "내 버림 9삭 · 유효패 45장",
+    "최선 중 · 유효패 48장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(중)과 3장 차이로 거의 같습니다."
+  },
+  "26": {
+   "title": "1통 버림 · 부정확",
+   "corner": "−6장",
+   "lines": [
+    "내 버림 1통 · 유효패 43장",
+    "최선 중 · 유효패 49장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "중을 버렸다면 유효패가 6장 더 많았습니다."
+  },
+  "34": {
+   "title": "9만 버림 · 실수",
+   "corner": "−9장",
+   "lines": [
+    "내 버림 9만 · 유효패 10장",
+    "최선 중 · 유효패 19장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "중을 버렸다면 유효패가 9장 더 많았습니다. 차이가 큽니다."
+  },
+  "40": {
+   "title": "8만 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 8만 · 1샹텐",
+    "최선 중 · 텐파이"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 중을 버리면 그대로였습니다."
+  },
+  "45": {
+   "title": "3만 버림 · 실수",
+   "corner": "−15장",
+   "lines": [
+    "내 버림 3만 · 유효패 20장",
+    "최선 중 · 유효패 35장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "중을 버렸다면 유효패가 15장 더 많았습니다. 차이가 큽니다."
+  },
+  "50": {
+   "title": "7삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7삭 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "55": {
+   "title": "5통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "61": {
+   "title": "동 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "65": {
+   "title": "1만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "70": {
+   "title": "5만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "75": {
+   "title": "4삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "80": {
+   "title": "1통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "85": {
+   "title": "3통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "90": {
+   "title": "7삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "h3_144427": {
+  "3": {
+   "title": "1삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1삭 · 유효패 19장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "8": {
+   "title": "1만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1만 · 유효패 19장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "13": {
+   "title": "서 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 서 · 유효패 12장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "18": {
+   "title": "4통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 4통 · 대기 8장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "23": {
+   "title": "7만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "28": {
+   "title": "8통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "h3_144748": {
+  "3": {
+   "title": "발 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "8": {
+   "title": "남 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 남 · 유효패 65장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "13": {
+   "title": "9통 버림 · 좋음",
+   "corner": "−1장",
+   "lines": [
+    "내 버림 9통 · 유효패 65장",
+    "최선 8만 · 유효패 66장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(8만)과 1장 차이로 거의 같습니다."
+  },
+  "18": {
+   "title": "중 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 중 · 유효패 65장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "23": {
+   "title": "8만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8만 · 유효패 66장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "28": {
+   "title": "1삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1삭 · 유효패 64장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "33": {
+   "title": "7통 버림 · 부정확",
+   "corner": "−3장",
+   "lines": [
+    "내 버림 7통 · 유효패 18장",
+    "최선 3만 · 유효패 21장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "3만을 버렸다면 유효패가 3장 더 많았습니다."
+  },
+  "38": {
+   "title": "동 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 동 · 유효패 18장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "43": {
+   "title": "3만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 3만 · 유효패 20장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "49": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 대기 9장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "54": {
+   "title": "6삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "59": {
+   "title": "1삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "64": {
+   "title": "9삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "69": {
+   "title": "1통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "74": {
+   "title": "6통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "h3_145625": {
+  "4": {
+   "title": "서 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "9": {
+   "title": "9삭 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "14": {
+   "title": "8만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8만 · 유효패 20장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "19": {
+   "title": "9만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9만 · 유효패 19장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "24": {
+   "title": "중 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 중 · 유효패 11장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "29": {
+   "title": "4통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 4통 · 대기 7장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "34": {
+   "title": "1통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1통 · 대기 7장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "40": {
+   "title": "2만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2만 · 대기 6장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "45": {
+   "title": "발 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "50": {
+   "title": "2통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "55": {
+   "title": "서 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "60": {
+   "title": "5통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "65": {
+   "title": "8삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "71": {
+   "title": "6통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "77": {
+   "title": "8통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "82": {
+   "title": "8삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "87": {
+   "title": "남 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "h3_150528": {
+  "3": {
+   "title": "서 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "8": {
+   "title": "9만 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "13": {
+   "title": "1삭 버림 · 부정확",
+   "corner": "−8장",
+   "lines": [
+    "내 버림 1삭 · 유효패 24장",
+    "최선 북(또는 발) · 유효패 32장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "북(또는 발)을 버렸다면 유효패가 8장 더 많았습니다."
+  },
+  "18": {
+   "title": "2만 버림 · 실수",
+   "corner": "−27장",
+   "lines": [
+    "내 버림 2만 · 유효패 20장",
+    "최선 3삭(또는 북) · 유효패 47장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "3삭(또는 북)을 버렸다면 유효패가 27장 더 많았습니다. 차이가 큽니다."
+  },
+  "24": {
+   "title": "3삭 버림 · 좋음",
+   "corner": "−1장",
+   "lines": [
+    "내 버림 3삭 · 유효패 20장",
+    "최선 6통 · 유효패 21장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(6통)과 1장 차이로 거의 같습니다."
+  },
+  "29": {
+   "title": "남 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 남 · 유효패 46장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "35": {
+   "title": "1만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1만 · 유효패 45장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "40": {
+   "title": "1만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1만 · 유효패 45장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "46": {
+   "title": "4삭 버림 · 좋음",
+   "corner": "−1장",
+   "lines": [
+    "내 버림 4삭 · 유효패 42장",
+    "최선 발 · 유효패 43장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(발)과 1장 차이로 거의 같습니다."
+  },
+  "51": {
+   "title": "중 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 중 · 유효패 39장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "55": {
+   "title": "1삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1삭 · 유효패 38장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "61": {
+   "title": "북 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 북 · 유효패 12장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "64": {
+   "title": "6통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 6통 · 유효패 8장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "70": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "75": {
+   "title": "7만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7만 · 대기 5장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "80": {
+   "title": "백 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 백 · 대기 5장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "85": {
+   "title": "1만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1만 · 대기 5장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "90": {
+   "title": "1통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1통 · 대기 5장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  }
+ },
+ "h3_151410": {
+  "1": {
+   "title": "서 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "6": {
+   "title": "남 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "11": {
+   "title": "8통 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 8통 · 4샹텐",
+    "최선 2통(또는 2삭) · 3샹텐"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 2통(또는 2삭)을 버리면 그대로였습니다."
+  },
+  "16": {
+   "title": "2삭 버림 · 부정확",
+   "corner": "−7장",
+   "lines": [
+    "내 버림 2삭 · 유효패 57장",
+    "최선 동 · 유효패 64장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "동을 버렸다면 유효패가 7장 더 많았습니다."
+  },
+  "21": {
+   "title": "2통 버림 · 부정확",
+   "corner": "−7장",
+   "lines": [
+    "내 버림 2통 · 유효패 45장",
+    "최선 동 · 유효패 52장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "동을 버렸다면 유효패가 7장 더 많았습니다."
+  },
+  "26": {
+   "title": "9만 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 9만 · 2샹텐",
+    "최선 7만(또는 동) · 1샹텐"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 7만(또는 동)을 버리면 그대로였습니다."
+  },
+  "31": {
+   "title": "9만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9만 · 유효패 13장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "36": {
+   "title": "7만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7만 · 유효패 13장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "41": {
+   "title": "북 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 북 · 대기 5장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  }
+ },
+ "h3_151953": {
+  "2": {
+   "title": "서 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "7": {
+   "title": "4통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 4통 · 유효패 97장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "12": {
+   "title": "5삭 버림 · 부정확",
+   "corner": "−12장",
+   "lines": [
+    "내 버림 5삭 · 유효패 56장",
+    "최선 백 · 유효패 68장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "백을 버렸다면 유효패가 12장 더 많았습니다."
+  },
+  "17": {
+   "title": "백 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 백 · 유효패 46장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "22": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 유효패 16장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "27": {
+   "title": "중 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 중 · 유효패 8장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "32": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 유효패 8장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "37": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 유효패 9장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "42": {
+   "title": "4삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 4삭 · 유효패 9장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "47": {
+   "title": "중 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 중 · 유효패 9장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "53": {
+   "title": "9삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9삭 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "58": {
+   "title": "8만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8만 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "63": {
+   "title": "7만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7만 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  }
+ },
+ "h3_152545": {
+  "1": {
+   "title": "발 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "6": {
+   "title": "2삭 버림 · 좋음",
+   "corner": "−5장",
+   "lines": [
+    "내 버림 2삭 · 유효패 61장",
+    "최선 7통 · 유효패 66장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(7통)과 5장 차이로 거의 같습니다."
+  },
+  "11": {
+   "title": "2삭 버림 · 좋음",
+   "corner": "−5장",
+   "lines": [
+    "내 버림 2삭 · 유효패 59장",
+    "최선 7통 · 유효패 64장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(7통)과 5장 차이로 거의 같습니다."
+  },
+  "16": {
+   "title": "3통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 3통 · 유효패 17장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "21": {
+   "title": "1통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1통 · 유효패 16장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "26": {
+   "title": "8통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8통 · 대기 7장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "31": {
+   "title": "7통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "36": {
+   "title": "7통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "h3_153010": {
+  "3": {
+   "title": "발 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "8": {
+   "title": "1만 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "13": {
+   "title": "9만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9만 · 유효패 15장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "18": {
+   "title": "남 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 남 · 유효패 15장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "23": {
+   "title": "백 버림 · 좋음",
+   "corner": "−1장",
+   "lines": [
+    "내 버림 백 · 유효패 14장",
+    "최선 7통 · 유효패 15장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(7통)과 1장 차이로 거의 같습니다."
+  },
+  "27": {
+   "title": "7통 버림 · 좋음",
+   "corner": "−5장",
+   "lines": [
+    "내 버림 7통 · 유효패 62장",
+    "최선 8삭 · 유효패 67장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(8삭)과 5장 차이로 거의 같습니다."
+  },
+  "32": {
+   "title": "2삭 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  },
+  "37": {
+   "title": "2삭 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  },
+  "42": {
+   "title": "4삭 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  },
+  "47": {
+   "title": "9삭 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물이 아닙니다."
+  },
+  "52": {
+   "title": "9삭 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  },
+  "57": {
+   "title": "9삭 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  },
+  "62": {
+   "title": "서 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  },
+  "67": {
+   "title": "2통 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물이 아닙니다."
+  },
+  "72": {
+   "title": "3통 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  },
+  "77": {
+   "title": "9삭 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물입니다."
+  },
+  "82": {
+   "title": "6통 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물이 아닙니다."
+  }
+ },
+ "h3_153825": {
+  "1": {
+   "title": "9만 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "6": {
+   "title": "1만 버림 · 좋음",
+   "corner": "−4장",
+   "lines": [
+    "내 버림 1만 · 유효패 49장",
+    "최선 발 · 유효패 53장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(발)과 4장 차이로 거의 같습니다."
+  },
+  "11": {
+   "title": "9통 버림 · 부정확",
+   "corner": "−5장",
+   "lines": [
+    "내 버림 9통 · 유효패 43장",
+    "최선 발(또는 중) · 유효패 48장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "발(또는 중)을 버렸다면 유효패가 5장 더 많았습니다."
+  },
+  "16": {
+   "title": "중 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 중 · 유효패 45장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "21": {
+   "title": "북 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 북 · 유효패 44장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "26": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 유효패 12장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "31": {
+   "title": "서 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 서 · 유효패 12장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "36": {
+   "title": "1통 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 1통 · 2샹텐",
+    "최선 8만 · 1샹텐"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 8만을 버리면 그대로였습니다."
+  },
+  "41": {
+   "title": "남 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 남 · 유효패 55장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "46": {
+   "title": "8만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8만 · 유효패 39장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "51": {
+   "title": "3통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 3통 · 대기 6장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "56": {
+   "title": "9통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9통 · 대기 6장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "61": {
+   "title": "8통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "66": {
+   "title": "4만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "r11_130921": {
+  "4": {
+   "title": "9만 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "9": {
+   "title": "동 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "14": {
+   "title": "1통 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 1통 · 2샹텐",
+    "최선 6만(또는 9통) · 1샹텐"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 6만(또는 9통)을 버리면 그대로였습니다."
+  },
+  "19": {
+   "title": "1통 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 1통 · 2샹텐",
+    "최선 6만(또는 9통) · 1샹텐"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 6만(또는 9통)을 버리면 그대로였습니다."
+  },
+  "24": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 유효패 41장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "29": {
+   "title": "2통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2통 · 유효패 6장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "34": {
+   "title": "4통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 4통 · 유효패 6장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "39": {
+   "title": "9통 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물이 아닙니다."
+  },
+  "45": {
+   "title": "4만 버림 · 수비",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "다른 자리가 리치 중입니다. 버린 패는 현물이 아닙니다."
+  },
+  "50": {
+   "title": "중 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "56": {
+   "title": "5삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "61": {
+   "title": "발 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "66": {
+   "title": "적5삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "71": {
+   "title": "6통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "76": {
+   "title": "3통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "81": {
+   "title": "7삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "r12_131655": {
+  "2": {
+   "title": "북 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "7": {
+   "title": "9만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9만 · 유효패 16장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "12": {
+   "title": "백 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 백 · 유효패 14장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "18": {
+   "title": "4삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 4삭 · 유효패 29장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "23": {
+   "title": "9만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9만 · 유효패 28장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "28": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 유효패 26장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "33": {
+   "title": "3통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 3통 · 대기 5장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "38": {
+   "title": "남 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "43": {
+   "title": "1통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "48": {
+   "title": "8만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "53": {
+   "title": "4삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "58": {
+   "title": "5삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "64": {
+   "title": "서 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "69": {
+   "title": "6만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "r13_132644": {
+  "2": {
+   "title": "남 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "7": {
+   "title": "1만 버림 · 부정확",
+   "corner": "−8장",
+   "lines": [
+    "내 버림 1만 · 유효패 60장",
+    "최선 동 · 유효패 68장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "동을 버렸다면 유효패가 8장 더 많았습니다."
+  },
+  "12": {
+   "title": "7만 버림 · 부정확",
+   "corner": "−16장",
+   "lines": [
+    "내 버림 7만 · 유효패 57장",
+    "최선 동 · 유효패 73장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "동을 버렸다면 유효패가 16장 더 많았습니다."
+  },
+  "17": {
+   "title": "동 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 동 · 유효패 58장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "22": {
+   "title": "2통 버림 · 좋음",
+   "corner": "−2장",
+   "lines": [
+    "내 버림 2통 · 유효패 45장",
+    "최선 5통 · 유효패 47장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(5통)과 2장 차이로 거의 같습니다."
+  },
+  "27": {
+   "title": "4만 버림 · 부정확",
+   "corner": "−12장",
+   "lines": [
+    "내 버림 4만 · 유효패 45장",
+    "최선 8통 · 유효패 57장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8통을 버렸다면 유효패가 12장 더 많았습니다."
+  },
+  "32": {
+   "title": "5만 버림 · 부정확",
+   "corner": "−12장",
+   "lines": [
+    "내 버림 5만 · 유효패 45장",
+    "최선 8통 · 유효패 57장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8통을 버렸다면 유효패가 12장 더 많았습니다."
+  },
+  "37": {
+   "title": "8통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8통 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "42": {
+   "title": "5통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 5통 · 대기 4장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "47": {
+   "title": "2만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "52": {
+   "title": "2통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "57": {
+   "title": "6만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "62": {
+   "title": "1삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "68": {
+   "title": "8만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "73": {
+   "title": "9만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "78": {
+   "title": "3만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "83": {
+   "title": "서 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "88": {
+   "title": "8삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "r14_133610": {
+  "4": {
+   "title": "발 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "9": {
+   "title": "7삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7삭 · 대기 7장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  }
+ },
+ "r15_134151": {
+  "4": {
+   "title": "북 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 북 · 유효패 31장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "9": {
+   "title": "남 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 남 · 유효패 16장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "14": {
+   "title": "8삭 버림 · 좋음",
+   "corner": "−4장",
+   "lines": [
+    "내 버림 8삭 · 유효패 36장",
+    "최선 8만 · 유효패 40장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(8만)과 4장 차이로 거의 같습니다."
+  },
+  "19": {
+   "title": "1삭 버림 · 좋음",
+   "corner": "−1장",
+   "lines": [
+    "내 버림 1삭 · 유효패 40장",
+    "최선 8만 · 유효패 41장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(8만)과 1장 차이로 거의 같습니다."
+  },
+  "24": {
+   "title": "1만 버림 · 실수",
+   "corner": "−11장",
+   "lines": [
+    "내 버림 1만 · 유효패 13장",
+    "최선 8만 · 유효패 24장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8만을 버렸다면 유효패가 11장 더 많았습니다. 차이가 큽니다."
+  },
+  "29": {
+   "title": "2만 버림 · 좋음",
+   "corner": "−1장",
+   "lines": [
+    "내 버림 2만 · 유효패 16장",
+    "최선 8만 · 유효패 17장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(8만)과 1장 차이로 거의 같습니다."
+  },
+  "34": {
+   "title": "백 버림 · 좋음",
+   "corner": "−1장",
+   "lines": [
+    "내 버림 백 · 유효패 16장",
+    "최선 8만 · 유효패 17장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(8만)과 1장 차이로 거의 같습니다."
+  },
+  "39": {
+   "title": "1만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1만 · 유효패 16장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "44": {
+   "title": "8삭 버림 · 부정확",
+   "corner": "−3장",
+   "lines": [
+    "내 버림 8삭 · 유효패 15장",
+    "최선 8만 · 유효패 18장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8만을 버렸다면 유효패가 3장 더 많았습니다."
+  },
+  "49": {
+   "title": "3삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 3삭 · 유효패 15장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "54": {
+   "title": "9만 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 9만 · 1샹텐",
+    "최선 8만 · 텐파이"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 8만을 버리면 그대로였습니다."
+  },
+  "59": {
+   "title": "7통 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 7통 · 2샹텐",
+    "최선 2삭(또는 5삭) · 1샹텐"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 2삭(또는 5삭)을 버리면 그대로였습니다."
+  },
+  "64": {
+   "title": "4통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 4통 · 유효패 16장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "69": {
+   "title": "1삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1삭 · 유효패 16장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "74": {
+   "title": "1만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1만 · 유효패 15장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "79": {
+   "title": "7만 버림 · 실수",
+   "corner": "−2장",
+   "lines": [
+    "내 버림 7만 · 대기 3장",
+    "최선 8만 · 대기 5장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8만을 버렸다면 대기가 2장 더 많았습니다. 차이가 큽니다."
+  },
+  "85": {
+   "title": "9삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "r16_135321": {
+  "3": {
+   "title": "서 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 서 · 유효패 73장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "9": {
+   "title": "7만 버림 · 큰 실수",
+   "corner": "샹텐 후퇴",
+   "lines": [
+    "내 버림 7만 · 3샹텐",
+    "최선 7통(또는 8삭) · 2샹텐"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "샹텐이 1 늘었습니다. 7통(또는 8삭)을 버리면 그대로였습니다."
+  },
+  "14": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 유효패 17장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "19": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 유효패 17장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "24": {
+   "title": "북 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 북 · 유효패 17장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "29": {
+   "title": "9삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9삭 · 유효패 19장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "34": {
+   "title": "1만 버림 · 부정확",
+   "corner": "−4장",
+   "lines": [
+    "내 버림 1만 · 유효패 19장",
+    "최선 8삭 · 유효패 23장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8삭을 버렸다면 유효패가 4장 더 많았습니다."
+  },
+  "39": {
+   "title": "9만 버림 · 실수",
+   "corner": "−8장",
+   "lines": [
+    "내 버림 9만 · 유효패 11장",
+    "최선 8삭 · 유효패 19장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8삭을 버렸다면 유효패가 8장 더 많았습니다. 차이가 큽니다."
+  },
+  "44": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "49": {
+   "title": "서 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 서 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "54": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "59": {
+   "title": "8만 버림 · 좋음",
+   "corner": "−1장",
+   "lines": [
+    "내 버림 8만 · 유효패 25장",
+    "최선 8삭 · 유효패 26장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "최선(8삭)과 1장 차이로 거의 같습니다."
+  },
+  "64": {
+   "title": "2통 버림 · 부정확",
+   "corner": "−3장",
+   "lines": [
+    "내 버림 2통 · 유효패 10장",
+    "최선 8삭 · 유효패 13장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8삭을 버렸다면 유효패가 3장 더 많았습니다."
+  },
+  "69": {
+   "title": "1통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1통 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "74": {
+   "title": "3삭 버림 · 부정확",
+   "corner": "−3장",
+   "lines": [
+    "내 버림 3삭 · 유효패 10장",
+    "최선 8삭 · 유효패 13장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "8삭을 버렸다면 유효패가 3장 더 많았습니다."
+  },
+  "79": {
+   "title": "2삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2삭 · 대기 3장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "84": {
+   "title": "2삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "89": {
+   "title": "4만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "r17_140450": {
+  "5": {
+   "title": "9만 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "7": {
+   "title": "9통 버림 · 부정확",
+   "corner": "−4장",
+   "lines": [
+    "내 버림 9통 · 유효패 27장",
+    "최선 4만 · 유효패 31장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "4만을 버렸다면 유효패가 4장 더 많았습니다."
+  },
+  "12": {
+   "title": "8삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 8삭 · 유효패 30장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "17": {
+   "title": "2삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2삭 · 유효패 30장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "22": {
+   "title": "1삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1삭 · 유효패 29장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "27": {
+   "title": "2만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2만 · 유효패 28장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "33": {
+   "title": "1만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1만 · 유효패 26장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "38": {
+   "title": "동 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 동 · 유효패 3장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "43": {
+   "title": "1삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1삭 · 유효패 3장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "48": {
+   "title": "동 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 동 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "53": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 대기 7장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "58": {
+   "title": "6삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "r18_141259": {
+  "4": {
+   "title": "서 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 서 · 유효패 76장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "9": {
+   "title": "9만 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 9만 · 유효패 20장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "14": {
+   "title": "1통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 1통 · 유효패 20장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "19": {
+   "title": "3통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 3통 · 유효패 12장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "24": {
+   "title": "2통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2통 · 유효패 11장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "29": {
+   "title": "동 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 동 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "34": {
+   "title": "5통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 5통 · 대기 6장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "39": {
+   "title": "9통 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "44": {
+   "title": "중 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "49": {
+   "title": "7만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ },
+ "r19_142013": {
+  "3": {
+   "title": "북 버림 · 짐작 손패",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "이 순의 손패는 짐작이라 평가하지 않습니다."
+  },
+  "8": {
+   "title": "동 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 동 · 유효패 14장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "13": {
+   "title": "발 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 발 · 유효패 14장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "17": {
+   "title": "7통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 7통 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "22": {
+   "title": "2통 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 2통 · 유효패 10장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "유효패가 가장 많은 버림입니다."
+  },
+  "28": {
+   "title": "4만 버림 · 실수",
+   "corner": "−5장",
+   "lines": [
+    "내 버림 4만 · 유효패 10장",
+    "최선 3만(또는 3삭) · 유효패 15장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "3만(또는 3삭)을 버렸다면 유효패가 5장 더 많았습니다. 차이가 큽니다."
+  },
+  "33": {
+   "title": "1삭 버림 · 부정확",
+   "corner": "−2장",
+   "lines": [
+    "내 버림 1삭 · 유효패 10장",
+    "최선 3삭 · 유효패 12장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "3삭을 버렸다면 유효패가 2장 더 많았습니다."
+  },
+  "38": {
+   "title": "3삭 버림 · 최선입니다",
+   "corner": null,
+   "lines": [
+    "내 버림 3삭 · 대기 3장"
+   ],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "대기가 가장 많은 버림입니다."
+  },
+  "43": {
+   "title": "4삭 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  },
+  "48": {
+   "title": "1만 버림 · 리치 중",
+   "corner": null,
+   "lines": [],
+   "pushFold": null,
+   "pushFoldDetail": null,
+   "sentence": "리치 중이라 뽑은 패를 그대로 버립니다."
+  }
+ }
+}

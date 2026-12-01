@@ -2,7 +2,7 @@
 /// 서버 결정을 패보 사건에 하나씩 붙인다. 순수 Dart(웹 · `dart run` 둘 다).
 ///
 /// 설계: `docs/mortal_review_design_1201.md` 5절(등급 규칙 — 서버가 매김, 여기서 다시 정하지 않음) · 10절(라우트 입출력) ·
-/// 11절(앱 연결). 등급 · 최선의 수는 Mortal, 근거 숫자는 지금 엔진([TurnReview] 의 유효패 · 위험)이 맡는다.
+/// 11절(앱 연결) · 12절(화면은 Mortal 만으로). 등급 · 최선의 수 · 숫자(고를 확률 · 순위)는 Mortal, Mortal 을 못 쓸 때만 엔진.
 ///
 /// 짝짓기([matchMortal]): 서버는 tenhou6 를 mjai 사건으로 바꿔 hero 결정마다 `trigger`(`tsumo:1:8p` · `dahai:0:5p` ·
 /// `reach:1:` · `pon:1:5p`)와 `actual` 을 준다. 여기서도 같은 tenhou6 를 서버(`app/mortal_review.py` `to_mjai` ·

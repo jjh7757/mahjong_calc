@@ -440,13 +440,14 @@ class ReviewBubble extends StatelessWidget {
 
   /// 내 버림 걸음. [sentence] 를 주면(LLM 해설 등) 코드 문장 대신 그것을 쓴다.
   /// 접는 자리(밂 · 접음)면 밀기 · 접기 한 줄을 제목 아래 따로 보이고, 코드 문장에는 붙이지 않는다(겹치지 않게).
-  /// Mortal 결정이 붙은 차례([TurnReview.mortal])는 등급 · 최선을 Mortal 로, 근거 숫자는 엔진 값으로 쓴다(설계서
-  /// docs/mortal_review_design_1201.md 11절 4). [source] 는 출처 표시("Mortal" · "엔진").
+  /// Mortal 결정이 붙은 차례([TurnReview.mortal])는 등급 · 최선 · 숫자(고를 확률 · 순위) 모두 Mortal 로 쓰고 엔진 숫자 ·
+  /// 밀기 · 접기 줄은 보이지 않는다(설계서 docs/mortal_review_design_1201.md 12절). [source] 는 출처 표시("Mortal" · "엔진").
   factory ReviewBubble.turn(TurnReview t,
       {Key? key, required int step, String? sentence, String? source, VoidCallback? onSource}) {
-    final pf = pushFoldHeadline(t);
-    final shown = t.shownGrade;
     final m = t.mortal;
+    // 밀기 · 접기(엔진 위험 · 샹텐으로 낸 판정)는 Mortal 등급 옆에서 거꾸로 읽힐 수 있어 Mortal 차례에는 뺀다(12절 3).
+    final pf = m != null ? null : pushFoldHeadline(t);
+    final shown = t.shownGrade;
     return ReviewBubble(
       key: key,
       step: step,
@@ -454,13 +455,10 @@ class ReviewBubble extends StatelessWidget {
       title: m != null ? mortalTurnTitle(t) : reviewTitle(t),
       corner: m != null ? mortalTurnCorner(t) : reviewCorner(t),
       lines: m != null ? mortalTurnLines(t) : reviewCompareLines(t),
-      sentence: sentence ??
-          (m != null
-              ? mortalTurnSentence(t, riskText: (k, v) => shownRiskText(t, k, v))
-              : reviewSentence(t, withPushFold: false)),
+      sentence: sentence ?? (m != null ? mortalTurnSentence(t) : reviewSentence(t, withPushFold: false)),
       pushFoldNote: pf,
       pushFoldDetail: pf == null ? null : pushFoldNoteDetail(t),
-      pushFoldLong: t.pushFold?.action == PushFoldAction.push,
+      pushFoldLong: pf != null && t.pushFold?.action == PushFoldAction.push,
       source: source,
       onSource: onSource,
     );
@@ -613,8 +611,8 @@ class _SourceTag extends StatelessWidget {
 
 // ── 펼침: Mortal 후보 순위(11절 4) ──
 
-/// 이 차례 Mortal 결정마다 후보 순위 한 줄("뽑은 뒤: 1 3만 · 2 4만(실제) · …"). Mortal 이 없는 차례는 그리지 않는다.
-/// 확률은 적지 않는다(엔진 표의 "AI 선택 확률 열 없음" 과 같은 결정).
+/// 이 차례 Mortal 결정마다 후보 순위 한 줄("뽑은 뒤: 1 3만 72% · 2 4만(실제) 3% · …" — Mortal 이 고를 확률, 12절 1).
+/// Mortal 이 없는 차례는 그리지 않는다. Mortal 차례의 "후보" 펼침은 엔진 후보([ReviewCandidates]) 대신 이것만 보인다.
 class MortalCandidates extends StatelessWidget {
   final TurnReview? turn;
   const MortalCandidates(this.turn, {super.key});
@@ -894,7 +892,7 @@ const engineFoldTitle = '참고값 (공개 마작 도구 mahjong-helper 계산 �
 /// 참고값 세 줄: 점수 · 화료까지 본 추천 / 이 패 방총 위험(위협이 있을 때 — 보정값, 모두에게 안전패면 "안전") /
 /// 가장 안전한 패(위협이 있을 때).
 /// 추천은 샹텐을 지키는 후보 중 엔진 1위(후퇴 권장은 보이지 않음 — [engineRecommendLine] 과 같은 고름).
-/// 그 패가 말풍선의 최선(동률 포함)과 같으면 "말풍선의 최선과 같음". 엔진 칸이 없으면 빈 목록.
+/// 그 패가 말풍선의 최선(동률 포함 — Mortal 차례면 Mortal 최선 패)과 같으면 "말풍선의 최선과 같음". 엔진 칸이 없으면 빈 목록.
 List<String> engineFoldLines(TurnReview t, {String Function(int seat)? seatLabel}) {
   final out = <String>[];
   final l = t.mh;
@@ -907,7 +905,9 @@ List<String> engineFoldLines(TurnReview t, {String Function(int seat)? seatLabel
       }
     }
     if (top != null) {
-      final note = bestTiles(t).contains(top.tile)
+      final m = t.mortal;
+      final bubbleBest = m == null ? bestTiles(t) : [?tileOfMjai(m.headline.decision.best)];
+      final note = bubbleBest.contains(top.tile)
           ? ' — 말풍선의 최선과 같음'
           : (top.tile == t.discard.tile ? ' — 실제 버림과 같음' : '');
       out.add('점수 · 화료까지 본 추천: ${Tiles.name(top.tile)}$note');

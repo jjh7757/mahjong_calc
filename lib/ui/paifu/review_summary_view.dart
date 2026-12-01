@@ -115,33 +115,37 @@ class PaifuReviewSummary extends StatelessWidget {
               Text(result.isEmpty ? head : '$head · $result',
                   style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
               const SizedBox(height: 12),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text('패효율', style: theme.textTheme.titleLarge),
-                  const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: scheme.surfaceContainerHigh,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: scheme.outlineVariant),
+              // 패효율(엔진 유효패 지표)은 Mortal 등급을 쓰는 판에서는 숨긴다(설계서 mortal_review_design_1201.md 12절).
+              if (mg == null) ...[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text('패효율', style: theme.textTheme.titleLarge),
+                    const Spacer(),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: scheme.surfaceContainerHigh,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: scheme.outlineVariant),
+                      ),
+                      child: Text(
+                        pct == null ? '—' : '$pct',
+                        key: const ValueKey('paifu-summary-pct'),
+                        style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w800),
+                      ),
                     ),
-                    child: Text(
-                      pct == null ? '—' : '$pct',
-                      key: const ValueKey('paifu-summary-pct'),
-                      style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w800),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                pct == null ? '평가할 버림이 없습니다' : '버림 ${r.turns.length}번 가운데 ${r.gradedCount}번을 평가했습니다.',
-                key: const ValueKey('paifu-summary-evaluated'),
-                style: theme.textTheme.bodyMedium,
-              ),
-              Text('유효패 수만 본 값입니다. 수비와 점수 판단은 들어 있지 않습니다.', style: theme.textTheme.bodyMedium),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  pct == null ? '평가할 버림이 없습니다' : '버림 ${r.turns.length}번 가운데 ${r.gradedCount}번을 평가했습니다.',
+                  key: const ValueKey('paifu-summary-evaluated'),
+                  style: theme.textTheme.bodyMedium,
+                ),
+                Text('유효패 수만 본 값입니다. 수비와 점수 판단은 들어 있지 않습니다.',
+                    key: const ValueKey('paifu-summary-pct-note'), style: theme.textTheme.bodyMedium),
+              ],
               if (mg == null)
                 Text(
                   '등급 기준(최선보다 유효패가 ${thresholds.goodPct}% 이하로 적으면 좋음, '
@@ -300,7 +304,7 @@ class _MortalSourceBlock extends StatelessWidget {
     final List<Widget> children;
     if (g != null) {
       children = [
-        Text('등급: Mortal-S42(딥러닝 마작 AI) · 근거 숫자: 계산 엔진', style: theme.textTheme.bodyMedium),
+        Text('등급: Mortal-S42(딥러닝 마작 AI) · 숫자: Mortal 이 그 수를 고를 확률', style: theme.textTheme.bodyMedium),
         Text('결정 ${g.moves.length}번 가운데 ${g.countedTotal}번을 셌습니다(남의 버림에 대한 넘김 · 울기 포함).',
             key: const ValueKey('paifu-summary-mortal-count'), style: muted),
         Text(mortalRuleText(g.response.gradeRule), key: const ValueKey('paifu-summary-mortal-rule'), style: muted),

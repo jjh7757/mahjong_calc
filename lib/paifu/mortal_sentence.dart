@@ -1,11 +1,11 @@
-/// 복기 화면의 Mortal 글: 등급 · 최선의 수는 Mortal(판독 서버 Mortal-S42), 근거 숫자는 지금 엔진(유효패 · 샹텐 · 방총 위험).
+/// 복기 화면의 Mortal 글: 등급 · 최선의 수 · 숫자 모두 Mortal(판독 서버 Mortal-S42).
 ///
-/// 설계: `docs/mortal_review_design_1201.md` 11절 4. [review_sentence.dart] 와 같은 꼴의 순수 함수 — [TurnReview.mortal] ·
-/// [MortalMove] 값을 글에 넣기만 한다. Mortal 은 이유를 말하지 않으므로 "왜" 는 엔진 숫자로만 적는다.
+/// 설계: `docs/mortal_review_design_1201.md` 11절 4 · 12절. [review_sentence.dart] 와 같은 꼴의 순수 함수 — [TurnReview.mortal] ·
+/// [MortalMove] 값을 글에 넣기만 한다. Mortal 결정이 붙은 차례에는 엔진 숫자(유효패 · 샹텐 · 방총 위험 · 기대 타점)를 적지
+/// 않고, Mortal 이 그 수를 고를 확률(서버 `top` 의 p · `p_actual`, 등급 규칙과 같은 τ 0.1 softmax)과 순위만 적는다(12절 1 —
+/// 등급과 엔진 근거를 한 칸에 두면 거꾸로 읽히는 일이 생김). Mortal 을 못 쓰는 차례는 [review_sentence.dart] 의 엔진 글 그대로.
 library;
 
-import '../engine/efficiency.dart';
-import '../engine/tile.dart';
 import 'mortal_review.dart';
 import 'paifu_review.dart';
 import 'review_sentence.dart';
@@ -36,22 +36,22 @@ String mortalActionText(String a) {
 /// 버림 행동이면 "3만 버림", 아니면 [mortalActionText].
 String mortalMoveText(String a) => paifuTileOfMjai(a) != null ? '${mortalActionText(a)} 버림' : mortalActionText(a);
 
-/// 이 차례 엔진 후보 중 [a](mjai 패 이름)의 항목. 패가 아니거나 후보에 없으면 null.
-DiscardOption? _optionOf(TurnReview t, String a) {
-  final k = tileOfMjai(a);
-  if (k == null) return null;
-  for (final o in t.options) {
-    if (o.tile == k) return o;
+/// 확률 글(12절 1): 1% 미만은 "1% 미만", 그 밖은 반올림 정수 "72%".
+String mortalPctText(double p) => p < 0.01 ? '1% 미만' : '${(p * 100).round()}%';
+
+/// 결정 [d] 에서 행동 [a] 를 Mortal 이 고를 확률: 후보(top 5)에 있으면 그 p, 없고 실제 수면 `p_actual`. 모르면 null
+/// (실제 수가 규칙 밖이면 서버가 p 를 주지 않음).
+double? mortalProbOf(MortalDecision d, String a) {
+  for (final o in d.top) {
+    if (o.action == a) return o.p;
   }
-  return null;
+  return a == d.actual ? d.pActual : null;
 }
 
-/// 행동 [a] 의 엔진 근거 꼬리(" · 유효패 10장" · " · 1샹텐"). 리치는 실제 버림의 값. [other] 와 샹텐이 다르면 샹텐을 적는다.
-String _evidence(TurnReview t, String a, DiscardOption? other) {
-  final o = a == 'Riichi' ? _optionOf(t, mjaiTile(t.discard)) : _optionOf(t, a);
-  if (o == null) return '';
-  if (other != null && other.shanten != o.shanten) return ' · ${shantenText(o.shanten)}';
-  return ' · ${ukeireWord(o.shanten)} ${o.ukeire.total}장';
+/// 행동 [a] 의 확률 꼬리(" · 72%"). 모르면 빈 글.
+String _pTail(MortalDecision d, String a) {
+  final p = mortalProbOf(d, a);
+  return p == null ? '' : ' · ${mortalPctText(p)}';
 }
 
 /// 차례의 행동 글: 리치 선언 결정의 실제 수는 "리치(5만 버림)".
@@ -74,17 +74,15 @@ String mortalTurnTitle(TurnReview t) {
   };
 }
 
-/// 두 줄 비교: "내 수 4만 버림 · 유효패 10장" / "Mortal 3만 버림 · 유효패 15장". 최선이면 첫 줄만,
-/// 짐작 손패 · 리치 중은 빈 목록. 숫자는 엔진 후보 값(손패를 모르는 차례면 숫자 없이).
+/// 두 줄 비교: "내 수 4만 버림 · 3%" / "Mortal 3만 버림 · 72%"(Mortal 이 그 수를 고를 확률). 최선이면 첫 줄만(확률 붙임),
+/// 짐작 손패 · 리치 중은 빈 목록. 내 수가 후보(top 5) 밖이면 `p_actual`.
 List<String> mortalTurnLines(TurnReview t) {
   final m = t.mortal!;
   if (m.guessed || m.grade == MortalGrade.forced) return const [];
   final d = m.headline.decision;
-  final oa = d.actual == 'Riichi' ? _optionOf(t, mjaiTile(t.discard)) : _optionOf(t, d.actual);
-  final ob = d.best == 'Riichi' ? _optionOf(t, mjaiTile(t.discard)) : _optionOf(t, d.best);
   final diff = mortalTurnDiff(t);
   final mine = diff == MortalTurnDiff.redFive ? '${_fiveWord(d.actual)} 버림' : _turnAction(t, d.actual);
-  final first = '내 수 $mine${_evidence(t, d.actual, ob)}';
+  final first = '내 수 $mine${_pTail(d, d.actual)}';
   if (d.best == d.actual) return [first];
   final best = switch (diff) {
     MortalTurnDiff.addRiichi => '리치',
@@ -92,9 +90,7 @@ List<String> mortalTurnLines(TurnReview t) {
     MortalTurnDiff.skipRiichi => '${mortalMoveText(d.best)}(리치 안 함)',
     _ => d.best == 'Riichi' ? '리치' : mortalMoveText(d.best),
   };
-  // Mortal 이 리치하며 무엇을 버릴지는 다음 결정이라 모른다 — 엔진 숫자를 붙이지 않는다.
-  final ev = diff == MortalTurnDiff.addRiichi ? '' : _evidence(t, d.best, oa);
-  return [first, '$mortalSourceLabel $best$ev'];
+  return [first, '$mortalSourceLabel $best${_pTail(d, d.best)}'];
 }
 
 /// 내 수와 Mortal 최선이 어떻게 갈렸나. 버린 패 이름만 보면 같아 보이는 경우를 따로 말하려고 나눈다.
@@ -118,49 +114,23 @@ String _fiveWord(String a) => a.endsWith('r') ? mortalActionText(a) : '보통 ${
 /// Mortal 이 고른 패가 이 차례 실제 버림과 같은 종류인가.
 bool _sameTileAsDiscard(TurnReview t, String a) => tileOfMjai(a) == t.discard.tile;
 
-/// 리치 여부가 갈렸을 때의 엔진 근거. [sameTile](같은 패를 버림 — 나는 리치, Mortal 은 다마)이면 유효패가 같다는 것과
-/// 엔진 기대 타점(리치 / 다마), 아니면(Mortal 은 리치 — 무엇을 버릴지는 모름) 내 버림 뒤 엔진 기대 타점만.
-String? _riichiEvidence(TurnReview t, {required bool sameTile}) {
-  final a = t.mhActual;
-  final o = _optionOf(t, mjaiTile(t.discard));
-  final pts = a != null && a.riichiPoint.isFinite && a.riichiPoint > 0 && a.damaPoint.isFinite && a.damaPoint > 0
-      ? '리치 ${a.riichiPoint.round()}점 · 다마 ${a.damaPoint.round()}점'
-      : null;
-  if (!sameTile) return pts == null ? null : '${tileText(t.discard)} 버림 뒤 계산 엔진 기대 타점 $pts';
-  final parts = <String>[
-    if (o != null) '버린 패가 같아 ${ukeireWord(o.shanten)}는 ${o.ukeire.total}장으로 같습니다',
-    if (pts != null) '계산 엔진 기대 타점 $pts',
-  ];
-  return parts.isEmpty ? null : parts.join(' · ');
-}
-
-/// 구석 숫자: Mortal 최선 패와 내 버림의 엔진 차(샹텐이 뒤로 갔으면 "샹텐 후퇴", 유효패가 적으면 "−5장").
-/// 최선 · 등급 없음 · 패끼리 비교가 아니거나 내 버림이 더 많으면 null.
+/// 구석 글: 최선이 아니면 내 수의 Mortal 순위 "3위"(바로 옆 출처 표시가 이미 "Mortal" — 제목 자리를 덜 먹게).
+/// 최선 · 등급 없음(짐작 · 리치 중 · 규칙 위반) · 순위 모름이면 null.
 String? mortalTurnCorner(TurnReview t) {
   final m = t.mortal!;
   if (m.shownGrade == null || m.shownGrade == ReviewGrade.best) return null;
-  final d = m.headline.decision;
-  final oa = _optionOf(t, d.actual), ob = _optionOf(t, d.best);
-  if (oa == null || ob == null) return null;
-  final sl = oa.shanten - ob.shanten;
-  if (sl > 0) return sl >= 2 ? '$sl샹텐 후퇴' : '샹텐 후퇴';
-  if (sl < 0) return null;
-  final diff = ob.ukeire.total - oa.ukeire.total;
-  return diff > 0 ? '−$diff장' : null;
+  final r = m.headline.decision.rank;
+  return r == null ? null : '$r위';
 }
 
 String _eul(String word) => withEul(word);
 
-/// 위험 글(기본: 엔진 값 "약 9.6%"). 화면은 보정값 글을 넘긴다.
-String _riskPlain(int tile, double risk) => '약 ${risk.toStringAsFixed(1)}%';
-
-/// 본문 한 문장: Mortal 의 판단 + 엔진 근거.
-/// 예 "Mortal 은 3만을 골랐습니다. 차이가 큽니다. 3만을 버리면 유효패 15장(내 버림 10장)."
-/// 위협이 있는 차례(방총 위험 값이 있음)는 근거에 위험을 더한다. [riskText] 는 패 하나의 위험 글.
-String mortalTurnSentence(TurnReview t, {String Function(int tile, double risk)? riskText}) {
+/// 본문 한 문장: Mortal 의 판단만. 예 "Mortal 은 3만을 골랐습니다. 차이가 큽니다."
+/// 고를 확률은 바로 위 두 줄에 있어 문장에는 적지 않는다(말풍선 높이가 고정이라 문장 두 줄에서 잘림 — 12-01 웹 확인).
+/// 최선이면 "Mortal 도 이 수를 골랐습니다.".
+String mortalTurnSentence(TurnReview t) {
   final m = t.mortal!;
   final d = m.headline.decision;
-  final rt = riskText ?? _riskPlain;
   if (m.guessed) {
     final best = d.best == d.actual ? '' : ' Mortal 최선은 ${d.best == 'Riichi' ? '리치' : mortalMoveText(d.best)}.';
     return '이 순의 손패는 짐작이라 등급을 세지 않습니다.$best';
@@ -181,54 +151,24 @@ String mortalTurnSentence(TurnReview t, {String Function(int tile, double risk)?
     _ => ' 차이가 아주 큽니다.',
   };
   // 버린 패 이름만으로는 같아 보이는 경우: 리치 여부 · 적5 여부가 갈렸다고 말한다.
+  final String head;
   switch (diff) {
+    case MortalTurnDiff.same:
+      return 'Mortal 도 이 수를 골랐습니다.';
     case MortalTurnDiff.skipRiichi:
-      final same = _sameTileAsDiscard(t, d.best);
-      final head = same
+      head = _sameTileAsDiscard(t, d.best)
           ? 'Mortal 은 리치하지 않고 ${_eul(bestText)} 버렸습니다(다마).$howBad'
           : 'Mortal 은 리치하지 않고 ${_eul(bestText)} 버렸습니다.$howBad';
-      final ev = same ? _riichiEvidence(t, sameTile: true) : null;
-      if (ev != null) return '$head $ev.';
-      if (same) return head;
     case MortalTurnDiff.addRiichi:
-      final head = 'Mortal 은 여기서 리치했습니다(내 수는 리치 없이 ${mortalMoveText(d.actual)}).$howBad';
-      final ev = _riichiEvidence(t, sameTile: false);
-      return ev == null ? head : '$head $ev.';
+      head = 'Mortal 은 여기서 리치했습니다(내 수는 리치 없이 ${mortalMoveText(d.actual)}).$howBad';
     case MortalTurnDiff.redFive:
-      return 'Mortal 은 ${_fiveWord(d.actual)} 대신 ${_eul(_fiveWord(d.best))} 버렸습니다(같은 5, 적5 여부만 다름).$howBad';
-    case MortalTurnDiff.same || MortalTurnDiff.other:
+      head = 'Mortal 은 ${_fiveWord(d.actual)} 대신 ${_eul(_fiveWord(d.best))} 버렸습니다(같은 5, 적5 여부만 다름).$howBad';
+    case MortalTurnDiff.other:
+      head = m.grade == MortalGrade.good
+          ? 'Mortal 은 ${_eul(bestText)} 조금 더 높게 봤지만 이 수도 자주 고르는 수입니다.'
+          : 'Mortal 은 ${_eul(bestText)} 골랐습니다.$howBad';
   }
-  final head = diff == MortalTurnDiff.skipRiichi
-      ? 'Mortal 은 리치하지 않고 ${_eul(bestText)} 버렸습니다.$howBad'
-      : switch (m.grade) {
-          MortalGrade.best => 'Mortal 도 이 수를 골랐습니다.',
-          MortalGrade.good => 'Mortal 은 ${_eul(bestText)} 조금 더 높게 봤지만 이 수도 자주 고르는 수입니다.',
-          _ => 'Mortal 은 ${_eul(bestText)} 골랐습니다.${howBad.trimRight()}',
-        };
-  // 근거: 패끼리면 유효패(샹텐) 비교, 위협이 있으면 위험.
-  final parts = <String>[];
-  final oa = _optionOf(t, d.actual == 'Riichi' ? mjaiTile(t.discard) : d.actual);
-  final ob = d.best == d.actual ? null : _optionOf(t, d.best);
-  if (ob != null && oa != null) {
-    final name = mortalActionText(d.best);
-    if (ob.shanten != oa.shanten) {
-      parts.add('${_eul(name)} 버리면 ${shantenText(ob.shanten)}(내 버림 ${shantenText(oa.shanten)})');
-    } else {
-      final w = ukeireWord(ob.shanten);
-      parts.add('${_eul(name)} 버리면 $w ${ob.ukeire.total}장(내 버림 ${oa.ukeire.total}장)');
-    }
-  }
-  final r = t.riskOfActual, byKind = t.riskByKind;
-  if (r != null) {
-    final kb = tileOfMjai(d.best);
-    final rb = kb == null || ob == null ? null : byKind?[kb];
-    parts.add(
-      rb == null
-          ? '이 패 방총 위험 ${rt(t.discard.tile, r)}'
-          : '방총 위험 내 버림 ${rt(t.discard.tile, r)} · ${Tiles.name(kb!)} ${rt(kb, rb)}',
-    );
-  }
-  return parts.isEmpty ? head : '$head ${parts.join(' · ')}.';
+  return head;
 }
 
 /// 배울 장면 줄의 꼬리: "Mortal 3만".
@@ -271,12 +211,12 @@ String mortalCallTitle(MortalMove m, {required String who, required String tile}
   };
 }
 
-/// 두 줄: "내 수 넘김" / "Mortal 퐁".
+/// 두 줄: "내 수 넘김 · 5%" / "Mortal 퐁 · 95%"(차례 글과 같은 고를 확률 꼬리 — 규칙 위반처럼 확률을 모르면 없음).
 List<String> mortalCallLines(MortalMove m) {
   final d = m.decision;
   return [
-    '내 수 ${mortalActionText(d.actual)}',
-    if (d.best != d.actual) '$mortalSourceLabel ${mortalActionText(d.best)}',
+    '내 수 ${mortalActionText(d.actual)}${_pTail(d, d.actual)}',
+    if (d.best != d.actual) '$mortalSourceLabel ${mortalActionText(d.best)}${_pTail(d, d.best)}',
   ];
 }
 
@@ -299,10 +239,19 @@ String mortalCallSentence(MortalMove m) {
   return '$s$tail';
 }
 
-/// Mortal 후보 순위 한 줄: "1 3만 · 2 4만 · 3 리치"(실제 수에 "(실제)"). 확률은 적지 않는다.
-String mortalTopLine(MortalDecision d) =>
-    [for (final (i, o) in d.top.indexed) '${i + 1} ${mortalActionText(o.action)}${o.action == d.actual ? '(실제)' : ''}']
-        .join(' · ');
+/// Mortal 후보 순위 한 줄(고를 확률 붙임): "1 3만 72% · 2 4만(실제) 3% · 3 리치 1% 미만". 실제 수가 후보(top 5) 밖이면
+/// 끝에 그 순위 · 확률("7 북(실제) 1% 미만")을 붙인다(순위 · 확률을 알 때만).
+String mortalTopLine(MortalDecision d) {
+  final parts = [
+    for (final (i, o) in d.top.indexed)
+      '${i + 1} ${mortalActionText(o.action)}${o.action == d.actual ? '(실제)' : ''} ${mortalPctText(o.p)}',
+  ];
+  final r = d.rank, pa = d.pActual;
+  if (!d.top.any((o) => o.action == d.actual) && r != null && pa != null) {
+    parts.add('$r ${mortalActionText(d.actual)}(실제) ${mortalPctText(pa)}');
+  }
+  return parts.join(' · ');
+}
 
 /// 결정이 난 때: "뽑은 뒤" · "리치 뒤" · "울기 뒤" · "남의 버림" · "깡".
 String mortalTriggerText(MortalDecision d) => switch (d.triggerType) {
@@ -336,6 +285,27 @@ String mortalEndTitle(MortalMove m, {required String tile}) {
   final g = m.shownGrade;
   if (g == null) return head;
   return g == ReviewGrade.best ? '$head · 최선입니다' : '$head · ${gradeName(g)}';
+}
+
+/// 단계 문장(Mortal 등급을 쓰는 판): [stageSentence] 와 같되 엔진 등급의 말을 뺀다(12절) — 남의 리치 단계의 "여기부터
+/// 수비 판단은 평가하지 않습니다"(Mortal 은 수비 차례에도 등급을 매김), 끝 단계의 "이 판 패효율 N"(엔진 유효패 지표 — 결과
+/// 줄만 남김). [efficiencyPct] 는 [stageSentence] 와 같은 꼴로 받기만 하고 쓰지 않는다.
+String mortalStageSentence(
+  ReviewStage s, {
+  String Function(int seat)? seatLabel,
+  String? result,
+  int? efficiencyPct,
+}) {
+  switch (s.kind) {
+    case ReviewStageKind.riichi when !s.heroRiichi:
+      final seat = s.seat ?? 0;
+      final who = seatLabel?.call(seat) ?? '${seat + 1}번';
+      return '$who 자리가 리치했습니다.';
+    case ReviewStageKind.end:
+      return result ?? '결과 기록 없음';
+    default:
+      return stageSentence(s, seatLabel: seatLabel, result: result);
+  }
 }
 
 /// Mortal 을 못 쓴 까닭 한 줄(등급은 엔진으로 대신).
