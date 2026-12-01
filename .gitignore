@@ -83,3 +83,6 @@ app.*.map.json
 /experiments/ondevice/results/
 # 태블릿 정리 전 받아 둔 사진·기록(2026-11-11, 커밋 안 함)
 /experiments/tablet_backup_*/
+
+# 마블리에서 읽어 온 멤버 · 대국 기록(실명, 커밋하지 않음)
+/experiments/mavely/results/

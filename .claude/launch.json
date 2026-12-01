@@ -2734,6 +2734,54 @@
       ],
       "port": 8781,
       "autoPort": false
+    },
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "C:\\Users\\jjh7757\\AppData\\Local\\Temp\\claude\\5b4f96492cb254c8\\f9523edc-180b-4061-9fe9-2b7339c0ac60\\scratchpad\\range_server.py",
+        "8790",
+        "docs/portfolio"
+      ],
+      "port": 8790,
+      "autoPort": false
+    },
+    {
+      "name": "portfolio-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "C:\\Users\\jjh7757\\AppData\\Local\\Temp\\claude\\7d26eaf5ea9f8a8b\\10f3c570-f6fc-438a-b950-d51edbeb5121\\scratchpad\\range_server.py",
+        "8791",
+        "C:\\Users\\jjh7757\\AppData\\Local\\Temp\\claude\\7d26eaf5ea9f8a8b\\10f3c570-f6fc-438a-b950-d51edbeb5121\\scratchpad\\site"
+      ],
+      "port": 8791,
+      "autoPort": false
+    },
+    {
+      "name": "portfolio-story",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8792",
+        "--directory",
+        "docs/portfolio"
+      ],
+      "port": 8792,
+      "autoPort": false
+    },
+    {
+      "name": "app-web-now",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8793",
+        "--directory",
+        "C:\\Users\\jjh7757\\AppData\\Local\\Temp\\claude\\a10a5a4bd0f0181b\\72d83468-c14b-4c53-9dcd-7375d199f226\\scratchpad\\web_now"
+      ],
+      "port": 8793,
+      "autoPort": false
     }
   ]
 }
