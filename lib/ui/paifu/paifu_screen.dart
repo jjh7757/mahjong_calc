@@ -2100,44 +2100,65 @@ class PaifuTableView extends StatelessWidget {
     final top = handTop - (_blockTop + _blockH) * w;
     final core = _coreT * w;
     final feltR = BorderRadius.circular(0.45 * w);
-    final felt = Container(
-      foregroundDecoration: BoxDecoration(
-        borderRadius: feltR,
-        border: Border.all(color: kRimEdge, width: 0.05 * w),
-      ),
-      child: Stack(
-        children: [
-          // 펠트 바탕(조명 · 결 · 안쪽 그림자)은 걸음마다 다시 그리지 않게 따로 층.
-          Positioned.fill(
-            child: RepaintBoundary(child: CustomPaint(painter: FeltPainter(base: _tableFelt, radius: 0.45 * w))),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(_feltPad * w, _feltPad * w, _feltPad * w, 0),
-            child: Column(
-              children: [
-                SizedBox(
-                  height: _strip * w,
-                  child: Center(child: RotatedBox(quarterTurns: 2, child: _sideStrip(_seatAt(2), w, core, q: 2))),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    RotatedBox(quarterTurns: 1, child: _sideStrip(_seatAt(3), w, core, q: 1)),
-                    _core(w, core, c: _centerT, gap: _riverGapT),
-                    RotatedBox(quarterTurns: 3, child: _sideStrip(_seatAt(1), w, core, q: 3)),
-                  ],
-                ),
-              ],
+    final felt = Stack(
+      children: [
+        // 펠트 바탕(조명 · 결 · 안쪽 그림자)은 걸음마다 다시 그리지 않게 따로 층.
+        Positioned.fill(
+          child: RepaintBoundary(child: CustomPaint(painter: FeltPainter(base: _tableFelt, radius: 0.45 * w))),
+        ),
+        // 입체 탁자(19절): 펠트 안쪽 경기 구역 테두리선(옅은 선, 가운데 정사각형 둘레). 22절: 들여 그린 왼쪽 자리 세운 손패가
+        // 경기 구역 안으로 들어오므로 선은 펠트 바탕 층에(패 아래).
+        Positioned(
+          left: (_feltPad + _strip) * w,
+          top: (_feltPad + _strip) * w,
+          width: core,
+          height: core,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              key: const ValueKey('paifu-play-area'),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(0.3 * w),
+                border: Border.all(color: const Color(0x2EE8F2EC), width: 0.045 * w),
+              ),
             ),
           ),
-        ],
-      ),
+        ),
+        // 펠트 가장자리 금빛 선 — 세운 손패(22절)가 테 쪽으로 기울어 그려지므로 패 아래 층에 둔다.
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: feltR,
+                border: Border.all(color: kRimEdge, width: 0.05 * w),
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(_feltPad * w, _feltPad * w, _feltPad * w, 0),
+          child: Column(
+            children: [
+              SizedBox(
+                height: _strip * w,
+                child: Center(child: RotatedBox(quarterTurns: 2, child: _sideStrip(_seatAt(2), w, core, q: 2))),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  RotatedBox(quarterTurns: 1, child: _sideStrip(_seatAt(3), w, core, q: 1)),
+                  _core(w, core, c: _centerT, gap: _riverGapT),
+                  RotatedBox(quarterTurns: 3, child: _sideStrip(_seatAt(1), w, core, q: 3)),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
     // 둘레 테: 위 면(먼 쪽이 밝은 가죽 · 나무 느낌 그라데이션) + 바깥 모서리 빛.
     final plane = Container(
       width: planeW,
       height: planeH,
-      padding: EdgeInsets.all(_rim * w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(0.8 * w),
         gradient: const LinearGradient(
@@ -2146,12 +2167,14 @@ class PaifuTableView extends StatelessWidget {
           colors: [Color(0xFF4C3B2E), kRimTop, Color(0xFF2B211A)],
         ),
       ),
-      // 바깥 모서리 빛(테두리는 배치 여백을 먹지 않게 앞 장식으로).
-      foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(0.8 * w),
-        border: Border.all(color: const Color(0x40E2C178), width: 0.04 * w),
+      // 바깥 모서리 빛: 배치 여백을 먹지 않게 따로 DecoratedBox(뒤 장식 — 22절 세운 손패가 그 위로 그려지게).
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(0.8 * w),
+          border: Border.all(color: const Color(0x40E2C178), width: 0.04 * w),
+        ),
+        child: Padding(padding: EdgeInsets.all(_rim * w), child: felt),
       ),
-      child: felt,
     );
     return SizedBox(
       key: const ValueKey('paifu-table-tilted'),
@@ -2307,19 +2330,6 @@ class PaifuTableView extends StatelessWidget {
       height: side,
       child: Stack(
         children: [
-          // 입체 탁자(19절): 펠트 안쪽 경기 구역 테두리선(옅은 선, 가운데 정사각형 둘레).
-          if (tilted)
-            Positioned.fill(
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  key: const ValueKey('paifu-play-area'),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(0.3 * w),
-                    border: Border.all(color: const Color(0x2EE8F2EC), width: 0.045 * w),
-                  ),
-                ),
-              ),
-            ),
           // 입체 탁자(18절): 판 상자를 먼저, 강은 먼 자리부터 — 세운 앞면 · 배지가 판이나 먼 패에 덮이지 않게.
           if (tilted)
             Positioned(left: (side - cw) / 2, top: (side - cw) / 2, width: cw, height: cw, child: _center(w, cw)),
@@ -2799,24 +2809,42 @@ class PaifuTableView extends StatelessWidget {
 
   /// 다른 자리의 가장자리 띠(아래 자리 기준으로 그리고 밖에서 돌린다). 손패는 뒷면, 끝 공개 손패가 있으면 앞면.
   /// 입체 탁자면 [q] = 띠를 돌린 횟수(두께 면 방향), 두께 층 · 앞면 층 두 겹.
-  Widget _sideStrip(int seat, double w, double length, {int q = 0}) =>
-      _layered((pass) => _sideStripPass(seat, w, length, pass, q));
+  /// 22절: 입체 탁자는 띠(손패 + 울기)를 가운데 쪽으로 [kStandInset]w 들여 그린다 — 세운 패 윗면이 사람 쪽(테 쪽)으로
+  /// 기울어 보이므로, 들이지 않으면 패가 테 위에 선 것처럼 보임. 경기 구역 가장자리 안쪽 빈 펠트(강 셋째 줄 밖)로 들어간다.
+  /// Transform 이 아닌 FractionalTranslation 이라 세운 패가 탁자 평면(원근 Transform)을 그대로 찾는다.
+  Widget _sideStrip(int seat, double w, double length, {int q = 0}) {
+    final strip = _layered((pass) => _sideStripPass(seat, w, length, pass, q));
+    return tilted ? FractionalTranslation(translation: const Offset(0, -kStandInset / _strip), child: strip) : strip;
+  }
 
   Widget _sideStripPass(int seat, double w, double length, _Pass pass, int q) {
-    final tw = 0.62 * w;
+    // 22절: 입체 탁자는 울기 · 공개 손패(눕힌 패)도 세운 패에 가깝게 키운다(띠 깊이 1.1w 안 — 눕힌 깊이 1.4 × 0.76 = 1.06w).
+    final tw = (tilted ? kStandLaidWidth : 0.62) * w;
     final melds = _meldsOf(seat);
     final r = paifu.result;
     final open = state.finished && r != null && r.winner == seat && seat != paifu.hero ? r.hand : null;
     final count = 13 - 3 * melds.length;
-    // 입체 탁자(16절 3): 손패는 세운 뒷면(앞면 층) + 바닥 그림자(두께 층). 장수 · 자리는 눕힌 패와 같다.
-    Widget backTile() => switch (pass) {
+    // 입체 탁자(16절 3 · 22절): 손패는 세운 패 상자(앞면 층) + 바닥 그림자(두께 층). 장수는 눕힌 패와 같고, 크기는 강 패와
+    // 거의 같게(kStandWidth) — 띠 깊이(1.1w) 안에 두께 0.8 로 선다. 맞은편(q 2)은 그리는 순서로 이웃과 앞뒤를 못 맞추므로
+    // 줄 양 끝 패만 끝 옆면을 그린다.
+    final sw = kStandWidth * w;
+    // 좌우 줄은 깊이 방향이라 줄 방향 길이를 늘린다(kStandDepthStretch — 강 패 앞면 늘림과 같은 생각).
+    final sl = q == 2 ? sw : sw * kStandDepthStretch;
+    Widget backTile(int i) => switch (pass) {
           _Pass.faces => Padding(
-              padding: EdgeInsets.only(right: tw * 0.06),
-              child: StandingTileBack(width: tw, slot: 1.4 * tw, sides: q != 2),
+              padding: EdgeInsets.only(right: sw * kStandGap),
+              child: StandingTileBack(
+                width: sw,
+                length: sl,
+                slot: _strip * w,
+                quarterTurns: q,
+                endLo: q != 2 || i == 0,
+                endHi: q != 2 || i == count - 1,
+              ),
             ),
           _Pass.slabs => Padding(
-              padding: EdgeInsets.only(right: tw * 0.06),
-              child: StandingTileShadow(width: tw, slot: 1.4 * tw, quarterTurns: q),
+              padding: EdgeInsets.only(right: sw * kStandGap),
+              child: StandingTileShadow(width: sw, length: sl, slot: _strip * w, quarterTurns: q),
             ),
           _ => _back(tw, pass: pass, q: q),
         };
@@ -2828,9 +2856,13 @@ class PaifuTableView extends StatelessWidget {
             child: _piece(() => TileView(t.tile, red: t.red, width: tw), tw, 1.4 * tw, tw, pass, q: q),
           )
       else
-        for (var i = 0; i < count; i++) backTile(),
+        for (var i = 0; i < count; i++) backTile(i),
     ];
     // 오른쪽 자리(q 3)는 띠의 오른쪽이 화면 먼 쪽이라, 먼 패부터 그리게 같은 배치를 거꾸로 깐다(오른→왼 + 순서 뒤집기).
+    // 22절: 입체 탁자의 좌우 자리는 손패 + 울기를 띠의 먼 쪽 끝에 붙인다(세운 패가 커져 가까운 끝이 화면 밖으로 잘리지 않게,
+    // 참고 화면처럼 줄이 탁자 먼 쪽에 놓임). 맞은편 · 평면은 지금대로 가운데.
+    final handRow = _depthRow(pass, q, hand);
+    final meldWs = [for (final m in melds) _meld(m, seat, tw, pass: pass, q: q)];
     return SizedBox(
       width: length,
       height: 1.1 * w,
@@ -2838,10 +2870,11 @@ class PaifuTableView extends StatelessWidget {
         pass,
         q,
         size: MainAxisSize.max,
-        [
-          Expanded(child: Center(child: _depthRow(pass, q, hand))),
-          for (final m in melds) _meld(m, seat, tw, pass: pass, q: q),
-        ],
+        switch (q) {
+          1 when tilted => [handRow, ...meldWs, const Spacer()],
+          3 when tilted => [const Spacer(), handRow, ...meldWs],
+          _ => [Expanded(child: Center(child: handRow)), ...meldWs],
+        },
       ),
     );
   }

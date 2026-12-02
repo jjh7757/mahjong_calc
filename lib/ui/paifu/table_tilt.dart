@@ -36,9 +36,37 @@ const double kHandTileDepth = 0.13;
 /// 19절: hero 손패(세운 패)의 윗면 두께 — 패 너비의 몇 배(위에서 살짝 내려다본 윗면).
 const double kHandTopDepth = 0.09;
 
-/// 남의 손패(세운 뒷면) — 세운 높이 · 두께(패 너비 배수).
-const double kStandHeight = 1.3;
-const double kStandThick = 0.72;
+/// 남의 손패(세운 뒷면) — 세운 높이 · 두께(패 너비 배수). 22절: 실제 패(세로 : 가로 : 두께 ≈ 1.33 : 1 : 0.8).
+const double kStandHeight = 1.33;
+const double kStandThick = 0.8;
+
+/// 22절: 세운 패 한 장 크기 단위(가로 너비 · 두께 · 높이의 기준) — 강 패 너비(w)의 몇 배. 좌우 줄은 줄 방향으로
+/// [kStandDepthStretch] 배 늘려 줄 방향 패 간격이 강 패 간격과 거의 같다(참고 화면처럼; 전에는 0.62 라 가는 띠처럼 보임).
+const double kStandWidth = 0.8;
+
+/// 22절: 입체 탁자의 남의 울기 · 공개 손패(눕힌 패) 너비 — 강 패 너비(w)의 몇 배(평면은 0.62). 눕힌 깊이 1.4 배가 띠 깊이
+/// 1.1w 안에 들게.
+const double kStandLaidWidth = 0.76;
+
+/// 22절: 좌우 줄(탁자 깊이 방향) 세운 패의 줄 방향 길이 늘림. 깊이 방향은 탁자 원근에 눌려(가까운 쪽 약 0.7배) 패가 줄 방향으로
+/// 납작한 판처럼 보이므로, 18절 강 패 앞면 늘림([kTableFaceStretch])처럼 늘려 그린다(배치 간격도 같이).
+const double kStandDepthStretch = 1.3;
+
+/// 22절: 세운 패 사이 틈(패 너비 배수) — 패마다 갈려 보이게.
+const double kStandGap = 0.07;
+
+/// 22절: 남의 손패 줄을 띠 자리에서 탁자 가운데 쪽으로 들여 그리는 거리(강 패 너비 w 배수).
+const double kStandInset = 0.6;
+
+/// 22절: 세운 패 윗면이 밀리는 양을 실제 투영(탁자 카메라)의 몇 배로 — 화면 가로 성분 · 세로(깊이) 성분. 탁자 카메라(19절)는
+/// 낮고 가까워 그대로 세우면 패가 너무 높아 보이고(가까운 패 끝 옆면이 윗면 깊이의 1.7배) 좌우 줄 가운데 쪽 뒷면은 좁다.
+/// 참고 화면은 더 높은 곳에서 넓은 화각으로 본 꼴 — 세로 0.75 · 가로 1.2 로 그 비율(가까운 패 끝 옆면 높이 / 패 간격 0.86,
+/// 줄 너비 / 패 간격 1.37)에 맞춘다(시험 test/paifu_tilt_table_test.dart 22절).
+const double kStandLeanX = 1.2;
+const double kStandLeanY = 0.75;
+
+/// 22절: 윗면에서 금색 뒷면 층이 차지하는 몫(가운데 쪽), 나머지는 흰 몸통.
+const double kStandBackLayer = 0.36;
 
 /// 패 옆면: 몸통(앞면 쪽, 밝은 · 그늘)과 뒷면 층(금색 밝은 · 그늘). 앱의 패 그림(크림색 몸통) · 패 뒷면 금색을 따른다.
 const Color kTileSideBody = Color(0xFFEFE8DA);
@@ -171,39 +199,128 @@ class TileGloss extends StatelessWidget {
   }
 }
 
-/// 남의 손패 한 장: 탁자 위에 세운 패를 가운데 쪽에서 본 모양 — 금색 뒷면(세운 면) + 위 면(금색 뒷면 층 + 흰 몸통) + 카메라 쪽
-/// 옆면. 층 좌표에서 아래(+y)가 그 자리 사람 쪽, 위(-y)가 탁자 가운데 쪽. 배치 크기는 [width] × [slot](눕힌 패 자리 그대로).
+/// 남의 손패 한 장(22절): 탁자 위에 세운 패 하나를 상자(너비 [width] × 두께 [kStandThick] · 높이 [kStandHeight] 배)로 보고,
+/// 카메라에서 보이는 면만 그린다 — 가운데 쪽 금색 뒷면, 윗면(가운데 쪽 금색 층 + 사람 쪽 흰 몸통), 카메라 쪽 끝 옆면.
+/// 층 좌표에서 아래(+y)가 그 자리 사람 쪽, 위(-y)가 탁자 가운데 쪽, 패는 배치 상자([width] × [slot]) 가운데에 선다.
 ///
-/// Flutter 의 Transform 은 겹친 3D 회전을 평면으로 눌러 버리므로, 세운 면을 탁자 평면 위에 "카메라에서 본 그림자"로 바꿔
+/// Flutter 의 Transform 은 겹친 3D 회전을 평면으로 눌러 버리므로, 세운 점을 탁자 평면 위 "카메라에서 본 그림자" 점으로 바꿔
 /// 그린다: 높이 z 인 점은 카메라 발밑 점에서 멀어지는 쪽으로 z / (카메라 높이 − z) 배만큼 밀린 탁자 위 점과 화면에서 같은
-/// 자리다(중심 투영). 그래서 탁자 원근 행렬을 지나면 실제로 세운 패처럼 보인다. 카메라 자리는 [tableTiltMatrix] 와 같은 값에서
+/// 자리다(중심 투영). 그래서 탁자 원근 행렬을 지나면 실제로 세운 상자처럼 보인다. 카메라 자리는 [tableTiltMatrix] 와 같은 값에서
 /// 셈하고, 그리는 순간 이 패가 탁자 평면(원근 Transform 의 자식) 안 어디 있는지 물어 맞춘다.
+///
+/// 상자 그림자 윤곽(투영한 8 꼭짓점의 볼록 껍질)을 둥근 모서리로 잘라 그 안에 면을 칠하고, 윤곽에 어두운 가는 선을 둘러
+/// 이웃 패와 갈리게 한다. 빛은 왼쪽 위(윗면 가장 밝음, 옆면 어둡게). 이웃 패와의 앞뒤는 그리는 순서(먼 패 먼저)로 맞추고,
+/// 순서를 못 맞추는 맞은편 줄은 이웃이 있는 쪽 끝 옆면을 그리지 않는다([endLo] · [endHi]).
 class StandingTileBack extends LeafRenderObjectWidget {
+  /// 패 크기 단위(가로 너비) — 두께 · 높이 · 모서리가 이것의 배수.
   final double width;
+
+  /// 줄 방향 길이(배치 너비). 좌우 줄은 깊이 방향이라 탁자 원근에 눌려 보이므로 [kStandDepthStretch] 배로 늘려 준다
+  /// (18절 강 패 앞면 늘림과 같은 생각). 없으면 [width].
+  final double? length;
   final double slot;
 
-  /// 옆면을 그릴지(맞은편 자리는 이웃 패에 가려 그리는 순서가 어긋나므로 끔).
-  final bool sides;
+  /// 층이 시계 방향으로 돈 횟수(면 밝기를 화면 빛 방향에 맞춤).
+  final int quarterTurns;
 
-  const StandingTileBack({super.key, required this.width, required this.slot, this.sides = true});
+  /// 층 좌표 왼쪽(x = 0) · 오른쪽(x = [width]) 끝 옆면을 그려도 되는지(그 쪽 이웃 패가 나중에 그려지거나 없을 때).
+  final bool endLo;
+  final bool endHi;
+
+  const StandingTileBack({
+    super.key,
+    required this.width,
+    this.length,
+    required this.slot,
+    this.quarterTurns = 0,
+    this.endLo = true,
+    this.endHi = true,
+  });
 
   @override
-  RenderObject createRenderObject(BuildContext context) => RenderStandingBack(width, slot, sides);
+  RenderObject createRenderObject(BuildContext context) =>
+      RenderStandingBack(width, length ?? width, slot, quarterTurns, endLo, endHi);
 
   @override
   void updateRenderObject(BuildContext context, RenderStandingBack renderObject) {
     renderObject
       ..tw = width
+      ..len = length ?? width
       ..slot = slot
-      ..sides = sides;
+      ..quarterTurns = quarterTurns
+      ..endLo = endLo
+      ..endHi = endHi;
   }
 }
 
+/// 층 좌표 방향 [v] 가 [q] 번 시계 방향으로 돈 화면에서 가리키는 방향([tiltScreenIn] 의 거꾸로).
+Offset _toScreen(int q, Offset v) {
+  var o = v;
+  for (var i = 0; i < q % 4; i++) {
+    o = Offset(-o.dy, o.dx);
+  }
+  return o;
+}
+
+/// 볼록 껍질(시계 · 반시계 상관없이 한 바퀴).
+List<Offset> _hull(List<Offset> pts) {
+  final p = [...pts]..sort((a, b) => a.dx != b.dx ? a.dx.compareTo(b.dx) : a.dy.compareTo(b.dy));
+  double cross(Offset o, Offset a, Offset b) => (a.dx - o.dx) * (b.dy - o.dy) - (a.dy - o.dy) * (b.dx - o.dx);
+  final lo = <Offset>[], hi = <Offset>[];
+  for (final q in p) {
+    while (lo.length >= 2 && cross(lo[lo.length - 2], lo.last, q) <= 0) {
+      lo.removeLast();
+    }
+    lo.add(q);
+  }
+  for (final q in p.reversed) {
+    while (hi.length >= 2 && cross(hi[hi.length - 2], hi.last, q) <= 0) {
+      hi.removeLast();
+    }
+    hi.add(q);
+  }
+  return [...lo.sublist(0, lo.length - 1), ...hi.sublist(0, hi.length - 1)];
+}
+
+/// 꼭짓점마다 [r] 만큼(변 길이의 0.45 까지) 깎아 2차 곡선으로 둥글린 닫힌 길.
+Path _roundPoly(List<Offset> pts, double r) {
+  final n = pts.length;
+  final path = Path();
+  for (var i = 0; i < n; i++) {
+    final prev = pts[(i - 1 + n) % n], cur = pts[i], next = pts[(i + 1) % n];
+    final a = cur - prev, b = next - cur;
+    final ra = math.min(r, a.distance * 0.45), rb = math.min(r, b.distance * 0.45);
+    final s = cur - a / a.distance * ra, e = cur + b / b.distance * rb;
+    if (i == 0) {
+      path.moveTo(s.dx, s.dy);
+    } else {
+      path.lineTo(s.dx, s.dy);
+    }
+    path.quadraticBezierTo(cur.dx, cur.dy, e.dx, e.dy);
+  }
+  return path..close();
+}
+
+Path _poly(List<Offset> pts) => Path()..addPolygon(pts, true);
+
+/// [c] 를 [t](−1 ~ 1)만큼 밝게(+) · 어둡게(−).
+Color _shade(Color c, double t) =>
+    t >= 0 ? Color.lerp(c, Colors.white, t)! : Color.lerp(c, Colors.black, -t)!;
+
 class RenderStandingBack extends RenderBox {
   double _tw;
+  double _len;
   double _slot;
-  bool _sides;
-  RenderStandingBack(this._tw, this._slot, this._sides);
+  int _q;
+  bool _endLo;
+  bool _endHi;
+  RenderStandingBack(this._tw, this._len, this._slot, this._q, this._endLo, this._endHi);
+
+  set len(double v) {
+    if (v == _len) return;
+    _len = v;
+    markNeedsLayout();
+  }
 
   set tw(double v) {
     if (v == _tw) return;
@@ -217,14 +334,26 @@ class RenderStandingBack extends RenderBox {
     markNeedsLayout();
   }
 
-  set sides(bool v) {
-    if (v == _sides) return;
-    _sides = v;
+  set quarterTurns(int v) {
+    if (v == _q) return;
+    _q = v;
+    markNeedsPaint();
+  }
+
+  set endLo(bool v) {
+    if (v == _endLo) return;
+    _endLo = v;
+    markNeedsPaint();
+  }
+
+  set endHi(bool v) {
+    if (v == _endHi) return;
+    _endHi = v;
     markNeedsPaint();
   }
 
   @override
-  void performLayout() => size = constraints.constrain(Size(_tw, _slot));
+  void performLayout() => size = constraints.constrain(Size(_len, _slot));
 
   @override
   bool hitTestSelf(Offset position) => false;
@@ -241,86 +370,172 @@ class RenderStandingBack extends RenderBox {
     return null;
   }
 
+  /// 카메라 발밑 점(이 패 좌표) · 카메라 높이. 평면이 없으면 바로 앞 아래에 멀리 있는 것으로.
+  (Offset, double) _camera() {
+    final plane = _plane();
+    if (plane == null || !plane.hasSize) return (Offset(_len / 2, _slot + 1e4), 1e4);
+    final ps = plane.size;
+    final a = kTableTiltDeg * math.pi / 180;
+    final groundPlane = Offset(ps.width / 2, ps.height + kTableCameraDist * ps.height * math.sin(a));
+    final camH = kTableCameraDist * ps.height * math.cos(a);
+    final inv = Matrix4.tryInvert(getTransformTo(plane));
+    return (inv == null ? Offset(_len / 2, _slot + 1e4) : MatrixUtils.transformPoint(inv, groundPlane), camH);
+  }
+
+  /// 상자의 보이는 면들(층 좌표 다각형) — 그리기 · 시험이 같이 쓴다.
+  ({
+    List<Offset> hull,
+    List<Offset>? back,
+    List<Offset> topGold,
+    List<Offset> topBody,
+    List<Offset>? endGold,
+    List<Offset>? endBody,
+    double height,
+  }) _faces() {
+    final (cg, camH) = _camera();
+    final w = _len, t = _tw * kStandThick, h = _tw * kStandHeight;
+    final y0 = (_slot - t) / 2, y1 = y0 + t, ym = y0 + t * kStandBackLayer;
+    final k = h / math.max(camH - h, h * 0.5);
+    // 높이 h 의 점이 탁자 위에서 보이는 자리. 화면 가로 성분은 [kStandLeanX] 배, 세로(깊이) 성분은 [kStandLeanY] 배(22절).
+    final ex = tiltScreenIn(_q, const Offset(1, 0)), ey = tiltScreenIn(_q, const Offset(0, 1));
+    Offset up(Offset p) {
+      final d = (p - cg) * k;
+      return p + ex * ((d.dx * ex.dx + d.dy * ex.dy) * kStandLeanX) + ey * ((d.dx * ey.dx + d.dy * ey.dy) * kStandLeanY);
+    }
+
+    final base = [Offset(0, y0), Offset(w, y0), Offset(w, y1), Offset(0, y1)];
+    final top = [for (final p in base) up(p)];
+    List<Offset>? endGold, endBody;
+    final endX = cg.dx < 0 && _endLo ? 0.0 : (cg.dx > w && _endHi ? w : null);
+    if (endX != null) {
+      Offset b(double y) => Offset(endX, y);
+      endGold = [b(y0), b(ym), up(b(ym)), up(b(y0))];
+      endBody = [b(ym), b(y1), up(b(y1)), up(b(ym))];
+    }
+    return (
+      hull: _hull([...base, ...top]),
+      // 가운데 쪽 면은 카메라가 가운데 쪽에 있을 때만 보인다(남의 손패는 늘 그렇다).
+      back: cg.dy < y0 ? [base[0], base[1], top[1], top[0]] : null,
+      topGold: [top[0], top[1], up(Offset(w, ym)), up(Offset(0, ym))],
+      topBody: [up(Offset(0, ym)), up(Offset(w, ym)), top[2], top[3]],
+      endGold: endGold,
+      endBody: endBody,
+      height: h,
+    );
+  }
+
+  /// 시험용: 이 패가 화면에서 차지하는 윤곽(볼록 껍질, 전역 좌표).
+  @visibleForTesting
+  List<Offset> get screenHull => [for (final p in _faces().hull) localToGlobal(p)];
+
+  /// 시험용: 바닥 발자국 가운데(전역 좌표) — 줄의 패 간격을 잰다.
+  @visibleForTesting
+  Offset get screenBaseCenter => localToGlobal(Offset(_len / 2, _slot / 2));
+
+  /// 시험용: 화면에서 본 세운 높이 — 카메라 쪽 끝 옆면의 바닥 → 위 모서리가 화면 세로로 차지하는 길이(끝 옆면이 없으면
+  /// 뒷면 왼쪽 모서리).
+  @visibleForTesting
+  double get screenStandHeight {
+    final f = _faces();
+    final e = f.endGold ?? f.back!;
+    return (localToGlobal(e[e.length - 1]).dy - localToGlobal(e[0]).dy).abs();
+  }
+
   @override
   void paint(PaintingContext context, Offset offset) {
-    final plane = _plane();
-    final h = _tw * kStandHeight, t = _tw * kStandThick;
-    final hinge = (_slot - t) / 2;
-    // 카메라 발밑 점(이 패 좌표) · 카메라 높이. 평면이 없으면 바로 앞 아래에 멀리 있는 것으로.
-    var cg = Offset(_tw / 2, _slot + 1e4);
-    var camH = 1e4;
-    if (plane != null && plane.hasSize) {
-      final ps = plane.size;
-      final a = kTableTiltDeg * math.pi / 180;
-      final groundPlane = Offset(ps.width / 2, ps.height + kTableCameraDist * ps.height * math.sin(a));
-      camH = kTableCameraDist * ps.height * math.cos(a);
-      final m = getTransformTo(plane);
-      final inv = Matrix4.tryInvert(m);
-      if (inv != null) cg = MatrixUtils.transformPoint(inv, groundPlane);
-    }
-    final k = h / (camH - h);
-    Offset up(Offset p) => p + (p - cg) * k; // 높이 h 의 점이 탁자 위에서 보이는 자리
+    final f = _faces();
+    final w = _tw;
     final canvas = context.canvas;
     canvas.save();
     canvas.translate(offset.dx, offset.dy);
-    final b0 = Offset(0, hinge), b1 = Offset(_tw, hinge); // 가운데 쪽 바닥 모서리
-    final o0 = Offset(0, hinge + t), o1 = Offset(_tw, hinge + t); // 사람 쪽 바닥 모서리
-    final p0 = up(b0), p1 = up(b1), q0 = up(o0), q1 = up(o1);
-    Path quad(Offset a, Offset b, Offset c, Offset d) => Path()
-      ..moveTo(a.dx, a.dy)
-      ..lineTo(b.dx, b.dy)
-      ..lineTo(c.dx, c.dy)
-      ..lineTo(d.dx, d.dy)
-      ..close();
-    // 옆면(카메라 쪽 끝): 가운데 쪽 금색 층 + 사람 쪽 흰 몸통.
-    if (_sides && (cg.dx < 0 || cg.dx > _tw)) {
-      final x = cg.dx < 0 ? 0.0 : _tw;
-      final mid = Offset(x, hinge + t * 0.42), bIn = Offset(x, hinge), bOut = Offset(x, hinge + t);
-      canvas.drawPath(quad(bIn, mid, up(mid), up(bIn)), Paint()..color = kTileBackShade);
-      canvas.drawPath(quad(mid, bOut, up(bOut), up(mid)), Paint()..color = kTileSideBodyShade);
+    final sil = _roundPoly(f.hull, w * 0.16);
+    // 면 밝기: 빛은 화면 왼쪽 위. 가운데 쪽 면 · 끝 옆면은 화면에서 향한 쪽에 따라 조금 밝게 · 어둡게.
+    double lit(Offset localNormal) {
+      final n = _toScreen(_q, localNormal);
+      return (-n.dx * 0.6 - n.dy * 0.35) * 0.09;
     }
-    // 세운 뒷면(가운데 쪽 면): 위가 밝은 금색.
-    final face = quad(b0, b1, p1, p0);
-    final fb = face.getBounds();
+
+    canvas.save();
+    canvas.clipPath(sil);
+    // 바탕(면 사이 틈이 비지 않게): 뒷면 그늘색.
+    canvas.drawPath(sil, Paint()..color = kTileBackShade);
+    if (f.back != null) {
+      final b = f.back!;
+      canvas.drawPath(
+        _poly(b),
+        Paint()
+          ..shader = ui.Gradient.linear(
+            (b[2] + b[3]) / 2,
+            (b[0] + b[1]) / 2,
+            [_shade(const Color(0xFFEBB851), lit(const Offset(0, -1))), _shade(const Color(0xFFCF9835), lit(const Offset(0, -1)))],
+          ),
+      );
+    }
+    if (f.endGold != null) {
+      final e = f.endGold!;
+      final n = e[0].dx == 0 ? const Offset(-1, 0) : const Offset(1, 0);
+      canvas.drawPath(_poly(e), Paint()..color = _shade(const Color(0xFFB4842A), lit(n) - 0.06));
+      canvas.drawPath(_poly(f.endBody!), Paint()..color = _shade(const Color(0xFFD9D0BE), lit(n) - 0.08));
+      // 금색 층 · 몸통 경계.
+      canvas.drawLine(
+        e[1],
+        e[2],
+        Paint()
+          ..color = const Color(0x40000000)
+          ..strokeWidth = w * 0.02,
+      );
+    }
+    // 윗면(가장 밝음): 가운데 쪽 금색 층 → 사람 쪽 흰 몸통.
+    final tg = f.topGold, tb = f.topBody;
     canvas.drawPath(
-      face,
+      _poly(tg),
       Paint()
-        ..shader = ui.Gradient.linear(
-          Offset(0, fb.bottom),
-          Offset(0, fb.top),
-          [kTileBackShade, kTileBackLight, const Color(0xFFF2C866)],
-          [0, 0.55, 1],
-        ),
+        ..shader = ui.Gradient.linear((tg[0] + tg[1]) / 2, (tg[2] + tg[3]) / 2, const [Color(0xFFF8D47C), Color(0xFFEDBB57)]),
     );
     canvas.drawPath(
-      face,
+      _poly(tb),
       Paint()
-        ..color = const Color(0x598A6A1F)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = _tw * 0.035,
+        ..shader = ui.Gradient.linear((tb[0] + tb[1]) / 2, (tb[2] + tb[3]) / 2, const [Color(0xFFF9F5EC), Color(0xFFE9E1D0)]),
     );
-    // 위 면: 가운데 쪽 금색 뒷면 층 → 사람 쪽 흰 몸통.
-    final m0 = Offset(0, hinge + t * 0.42), m1 = Offset(_tw, hinge + t * 0.42);
-    canvas.drawPath(quad(p0, p1, up(m1), up(m0)), Paint()..color = kTileBackLight);
-    canvas.drawPath(quad(up(m0), up(m1), q1, q0), Paint()..color = kTileSideBody);
-    canvas.drawPath(
-      quad(p0, p1, q1, q0),
+    canvas.drawLine(
+      tg[2],
+      tg[3],
       Paint()
-        ..color = const Color(0x40FFFFFF)
+        ..color = const Color(0x268A6A1F)
+        ..strokeWidth = w * 0.02,
+    );
+    // 둥근 모서리 빛: 윗면 가운데 쪽 가장자리(뒷면과 만나는 모서리)에 옅은 흰 선.
+    canvas.drawLine(
+      tg[0],
+      tg[1],
+      Paint()
+        ..color = const Color(0x8CFFF4D6)
+        ..strokeWidth = w * 0.07
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.02),
+    );
+    canvas.restore();
+    // 윤곽: 어두운 가는 선(이웃 패와 갈림).
+    canvas.drawPath(
+      sil,
+      Paint()
+        ..color = const Color(0x8C3A2608)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = _tw * 0.03,
+        ..strokeWidth = w * 0.035,
     );
     canvas.restore();
   }
 }
 
-/// 세운 패의 바닥 그림자(두께 층에 깜).
+/// 세운 패의 바닥 그림자(두께 층에 깜): 발자국 둘레 붙은 짙은 그림자 + 빛 반대쪽(화면 오른쪽 아래)으로 길게 퍼지는 옅은 그림자.
 class StandingTileShadow extends StatelessWidget {
   final double width;
+
+  /// 줄 방향 길이(배치 너비, [StandingTileBack.length] 와 같게). 없으면 [width].
+  final double? length;
   final double slot;
   final int quarterTurns;
 
-  const StandingTileShadow({super.key, required this.width, required this.slot, this.quarterTurns = 0});
+  const StandingTileShadow({super.key, required this.width, this.length, required this.slot, this.quarterTurns = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -328,17 +543,18 @@ class StandingTileShadow extends StatelessWidget {
     final sh = tiltScreenIn(quarterTurns, _shadowDir);
     return IgnorePointer(
       child: SizedBox(
-        width: width,
+        width: length ?? width,
         height: slot,
         child: Center(
           child: Container(
-            width: width,
+            width: length ?? width,
             height: t,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(width * 0.12),
+              borderRadius: BorderRadius.circular(width * 0.16),
               boxShadow: [
-                BoxShadow(color: const Color(0x66000000), blurRadius: width * 0.25, offset: sh * width * 0.12),
-                BoxShadow(color: const Color(0x2E000000), blurRadius: width * 0.9, offset: sh * width * 0.6),
+                BoxShadow(color: const Color(0x73000000), blurRadius: width * 0.12, offset: sh * width * 0.06),
+                BoxShadow(color: const Color(0x40000000), blurRadius: width * 0.35, offset: sh * width * 0.3),
+                BoxShadow(color: const Color(0x1F000000), blurRadius: width * 0.8, offset: sh * width * 0.75),
               ],
             ),
           ),

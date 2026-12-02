@@ -446,6 +446,104 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    // 22절: 남의 손패(세운 패 줄)를 일번가 대국 화면(images/8.webp)처럼 — 패마다 갈린 상자, 실제 패 비율, 강 패와 같은 크기,
+    // 강 · 가운데 판과 안 겹침. 참고 화면 오른쪽 줄 가까운 패(12-02 그림에서 잼): 끝 옆면 화면 높이 / 패 간격 0.86(30 / 35px),
+    // 줄 너비(가로로 자른 길이) / 패 간격 1.37(48 / 35), 가까운 / 먼 패 간격 1.40(35 / 25), 줄 방향 패 간격 / 옆 강 패 간격 약 1.0.
+    // 22절 전 우리: 줄 방향 패 간격이 강의 0.63 · 패 사이 갈림 없음(한 띠).
+    for (final (w, h) in [(1280.0, 800.0), (1920.0, 1200.0)]) {
+      testWidgets('22절 ${w.toInt()}×${h.toInt()}: 세운 패 줄 비율 · 크기 · 갈림 · 안 겹침', (tester) async {
+        await pump(tester, p, mortal: (_) async => g, size: Size(w, h));
+        await tap(tester, const ValueKey('paifu-summary-start'));
+        final t9 = attachMortal(reviewPaifu(p), g).turns.firstWhere((t) => t.turn == 9);
+        await goTo(tester, t9.eventIndex + 1);
+        final state = p.states[t9.eventIndex + 1];
+        final table = tester.getRect(find.byKey(_tilted));
+        final backs = find.byType(StandingTileBack).evaluate().toList();
+        // 상자 꼴: 실제 패 비율(세로 : 가로 : 두께 ≈ 1.33 : 1 : 0.8).
+        expect(kStandHeight, closeTo(1.33, 0.05));
+        expect(kStandThick, closeTo(0.8, 0.05));
+        // 패마다 갈림: 이웃 사이 틈.
+        expect(kStandGap, greaterThanOrEqualTo(0.05));
+        // 크기: 좌우 줄 세운 패의 줄 방향 간격(평면 좌표) ≈ 강 패 간격(패 너비 + 0.04w) — 22절 전 0.63 배.
+        final riverW = find
+            .descendant(of: find.byKey(const ValueKey('paifu-core')), matching: find.byType(TileView))
+            .evaluate()
+            .map((e) => (e.widget as TileView).width)
+            .reduce(math.max);
+        final side = backs.map((e) => e.widget as StandingTileBack).firstWhere((b) => b.quarterTurns == 1);
+        final sidePitch = side.length! + side.width * kStandGap;
+        expect(sidePitch / (riverW * 1.04), inInclusiveRange(0.9, 1.2));
+        final out = <String>[];
+        for (final (name, q) in [('왼쪽', 1), ('오른쪽', 3)]) {
+          final row = [
+            for (final e in backs)
+              if ((e.widget as StandingTileBack).quarterTurns == q) e.renderObject! as RenderStandingBack,
+          ]..sort((a, b) => a.screenBaseCenter.dy.compareTo(b.screenBaseCenter.dy));
+          final seat = (p.hero + (q == 1 ? 3 : 1)) % 4;
+          expect(row.length, 13 - 3 * state.melds[seat].length, reason: name);
+          final pitch = [for (var i = 1; i < row.length; i++) (row[i].screenBaseCenter - row[i - 1].screenBaseCenter).distance];
+          final near = row.last;
+          final hull = near.screenHull;
+          final xs = hull.map((o) => o.dx);
+          // 줄 너비: 가까운 패 발자국 가운데 높이에서 윤곽을 가로로 자른 길이(참고 화면은 같은 높이의 패 색 가로 구간으로 잼).
+          final cy = near.screenBaseCenter.dy;
+          final cut = <double>[];
+          for (var i = 0; i < hull.length; i++) {
+            final a = hull[i], b = hull[(i + 1) % hull.length];
+            if ((a.dy - cy) * (b.dy - cy) <= 0 && a.dy != b.dy) cut.add(a.dx + (b.dx - a.dx) * (cy - a.dy) / (b.dy - a.dy));
+          }
+          final rowW = cut.reduce(math.max) - cut.reduce(math.min);
+          final standH = near.screenStandHeight / pitch.last;
+          final widthR = rowW / pitch.last;
+          final nearFar = pitch.last / pitch.first;
+          out.add('$name 끝 옆면/간격 ${standH.toStringAsFixed(2)} · 줄 너비/간격 ${widthR.toStringAsFixed(2)} · '
+              '가까운/먼 간격 ${nearFar.toStringAsFixed(2)}');
+          expect(standH, inInclusiveRange(0.7, 1.0), reason: name); // 참고 0.86, 22절 전 약 1.6(한 띠라 간격은 추정)
+          expect(widthR, inInclusiveRange(1.2, 1.7), reason: name); // 참고 1.37
+          expect(nearFar, inInclusiveRange(1.3, 1.9), reason: name); // 참고 1.40(우리 탁자 카메라가 더 낮고 가까움 — 19절)
+          // 가까운 끝 패는 탁자 칸 안(잘리지 않음) — 1280×800 기준, 1920×1200 은 가로 끝에 닿을 수 있어 칸 너비 2% 까지.
+          final slack = w > 1500 ? table.width * 0.02 : 0.0;
+          expect(xs.reduce(math.min), greaterThanOrEqualTo(table.left - slack), reason: name);
+          expect(xs.reduce(math.max), lessThanOrEqualTo(table.right + slack), reason: name);
+        }
+        // 안 겹침: 세운 패 윤곽이 강 · 가운데 판 패(경기 구역 안 TileView)와 겹치지 않는다(볼록 다각형 분리축).
+        List<Offset> quad(Element e) {
+          final b = e.renderObject! as RenderBox;
+          final s = b.size;
+          return [for (final c in [Offset.zero, Offset(s.width, 0), Offset(s.width, s.height), Offset(0, s.height)]) b.localToGlobal(c)];
+        }
+
+        bool apart(List<Offset> a, List<Offset> b) {
+          for (final poly in [a, b]) {
+            for (var i = 0; i < poly.length; i++) {
+              final d = poly[(i + 1) % poly.length] - poly[i];
+              final n = Offset(-d.dy, d.dx);
+              double dot(Offset o) => o.dx * n.dx + o.dy * n.dy;
+              final pa = a.map(dot), pb = b.map(dot);
+              if (pa.reduce(math.max) <= pb.reduce(math.min) || pb.reduce(math.max) <= pa.reduce(math.min)) return true;
+            }
+          }
+          return false;
+        }
+
+        final coreTiles = find
+            .descendant(of: find.byKey(const ValueKey('paifu-core')), matching: find.byType(TileView))
+            .evaluate()
+            .map(quad)
+            .toList();
+        expect(coreTiles, isNotEmpty);
+        for (final e in backs) {
+          final hull = (e.renderObject! as RenderStandingBack).screenHull;
+          for (final t in coreTiles) {
+            expect(apart(hull, t), isTrue);
+          }
+        }
+        // ignore: avoid_print
+        print('22절 ${w.toInt()}×${h.toInt()}: ${out.join(' / ')}');
+        expect(tester.takeException(), isNull);
+      });
+    }
+
     testWidgets('16절 6: 낮은 화면(1024×600)의 다듬은 패널은 패 22 · 좁은 간격', (tester) async {
       await pump(tester, p, mortal: (_) async => g, size: const Size(1024, 600), scale: 1.25);
       await tap(tester, const ValueKey('paifu-summary-start'));
