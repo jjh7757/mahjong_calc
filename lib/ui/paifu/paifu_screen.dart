@@ -1989,7 +1989,7 @@ class PaifuTableView extends StatelessWidget {
   static const _rim = 0.4;
   static const _feltPad = 0.2;
   static const _strip = 1.1;
-  static const _coreT = 18.2;
+  static const _coreT = 20.2; // 23절: 강 줄 간격을 벌려 18.2 → 20.2(맞은편 · 내 강 세 줄이 경기 구역 안에)
   static const _feltNear = 0.8;
 
   /// 가운데 판 상자 · 판과 강 사이(19절: 강을 판에 바짝).
@@ -2300,6 +2300,25 @@ class PaifuTableView extends StatelessWidget {
     );
   }
 
+  /// 23절: 입체 탁자에서 한 줄 안 이웃 패 사이(층 x 방향) 여백. 좌우 자리(q 1 · 3)는 줄 방향이 화면 깊이라 앞면을 먼 쪽으로
+  /// [kTableFaceStretch] 배 늘린 만큼(먼 쪽) + 두께 면(가까운 쪽)을 띄워 앞면끼리 안 겹치게 한다(두께 면만 맞닿음). 그 밖은
+  /// 평면과 같은 오른쪽 틈 [base]. [along] = 이 패 칸의 층 x 길이, [unit] = 패 너비(두께 면 깊이 단위).
+  EdgeInsets _alongPad(double along, double unit, int q, double base) {
+    if (!tilted || q.isEven) return EdgeInsets.only(right: base);
+    final spill = (kTableFaceStretch - 1) * along, slab = (kTableTileDepth + 0.03) * unit;
+    // q 1: 층 왼쪽(−x)이 화면 먼 쪽, q 3: 층 오른쪽(+x)이 먼 쪽.
+    return q == 1 ? EdgeInsets.only(left: spill, right: slab) : EdgeInsets.only(left: slab, right: spill);
+  }
+
+  /// 23절: 강 줄 사이(층 y 방향) 여백. 내 자리 · 맞은편(q 0 · 2)은 줄 간격이 화면 깊이라 늘린 앞면 + 두께 면만큼 벌린다.
+  /// [depth] = 줄 칸의 층 y 길이(세운 패 1.4w).
+  EdgeInsets _depthPad(double depth, double unit, int q, double base) {
+    if (!tilted || q.isOdd) return EdgeInsets.only(bottom: base);
+    final spill = (kTableFaceStretch - 1) * depth, slab = (kTableTileDepth + 0.03) * unit;
+    // q 0: 층 위(−y)가 먼 쪽(가운데 판 쪽), q 2: 층 아래(+y)가 먼 쪽.
+    return q == 0 ? EdgeInsets.only(top: spill, bottom: slab) : EdgeInsets.only(top: slab, bottom: spill);
+  }
+
   Widget _slab(double bw, double bh, double unit, double k, int q) => TileSlab(
         width: bw,
         height: bh,
@@ -2404,18 +2423,22 @@ class PaifuTableView extends StatelessWidget {
         lastGrade != null;
     // 맞은편(q 2)은 줄이 위로 갈수록 화면에서 먼 쪽 — 앞면 층은 먼 줄부터 그리게 같은 배치를 아래→위로 깐다(18절).
     final upward = pass == _Pass.faces && q == 2;
+    // 23절: 입체 탁자의 내 자리 · 맞은편(줄이 깊이 방향으로 쌓임)은 셋째 줄이 넘치면 넷째 줄 대신 셋째 줄을 잇는다(실제
+    // 대국처럼 — 줄 간격을 벌려 깊이가 모자라서). 좌우 자리는 줄 방향이 깊이라 지금대로 넷째 줄(가로로는 자리가 남음).
+    final extend = tilted && q.isEven;
+    int rowEnd(int row) => extend && row == 2 ? shown.length : math.min(shown.length, row * 6 + 6);
     final rows = <Widget>[
-        for (var row = 0; row * 6 < shown.length; row++)
+        for (var row = 0; row * 6 < shown.length && (!extend || row < 3); row++)
           Padding(
-            padding: EdgeInsets.only(bottom: 0.05 * w),
+            padding: _depthPad(1.4 * w, w, q, 0.05 * w),
             child: _depthRow(
               cross: CrossAxisAlignment.end,
               pass,
               q,
               [
-                for (var i = row * 6; i < shown.length && i < row * 6 + 6; i++)
+                for (var i = row * 6; i < rowEnd(row); i++)
                   Padding(
-                    padding: EdgeInsets.only(right: 0.04 * w),
+                    padding: _alongPad(shown[i].riichi ? 1.4 * w : w, w, q, 0.04 * w),
                     child: _withBadge(
                       pass == _Pass.faces && heroJustDiscarded && i == shown.length - 1 ? lastGrade : null,
                       w,
@@ -2764,7 +2787,7 @@ class PaifuTableView extends StatelessWidget {
           ),
         );
     return Padding(
-      padding: EdgeInsets.only(right: width * 0.06),
+      padding: _alongPad(width, width, q, width * 0.06),
       child: _piece(face, width, width * 1.4, width, pass, q: q),
     );
   }
@@ -2790,7 +2813,7 @@ class PaifuTableView extends StatelessWidget {
               _back(width, pass: pass, q: q)
             else
               Padding(
-                padding: EdgeInsets.only(right: width * 0.06),
+                padding: _alongPad(i == lay ? 1.4 * width : width, width, q, width * 0.06),
                 child: _piece(
                   () => i == lay
                       ? RotatedBox(quarterTurns: 1, child: TileView(t.tile, red: t.red, width: width))
@@ -2814,7 +2837,10 @@ class PaifuTableView extends StatelessWidget {
   /// Transform 이 아닌 FractionalTranslation 이라 세운 패가 탁자 평면(원근 Transform)을 그대로 찾는다.
   Widget _sideStrip(int seat, double w, double length, {int q = 0}) {
     final strip = _layered((pass) => _sideStripPass(seat, w, length, pass, q));
-    return tilted ? FractionalTranslation(translation: const Offset(0, -kStandInset / _strip), child: strip) : strip;
+    // 23절: 맞은편(q 2)은 들이지 않는다 — 벌어진 맞은편 강 셋째 줄이 경기 구역 끝까지 오므로.
+    return tilted && q.isOdd
+        ? FractionalTranslation(translation: const Offset(0, -kStandInset / _strip), child: strip)
+        : strip;
   }
 
   Widget _sideStripPass(int seat, double w, double length, _Pass pass, int q) {
@@ -2852,7 +2878,7 @@ class PaifuTableView extends StatelessWidget {
       if (open != null)
         for (final t in open)
           Padding(
-            padding: EdgeInsets.only(right: tw * 0.06),
+            padding: _alongPad(tw, tw, q, tw * 0.06),
             child: _piece(() => TileView(t.tile, red: t.red, width: tw), tw, 1.4 * tw, tw, pass, q: q),
           )
       else
@@ -2862,7 +2888,11 @@ class PaifuTableView extends StatelessWidget {
     // 22절: 입체 탁자의 좌우 자리는 손패 + 울기를 띠의 먼 쪽 끝에 붙인다(세운 패가 커져 가까운 끝이 화면 밖으로 잘리지 않게,
     // 참고 화면처럼 줄이 탁자 먼 쪽에 놓임). 맞은편 · 평면은 지금대로 가운데.
     final handRow = _depthRow(pass, q, hand);
-    final meldWs = [for (final m in melds) _meld(m, seat, tw, pass: pass, q: q)];
+    // 23절: 손패와 울기 사이 — 울기 앞면을 늘린 만큼 · 세운 패가 먼 쪽(오른쪽 자리는 울기 쪽)으로 기울어 보이는 만큼 띄운다.
+    final meldWs = [
+      if (tilted && melds.isNotEmpty) SizedBox(width: (q == 3 ? kStandMeldGapFar : kStandMeldGap) * w),
+      for (final m in melds) _meld(m, seat, tw, pass: pass, q: q),
+    ];
     return SizedBox(
       width: length,
       height: 1.1 * w,
@@ -2871,8 +2901,12 @@ class PaifuTableView extends StatelessWidget {
         q,
         size: MainAxisSize.max,
         switch (q) {
-          1 when tilted => [handRow, ...meldWs, const Spacer()],
-          3 when tilted => [const Spacer(), handRow, ...meldWs],
+          // 23절: 먼 끝은 [kStandFarGap]w 띄운다 — 먼 세운 패가 맞은편 띠의 울기 쪽으로 기울어 보여 가리지 않게.
+          1 when tilted => [SizedBox(width: kStandFarGap * w), handRow, ...meldWs, const Spacer()],
+          // 오른쪽 자리는 먼 끝이 울기(눕힌 패)면 띄우지 않는다(가까운 끝이 화면 밖으로 밀리지 않게).
+          3 when tilted => [const Spacer(), handRow, ...meldWs, if (melds.isEmpty) SizedBox(width: kStandFarGap * w)],
+          // 맞은편은 울기가 많으면 손패가 오른쪽(화면) 모서리로 밀려 오른쪽 자리 울기를 가리므로 그쪽 끝도 띄운다.
+          2 when tilted => [SizedBox(width: kStandFarGap * w), Expanded(child: Center(child: handRow)), ...meldWs],
           _ => [Expanded(child: Center(child: handRow)), ...meldWs],
         },
       ),

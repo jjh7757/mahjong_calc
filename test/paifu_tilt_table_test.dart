@@ -670,6 +670,117 @@ void main() {
   });
 
   // 21절: 가로 복기 화면 아래 조작 줄(국 · 순 · 걸음 · 자동 재생) · 왼쪽 위 판 정보 칸. 켬/끔 같은 짜임.
+  // 23절: 일번가 대국 화면처럼 탁자 위 패끼리 가리지 않게 — 강 줄 간격(깊이)을 늘린 앞면 + 두께 면만큼 벌림. 모든 예시 패보의
+  // 모든 걸음에서 탁자 평면 위 앞면 패(강 · 울기 · 가운데 판 도라 · 공개 손패) 사각형끼리 겹침 0, 남의 세운 손패와 앞면 패 겹침 0.
+  testWidgets('23절: 모든 예시 패보 · 모든 걸음 — 탁자 위 앞면 패끼리 · 세운 손패와 겹침 0', (tester) async {
+    tester.view.physicalSize = const Size(1150, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    List<Offset> quad(Element e) {
+      final b = e.renderObject! as RenderBox;
+      final s = b.size;
+      return [for (final c in [Offset.zero, Offset(s.width, 0), Offset(s.width, s.height), Offset(0, s.height)]) b.localToGlobal(c)];
+    }
+
+    // 볼록 다각형 분리축: [tol] 픽셀보다 깊게 겹치면 겹침.
+    bool overlap(List<Offset> a, List<Offset> b, {double tol = 0.5}) {
+      for (final poly in [a, b]) {
+        for (var i = 0; i < poly.length; i++) {
+          final d = poly[(i + 1) % poly.length] - poly[i];
+          final len = d.distance;
+          if (len < 1e-9) continue;
+          final n = Offset(-d.dy / len, d.dx / len);
+          double dot(Offset o) => o.dx * n.dx + o.dy * n.dy;
+          final pa = a.map(dot), pb = b.map(dot);
+          if (pa.reduce(math.max) <= pb.reduce(math.min) + tol || pb.reduce(math.max) <= pa.reduce(math.min) + tol) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    var steps = 0, faces = 0, maxRiver = 0;
+    final bad = <String>[];
+    for (final f in _assets()) {
+      final p = Paifu.fromJson(jsonDecode(f.readAsStringSync(encoding: utf8)) as Map<String, dynamic>);
+      final name = f.uri.pathSegments.last;
+      for (var i = 0; i < p.states.length; i++) {
+        await tester.pumpWidget(MaterialApp(
+            home: Scaffold(body: PaifuTableView(paifu: p, state: p.states[i], tilted: true))));
+        steps++;
+        for (var s = 0; s < 4; s++) {
+          maxRiver = math.max(maxRiver, p.states[i].rivers[s].where((r) => !r.called).length);
+        }
+        final tiles = find
+            .descendant(of: find.byKey(_plane), matching: find.byType(TileView))
+            .evaluate()
+            .map(quad)
+            .toList();
+        faces += tiles.length;
+        for (var a = 0; a < tiles.length; a++) {
+          for (var b = a + 1; b < tiles.length; b++) {
+            if (overlap(tiles[a], tiles[b])) {
+              bad.add('$name 걸음 $i: 앞면 ${tiles[a].first.dx.toInt()},${tiles[a].first.dy.toInt()} · ${tiles[b].first.dx.toInt()},${tiles[b].first.dy.toInt()}');
+            }
+          }
+        }
+        for (final e in find.byType(StandingTileBack).evaluate()) {
+          final hull = (e.renderObject! as RenderStandingBack).screenHull;
+          for (final t in tiles) {
+            if (overlap(hull, t)) bad.add('$name 걸음 $i: 세운 손패 ${hull.first.dx.toInt()},${hull.first.dy.toInt()} · 앞면 ${t.first.dx.toInt()},${t.first.dy.toInt()}');
+          }
+        }
+      }
+    }
+    // 예시에 없는 꼴: 네 자리 강 21장(리치 눕힌 패 포함 — 내 자리 · 맞은편은 셋째 줄 9장, 좌우는 넷째 줄) · 남 세 자리
+    // 울기 두 묶음(퐁 + 안깡).
+    {
+      final p = Paifu.fromJson(jsonDecode(_assets().first.readAsStringSync(encoding: utf8)) as Map<String, dynamic>);
+      final st = p.states.last;
+      List<PaifuRiverTile> longRiver(int s) => [
+            for (var k = 0; k < 21; k++)
+              PaifuRiverTile(st.rivers[s].isEmpty ? st.rivers[(s + 1) % 4].first.tile : st.rivers[s][k % st.rivers[s].length].tile,
+                  riichi: k == 13),
+          ];
+      final t = st.rivers.firstWhere((r) => r.isNotEmpty).first.tile;
+      final long = PaifuState(
+        step: st.step,
+        rivers: [for (var s = 0; s < 4; s++) longRiver(s)],
+        melds: [
+          for (var s = 0; s < 4; s++)
+            if (s == p.hero) st.melds[s] else [PaifuMeld('pon', [t, t, t], (s + 1) % 4), PaifuMeld('ankan', [t, t, t, t], s)],
+        ],
+        riichi: [true, true, true, true],
+        heroHand: st.heroHand,
+        hasDrawn: false,
+        drawn: null,
+        event: null,
+        finished: false,
+        draws: st.draws,
+      );
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: PaifuTableView(paifu: p, state: long, tilted: true))));
+      final tiles = find.descendant(of: find.byKey(_plane), matching: find.byType(TileView)).evaluate().map(quad).toList();
+      for (var a = 0; a < tiles.length; a++) {
+        for (var b = a + 1; b < tiles.length; b++) {
+          if (overlap(tiles[a], tiles[b])) bad.add('긴 강: 앞면 ${tiles[a].first} · ${tiles[b].first}');
+        }
+      }
+      for (final e in find.byType(StandingTileBack).evaluate()) {
+        final hull = (e.renderObject! as RenderStandingBack).screenHull;
+        for (final t in tiles) {
+          if (overlap(hull, t)) bad.add('긴 강: 세운 손패 · 앞면 ${t.first}');
+        }
+      }
+      // 넘침 없음.
+      expect(tester.takeException(), isNull);
+    }
+    // ignore: avoid_print
+    print('23절: ${_assets().length}판 $steps걸음 · 앞면 패 $faces장 · 가장 긴 강 $maxRiver장 · 겹침 ${bad.length}');
+    expect(bad.take(10).toList(), isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
   group('21절 조작 줄 · 판 정보 칸', () {
     List<Paifu> h3List() => [
           for (final f in Directory('assets/paifu_h3').listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()
