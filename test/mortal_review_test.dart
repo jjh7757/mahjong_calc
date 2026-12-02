@@ -372,7 +372,7 @@ void main() {
     test('r13 9순: 5통 리치 ↔ Mortal 은 5통 다마', () {
       final t = turn('r13_132644', 9);
       expect(mortalTurnDiff(t), MortalTurnDiff.skipRiichi);
-      expect(mortalTurnLines(t), ['내 수 리치(5통 버림) · 1% 미만', 'Mortal 5통 버림(리치 안 함) · 100%']);
+      expect(mortalTurnLines(t), ['내 수 리치(5통 버림)', 'Mortal 5통 버림(리치 안 함)']);
       expect(mortalTurnSentence(t),
           'Mortal 은 리치하지 않고 5통을 버렸습니다(다마). 차이가 아주 큽니다.');
       expect(mortalLessonText(t), 'Mortal 리치 안 함');
@@ -388,7 +388,7 @@ void main() {
     test('h3_145625 6순: 4통 다마 ↔ Mortal 은 리치(리치 행동의 고를 확률)', () {
       final t = turn('h3_145625', 6);
       expect(mortalTurnDiff(t), MortalTurnDiff.addRiichi);
-      expect(mortalTurnLines(t), ['내 수 4통 버림 · 1% 미만', 'Mortal 리치 · 100%']);
+      expect(mortalTurnLines(t), ['내 수 4통 버림', 'Mortal 리치']);
       expect(mortalTurnSentence(t), startsWith('Mortal 은 여기서 리치했습니다(내 수는 리치 없이 4통 버림). 차이가 아주 큽니다.'));
       expect(mortalTurnSentence(t), isNot(contains('버린 패가 같아')));
       expect(mortalLessonText(t), 'Mortal 리치');
@@ -453,12 +453,12 @@ void main() {
       expect(mortalCallSentence(mv('Pass', 'Pon', MortalGrade.mistake)), '울어야 했는데 넘겼습니다 — Mortal 은 퐁을 골랐습니다.');
       expect(mortalCallSentence(mv('Chi(low)', 'Pass', MortalGrade.blunder)), '넘겨야 했는데 울었습니다 — Mortal 은 넘김을 골랐습니다.');
       expect(mortalCallSentence(mv('Pass', 'Hora', MortalGrade.blunder)), '론할 수 있었습니다 — Mortal 은 화료를 골랐습니다.');
-      // 고를 확률 꼬리(12절): 손으로 만든 결정은 top 이 비어 내 수만 p_actual(0.01).
-      expect(mortalCallLines(mv('Pass', 'Pon', MortalGrade.mistake)), ['내 수 넘김 · 1%', 'Mortal 퐁']);
+      // 20절: 확률 꼬리 없음.
+      expect(mortalCallLines(mv('Pass', 'Pon', MortalGrade.mistake)), ['내 수 넘김', 'Mortal 퐁']);
       expect(mortalCallTitle(mv('Pass', 'Pon', MortalGrade.mistake), who: '남 A', tile: '5통'), '남 A · 5통 버림 → 넘김 · 실수');
     });
 
-    test('차례 글: 등급 · 최선 · 숫자(고를 확률) 모두 Mortal', () {
+    test('차례 글: 등급 · 최선 · 순위 모두 Mortal', () {
       final r = recs.firstWhere((r) => r.name == 'h3_144748');
       final review = attachMortal(reviewPaifu(r.paifu), mortalGameOf(r.paifu, toTenhou6(r.paifu), r.response));
       // 서버 결정 10: 실제 7통 · 최선 3만 · blunder.

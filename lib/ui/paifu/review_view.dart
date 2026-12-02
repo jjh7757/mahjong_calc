@@ -19,6 +19,7 @@ import '../../paifu/paifu.dart';
 import '../../paifu/paifu_review.dart';
 import '../../paifu/review_sentence.dart';
 import '../tile_view.dart';
+import 'table_tilt.dart';
 
 // ── 문구 ──
 
@@ -389,9 +390,13 @@ IconData stageIcon(ReviewStageKind k) => switch (k) {
 /// 줄은 제목 1 + 두 줄 비교 0~2 + 문장 최대 2(7절: 펼치기 전 다섯 줄 이하).
 class ReviewBubble extends StatelessWidget {
   /// 다섯 줄(제목 줄 + 네 줄)이 들어가는 높이. 본문 한 줄 = 14 × 1.43(bodyMedium) × 글자 배율.
+  /// 좁은 기둥([ReviewNarrowScope], 17절)에서는 글을 줄바꿈하므로 제목 두 줄 + 표시 줄 + 본문 여섯 줄.
   static double heightOf(BuildContext context) {
     final line = MediaQuery.textScalerOf(context).scale(14) * 1.43;
     final titleRow = line > 22 ? line : 22.0;
+    if (ReviewNarrowScope.of(context)) {
+      return (2 * titleRow + titleRow + 6 * line + 2 + 16 + 2 + 4).ceilToDouble();
+    }
     return (titleRow + 4 * line + 2 + 16 + 2 + 4).ceilToDouble();
   }
 
@@ -440,7 +445,7 @@ class ReviewBubble extends StatelessWidget {
 
   /// 내 버림 걸음. [sentence] 를 주면(LLM 해설 등) 코드 문장 대신 그것을 쓴다.
   /// 접는 자리(밂 · 접음)면 밀기 · 접기 한 줄을 제목 아래 따로 보이고, 코드 문장에는 붙이지 않는다(겹치지 않게).
-  /// Mortal 결정이 붙은 차례([TurnReview.mortal])는 등급 · 최선 · 숫자(고를 확률 · 순위) 모두 Mortal 로 쓰고 엔진 숫자 ·
+  /// Mortal 결정이 붙은 차례([TurnReview.mortal])는 등급 · 최선 · 숫자(순위 — 20절부터 확률은 안 보임) 모두 Mortal 로 쓰고 엔진 숫자 ·
   /// 밀기 · 접기 줄은 보이지 않는다(설계서 docs/mortal_review_design_1201.md 12절). [source] 는 출처 표시("Mortal" · "엔진").
   factory ReviewBubble.turn(TurnReview t,
       {Key? key, required int step, String? sentence, String? source, VoidCallback? onSource}) {
@@ -499,6 +504,59 @@ class ReviewBubble extends StatelessWidget {
     final body = theme.textTheme.bodyMedium;
     final muteStyle = body?.copyWith(color: scheme.onSurfaceVariant);
     final c = corner;
+    final narrow = ReviewNarrowScope.of(context);
+    final cornerTag = c == null
+        ? null
+        : Container(
+            key: const ValueKey('paifu-bubble-corner'),
+            margin: const EdgeInsets.only(left: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(color: scheme.inverseSurface, borderRadius: BorderRadius.circular(6)),
+            child: Text(c,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelMedium?.copyWith(color: scheme.onInverseSurface, fontWeight: FontWeight.w700)),
+          );
+    final titleText = Text(
+      title,
+      key: const ValueKey('paifu-bubble-title'),
+      maxLines: narrow ? 2 : 1,
+      overflow: TextOverflow.ellipsis,
+      style: muted ? muteStyle : theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+    );
+    // 좁은 기둥: 제목은 두 줄까지, 출처 · 구석 표시는 그 아래 줄, 본문 글은 줄바꿈.
+    final head = narrow
+        ? <Widget>[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (icon != null) ...[icon!, const SizedBox(width: 6)],
+                Expanded(child: titleText),
+              ],
+            ),
+            if (source != null || cornerTag != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 2, bottom: 2),
+                child: Wrap(
+                  spacing: 0,
+                  runSpacing: 2,
+                  children: [
+                    if (source != null) _SourceTag(source!, onTap: onSource),
+                    ?cornerTag,
+                  ],
+                ),
+              ),
+          ]
+        : <Widget>[
+            Row(
+              children: [
+                if (icon != null) ...[icon!, const SizedBox(width: 8)],
+                Expanded(child: titleText),
+                if (source != null) _SourceTag(source!, onTap: onSource),
+                ?cornerTag,
+              ],
+            ),
+          ];
     return Container(
       key: const ValueKey('paifu-bubble'),
       height: heightOf(context),
@@ -514,35 +572,11 @@ class ReviewBubble extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                if (icon != null) ...[icon!, const SizedBox(width: 8)],
-                Expanded(
-                  child: Text(
-                    title,
-                    key: const ValueKey('paifu-bubble-title'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: muted ? muteStyle : theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                ),
-                if (source != null) _SourceTag(source!, onTap: onSource),
-                if (c != null)
-                  Container(
-                    key: const ValueKey('paifu-bubble-corner'),
-                    margin: const EdgeInsets.only(left: 6),
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(color: scheme.inverseSurface, borderRadius: BorderRadius.circular(6)),
-                    child: Text(c,
-                        style: theme.textTheme.labelMedium
-                            ?.copyWith(color: scheme.onInverseSurface, fontWeight: FontWeight.w700)),
-                  ),
-              ],
-            ),
+            ...head,
             for (final (i, l) in lines.indexed)
               Text(l,
                   key: ValueKey('paifu-bubble-line-$i'),
-                  maxLines: 1,
+                  maxLines: narrow ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: body?.copyWith(fontWeight: FontWeight.w500)),
             if (pushFoldNote != null)
@@ -553,7 +587,7 @@ class ReviewBubble extends StatelessWidget {
                     TextSpan(text: ' $pushFoldDetail', style: TextStyle(color: scheme.onSurfaceVariant)),
                 ]),
                 key: const ValueKey('paifu-bubble-pushfold'),
-                maxLines: pushFoldLong ? 3 : 2,
+                maxLines: narrow ? 4 : (pushFoldLong ? 3 : 2),
                 overflow: TextOverflow.ellipsis,
                 style: body,
               ),
@@ -563,7 +597,7 @@ class ReviewBubble extends StatelessWidget {
                 child: Text(
                   sentence!,
                   key: const ValueKey('paifu-bubble-sentence'),
-                  maxLines: pushFoldNote == null ? 2 : (pushFoldLong ? 1 : 2),
+                  maxLines: narrow ? 4 : (pushFoldNote == null ? 2 : (pushFoldLong ? 1 : 2)),
                   overflow: TextOverflow.ellipsis,
                   style: body,
                 ),
@@ -573,6 +607,18 @@ class ReviewBubble extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 가로 복기 화면의 좁은 오른쪽 기둥(설계서 17절) 안인지 — 그 안의 말풍선은 글을 줄바꿈하고 키가 크다.
+class ReviewNarrowScope extends InheritedWidget {
+  final bool narrow;
+  const ReviewNarrowScope({super.key, required this.narrow, required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ReviewNarrowScope>()?.narrow ?? false;
+
+  @override
+  bool updateShouldNotify(ReviewNarrowScope old) => old.narrow != narrow;
 }
 
 /// 말풍선 제목 줄 끝의 등급 출처 표시(작은 테두리 글). 누를 수 있으면 다시 불러오기 아이콘.
@@ -596,7 +642,13 @@ class _SourceTag extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(text, style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+          // 좁은 기둥(17절)에서는 칸이 좁아 글이 줄어든다(넘치지 않음).
+          Flexible(
+            child: Text(text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+          ),
           if (onTap != null) ...[
             const SizedBox(width: 2),
             Icon(Icons.refresh, size: 12, color: scheme.onSurfaceVariant),
@@ -612,7 +664,7 @@ class _SourceTag extends StatelessWidget {
 // ── 펼침: Mortal 후보 순위(11절 4) ──
 
 /// Mortal 후보 패널(설계서 docs/mortal_review_design_1201.md 13절 2 — 마작일번가 AI 패보 해석의 정보 짜임, 우리 테마):
-/// 머리 "AI 선택 참고 2 / 10"(내 수 순위 / 합법 행동 수), 대표 결정의 후보 1 ~ 5위(한 줄에 하나 — 순위 · 행동 · 작은 확률,
+/// 머리 "AI 선택 참고 2 / 10"(내 수 순위 / 합법 행동 수), 대표 결정의 후보 1 ~ 5위(한 줄에 하나 — 순위 · 행동, 20절부터 확률 없음,
 /// 내 수 줄은 강조 + "내 수", top 5 밖이면 맨 끝에 "7 북 · 내 수"), 그 아래 "내 선택" · "AI 선택" 두 칸. 같은 차례에 결정이
 /// 더 있으면(리치 선언 → 리치 버림, 깡 → 영상패 뒤 버림) 그 후보 순위를 한 줄씩 덧붙인다. Mortal 이 없는 차례는 그리지 않는다.
 /// Mortal 차례의 "후보" 펼침은 엔진 후보([ReviewCandidates]) 대신 이것만 보인다(12절).
@@ -654,9 +706,6 @@ class MortalCandidates extends StatelessWidget {
                   ),
                 ),
               ),
-              if (p != null)
-                Text(mortalPctText(p),
-                    style: small?.copyWith(color: isMine ? scheme.onPrimaryContainer : scheme.onSurfaceVariant)),
             ],
           ),
         );
@@ -1266,3 +1315,386 @@ BeforeHand? beforeHandOf(Paifu p, TurnReview t) {
   if (g < 0 && dr != null && dr.tile == d.tile) return BeforeHand(row, drawn, -1);
   return BeforeHand(row, drawn, g);
 }
+
+// ── Mortal 차례 화면 배치(설계서 docs/mortal_review_design_1201.md 14절 — 마작일번가 AI 패보 해석의 배치, 우리 테마 · 패 그림) ──
+
+/// 버리기 전 손패 줄([BeforeHand.all] 의 칸 번호)에 다는 꼬리표: 내가 버린 패 [mine] 에 "나"(오류색 테두리), Mortal 이 고른 패
+/// [ai] 에 "AI". Mortal 최선이 패가 아니면(리치 · 깡 등) [ai] 는 null.
+class HeroHandMarks {
+  final int mine;
+  final int? ai;
+  const HeroHandMarks(this.mine, this.ai);
+}
+
+/// 차례 [t] 의 버리기 전 손패 [b] 에서 "나" · "AI" 칸. 내 칸은 [BeforeHand.ghost](−1 이면 떼어 둔 패 = row 끝 다음 칸).
+/// AI 칸은 Mortal 대표 결정의 최선 패: 내 버림과 같은 패(적5 여부까지)면 같은 칸, 아니면 적5 여부까지 같은 패의 맨 오른쪽,
+/// 없으면 같은 종류(내 버림과 같은 종류면 내 칸). Mortal 이 없거나 [b] 의 내 칸을 모르면 null.
+HeroHandMarks? heroHandMarksOf(BeforeHand b, TurnReview t) {
+  final m = t.mortal;
+  if (m == null) return null;
+  final all = b.all;
+  final mine = b.ghost == -1 ? b.row.length : b.ghost;
+  if (mine < 0 || mine >= all.length) return null;
+  final pt = paifuTileOfMjai(m.headline.decision.best);
+  if (pt == null) return HeroHandMarks(mine, null);
+  if (all[mine] == pt) return HeroHandMarks(mine, mine);
+  final exact = [
+    for (final (i, x) in all.indexed)
+      if (x == pt) i,
+  ];
+  if (exact.isNotEmpty) return HeroHandMarks(mine, exact.last);
+  if (all[mine].tile == pt.tile) return HeroHandMarks(mine, mine);
+  final kind = [
+    for (final (i, x) in all.indexed)
+      if (x.tile == pt.tile) i,
+  ];
+  return HeroHandMarks(mine, kind.isEmpty ? null : kind.last);
+}
+
+/// 가로 화면 Mortal 차례의 오른쪽 칸(14절 1, 말풍선 대신): 머리 "AI 선택 참고 2 / 10" → 후보 줄("1  버림 [패]  72%", 패가 아닌
+/// 행동은 글, 내 수 줄 강조, top 5 밖이면 끝에) → "내 선택" 칸(머리 띠 오류색) · "AI 선택" 칸(머리 띠 primary) → 맨 아래
+/// 등급 칸(등급 아이콘 + 등급 이름 + 문장, 최선이면 "최선입니다"). 패 그림은 앱의 [TileView].
+class MortalTurnPanel extends StatelessWidget {
+  final TurnReview turn;
+
+  /// 입체 탁자를 켰을 때(설계서 16절 6): 카드 모양 · 머리 띠 그라데이션 · 간격 정돈, 패 그림을 키우고 탁자 패와 같은
+  /// 두께 · 빛을 붙인다. 끄면(기본) 지금 그대로.
+  final bool polished;
+
+  /// 좁은 세로 기둥(설계서 17절 2 · 12-02): 내 선택 → AI 선택을 위아래로 쌓고 등급 칸 · 다른 결정 줄 · "버림" · "내 수" 글은 뺀다.
+  final bool stacked;
+  const MortalTurnPanel(this.turn, {super.key, this.polished = false, this.stacked = false});
+
+  static const tileWidth = 22.0;
+  static const polishedTileWidth = 28.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = turn;
+    final m = t.mortal;
+    if (m == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final small = theme.textTheme.bodySmall;
+    final body = theme.textTheme.bodyMedium;
+    final head = m.headline;
+    final d = head.decision;
+    final (mineText, aiText) = mortalChoiceTexts(t);
+    // 다듬은 모양은 패를 키우되, 낮은 화면(1280×800 · 1024×600 등)에서는 기둥이 한 화면에 들게 지금 크기 · 좁은 간격.
+    final roomy = polished && MediaQuery.sizeOf(context).height >= 900;
+    final tw = roomy ? polishedTileWidth : tileWidth;
+
+    // 패 그림: 다듬은 모양이면 탁자 패와 같은 두께 면 · 빛.
+    Widget tile(int kind, bool red) {
+      final v = TileView(kind, red: red, width: tw);
+      if (!polished) return v;
+      return Padding(
+        padding: EdgeInsets.only(bottom: roomy ? tw * kHandTileDepth : 0),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: 0,
+              top: 0,
+              width: tw,
+              height: tw * 1.4,
+              child: TileSlab(
+                  width: tw, height: tw * 1.4, depth: tw * kHandTileDepth, down: const Offset(0, 1), radius: tw * 0.14),
+            ),
+            TileGloss(radius: tw * 0.14, child: v),
+          ],
+        ),
+      );
+    }
+
+    // 행동 → "버림 [패]" 또는 글.
+    Widget action(String a, {TextStyle? style}) {
+      final pt = paifuTileOfMjai(a);
+      if (pt == null) return Text(mortalActionText(a), maxLines: 1, overflow: TextOverflow.ellipsis, style: style);
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(child: Text('버림 ', maxLines: 1, overflow: TextOverflow.clip, softWrap: false, style: style)),
+          tile(pt.tile, pt.red),
+        ],
+      );
+    }
+
+    // 좁은 기둥(17절)의 후보 줄: 순위 · 패 그림만(20절 — 확률 없음).
+    Widget narrowRow(int rank, String a, double? p, {required bool isMine, Color? fg}) {
+      final pt = paifuTileOfMjai(a);
+      final st = body?.copyWith(fontWeight: isMine ? FontWeight.w700 : FontWeight.w400, color: fg);
+      // "버림" · "내 수" 글은 빼고(내 수는 줄 강조 색만, 읽기 프로그램에는 "내 수").
+      return Semantics(
+        label: isMine ? '내 수' : null,
+        child: Row(
+        children: [
+          SizedBox(width: 20, child: Text('$rank', style: body?.copyWith(fontWeight: FontWeight.w700, color: fg))),
+          if (pt == null)
+            Flexible(child: Text(mortalActionText(a), maxLines: 1, overflow: TextOverflow.ellipsis, style: st))
+          else
+            tile(pt.tile, pt.red),
+        ],
+      ),
+      );
+    }
+
+    Widget row(int rank, String a, double? p, {required bool isMine, required Key key}) {
+      final fg = isMine ? scheme.onPrimaryContainer : null;
+      final Decoration? deco;
+      if (!polished) {
+        deco = isMine ? BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(6)) : null;
+      } else {
+        // 줄마다 옅은 칸, 내 수는 위가 밝은 강조 칸.
+        deco = BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          gradient: isMine
+              ? LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color.lerp(scheme.primaryContainer, Colors.white, 0.12)!, scheme.primaryContainer],
+                )
+              : null,
+          color: isMine ? null : scheme.surfaceContainerHigh.withAlpha(150),
+          border: Border.all(color: isMine ? scheme.primary.withAlpha(140) : scheme.outlineVariant.withAlpha(90)),
+        );
+      }
+      return Container(
+        key: key,
+        margin: EdgeInsets.only(top: roomy ? 4 : 2),
+        padding: EdgeInsets.symmetric(horizontal: polished ? 8 : 6, vertical: roomy ? 3 : (polished ? 1 : 2)),
+        decoration: deco,
+        child: stacked ? narrowRow(rank, a, p, isMine: isMine, fg: fg) : Row(
+          children: [
+            SizedBox(width: 22, child: Text('$rank', style: body?.copyWith(fontWeight: FontWeight.w700, color: fg))),
+            // 행동 + "내 수" 가 남는 폭을 다 쓰고, 좁으면 글이 잘린다(넘치지 않음). 확률은 없음(20절).
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: action(a,
+                        style: body?.copyWith(fontWeight: isMine ? FontWeight.w700 : FontWeight.w400, color: fg)),
+                  ),
+                  if (isMine)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Text('내 수', style: small?.copyWith(color: fg, fontWeight: FontWeight.w700)),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // 내 선택 · AI 선택 칸: 머리 띠 + "버림 [패]" 또는 글(리치 등).
+    Widget choice(String label, String a, String text, Color band, Color onBand, Key key) => _Grow(
+          grow: !stacked,
+          child: Container(
+            key: key,
+            clipBehavior: Clip.antiAlias,
+            decoration: polished
+                ? BoxDecoration(
+                    border: Border.all(color: band.withAlpha(200)),
+                    borderRadius: BorderRadius.circular(10),
+                    color: scheme.surfaceContainerHigh,
+                    boxShadow: const [BoxShadow(color: Color(0x59000000), blurRadius: 6, offset: Offset(0, 2))],
+                  )
+                : BoxDecoration(border: Border.all(color: band), borderRadius: BorderRadius.circular(8)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  color: polished ? null : band,
+                  decoration: polished
+                      ? BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color.lerp(band, Colors.white, 0.18)!, band, Color.lerp(band, Colors.black, 0.18)!],
+                          ),
+                        )
+                      : null,
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: roomy ? 3 : 2),
+                  child: Text(label, style: small?.copyWith(color: onBand, fontWeight: FontWeight.w700)),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: paifuTileOfMjai(a) != null
+                        // 좁은 기둥: "버림" 글 없이 패 그림만.
+                        ? (stacked
+                            ? tile(paifuTileOfMjai(a)!.tile, paifuTileOfMjai(a)!.red)
+                            : action(a, style: body?.copyWith(fontWeight: FontWeight.w700)))
+                        : Text(text,
+                            maxLines: 1, overflow: TextOverflow.ellipsis, style: body?.copyWith(fontWeight: FontWeight.w700)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+
+    // 맨 아래 등급 칸(캐릭터 말 자리).
+    final g = m.shownGrade;
+    final String gradeTitle;
+    if (m.guessed) {
+      gradeTitle = statusName(ReviewStatus.guessed);
+    } else {
+      gradeTitle = switch (m.grade) {
+        MortalGrade.forced => statusName(ReviewStatus.forced),
+        MortalGrade.ruleViolation => ruleViolationText,
+        MortalGrade.best => '최선입니다',
+        _ => g == null ? '' : gradeName(g),
+      };
+    }
+    final showSentence = m.guessed || m.grade != MortalGrade.best;
+    final gradeBox = Container(
+      key: const ValueKey('paifu-mortal-grade'),
+      margin: EdgeInsets.only(top: roomy ? 10 : 8),
+      padding: EdgeInsets.all(roomy ? 10 : 8),
+      decoration: BoxDecoration(
+        color: polished ? null : scheme.surfaceContainerHigh,
+        gradient: polished
+            ? LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [scheme.surfaceContainerHighest, scheme.surfaceContainerHigh],
+              )
+            : null,
+        borderRadius: BorderRadius.circular(polished ? 12 : 10),
+        border: Border.all(color: scheme.outlineVariant),
+        boxShadow: polished ? const [BoxShadow(color: Color(0x59000000), blurRadius: 8, offset: Offset(0, 3))] : null,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (g != null) ...[ReviewGradeIcon(g, size: 22), const SizedBox(width: 8)],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(gradeTitle,
+                    key: const ValueKey('paifu-mortal-grade-title'),
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                if (showSentence)
+                  Text(mortalTurnSentence(t), key: const ValueKey('paifu-mortal-grade-sentence'), style: body),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final inTop = d.top.any((o) => o.action == d.actual);
+    final headStyle = theme.textTheme.titleSmall
+        ?.copyWith(fontWeight: FontWeight.w700, color: polished ? scheme.onSecondaryContainer : null);
+    // 좁은 기둥(17 · 21절): 머리 "AI 참고" 한 줄 + 그 아래 순위 알약 "#2/10"(내 수 순위 / 합법 수 — 모르면 알약 없음).
+    final Widget headText = stacked
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text('AI 참고',
+                    key: const ValueKey('paifu-mortal-head'), maxLines: 1, softWrap: false, style: headStyle),
+              ),
+              if (d.rank != null && d.nLegal != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Container(
+                    key: const ValueKey('paifu-mortal-rank-pill'),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: scheme.primary,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '#${d.rank}/${d.nLegal}',
+                        key: const ValueKey('paifu-mortal-rank-pill-text'),
+                        maxLines: 1,
+                        style: theme.textTheme.labelLarge
+                            ?.copyWith(color: scheme.onPrimary, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          )
+        : Text(mortalPanelHead(d), key: const ValueKey('paifu-mortal-head'), style: headStyle);
+    return Column(
+      key: const ValueKey('paifu-mortal-panel'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (polished)
+          // 머리 띠: 위가 밝은 그라데이션 카드.
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 10, vertical: roomy ? 6 : 2),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color.lerp(scheme.secondaryContainer, Colors.white, 0.1)!, scheme.secondaryContainer],
+              ),
+              boxShadow: const [BoxShadow(color: Color(0x4D000000), blurRadius: 6, offset: Offset(0, 2))],
+            ),
+            child: headText,
+          )
+        else
+          headText,
+        for (final (i, o) in d.top.indexed)
+          row(i + 1, o.action, o.p,
+              isMine: o.action == d.actual,
+              key: ValueKey(o.action == d.actual ? 'paifu-mortal-mine' : 'paifu-mortal-row-$i')),
+        if (!inTop && d.rank != null)
+          row(d.rank!, d.actual, d.pActual, isMine: true, key: const ValueKey('paifu-mortal-mine')),
+        // 같은 차례의 다른 결정(리치 선언 → 리치 버림 등) 한 줄: 좁은 기둥(17절)에서는 뺀다(사용자 12-02).
+        if (!stacked)
+          for (final mv in m.moves)
+            if (!identical(mv, head))
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text('${mortalTriggerText(mv.decision)}: ${mortalTopLine(mv.decision)}', style: small),
+              ),
+        SizedBox(height: roomy ? 10 : 8),
+        if (stacked) ...[
+          choice('내 선택', d.actual, mineText, scheme.error, scheme.onError, const ValueKey('paifu-mortal-my-choice')),
+          SizedBox(height: polished ? 8 : 6),
+          choice('AI 선택', d.best, aiText, scheme.primary, scheme.onPrimary, const ValueKey('paifu-mortal-ai-choice')),
+        ] else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              choice('내 선택', d.actual, mineText, scheme.error, scheme.onError, const ValueKey('paifu-mortal-my-choice')),
+              SizedBox(width: polished ? 8 : 6),
+              choice('AI 선택', d.best, aiText, scheme.primary, scheme.onPrimary, const ValueKey('paifu-mortal-ai-choice')),
+            ],
+          ),
+        // 좁은 기둥(12-02 사용자 "이것도 제거해서 가로 크기 줄여"): 등급 칸은 뺀다 — 등급은 강 패 배지 · 수 띠 아이콘에 남음.
+        if (!stacked) gradeBox,
+      ],
+    );
+  }
+}
+
+/// [grow] 면 [Expanded](가로 줄 안), 아니면 그대로(세로로 쌓을 때).
+class _Grow extends StatelessWidget {
+  final bool grow;
+  final Widget child;
+  const _Grow({required this.grow, required this.child});
+
+  @override
+  Widget build(BuildContext context) => grow ? Expanded(child: child) : child;
+}
+
+/// 가로 복기 화면 오른쪽 기둥 너비(설계서 17절 2, 12-02 사용자 "더 좁게" 두 번): 화면 너비의 9%, 120 ~ 200 논리 px — 좁은 기둥의
+/// Mortal 패널은 머리 "AI 참고 2/3" · 후보 줄(순위 · 패) · 내 선택 / AI 선택(패 그림만)뿐이라 글자 1.25배에서도 넘치지
+/// 않는 가장 좁은 폭(시험으로 찾음). 말풍선 등 다른 걸음은 같은 기둥에서 줄바꿈.
+double reviewColumnWidth(double screenWidth) => (screenWidth * 0.09).clamp(120.0, 200.0);

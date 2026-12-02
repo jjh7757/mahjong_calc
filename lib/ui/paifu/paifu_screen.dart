@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -27,6 +28,7 @@ import 'review_ask_panel.dart';
 import 'review_summary_view.dart';
 import 'review_view.dart';
 import 'start_hand_sheet.dart';
+import 'table_tilt.dart';
 import '../tile_view.dart';
 
 /// 복기 질문 창(단추 줄 "질문" · 요약 화면의 판 전체 질문 칩 → POST /v2/review/ask)을 보일지.
@@ -63,6 +65,9 @@ class _ReviewKeyAction extends Action<_ReviewKeyIntent> {
 const _tableFelt = Color(0xFF1F4D3A);
 const _centerBg = Color(0xFF12241D);
 const _backColor = Color(0xFFD8A23A);
+
+/// 입체 탁자에서 패를 그리는 층: 평면(끔) · 앞면 층 · 두께 층(앞면 층 아래 같은 배치) · 한 층(패마다 두께를 붙임).
+enum _Pass { flat, faces, slabs, single, hand }
 
 String _tileName(PaifuTile t) => t.red ? '적${Tiles.name(t.tile)}' : Tiles.name(t.tile);
 
@@ -130,6 +135,11 @@ class PaifuScreen extends StatefulWidget {
   /// [MortalReviewService] 하나를 만들어 쓰고, 키가 없으면 Mortal 을 부르지 않는다(지금과 같은 엔진 등급).
   /// 시험에서 가짜를 넣는다.
   final MortalReviewer? mortalReview;
+
+  /// 같은 반장의 패보(국 순서, 이 패보 포함). 있으면 복기 조작 줄의 국 ◀ ▶ 로 앞뒤 국으로 옮긴다(설계서
+  /// mortal_review_design_1201.md 21절 1). 목록 화면이 넘긴다 — 저장 대국 목록은 그 대국의 패보 전부, 예시 목록은 같은 묶음
+  /// (2반장 · 3반장). null 이면 ◀ ▶ 는 흐리게 국 이름만.
+  final List<Paifu>? siblings;
   const PaifuScreen({
     super.key,
     required this.paifu,
@@ -138,6 +148,7 @@ class PaifuScreen extends StatefulWidget {
     this.restoreSetup = const HandRestoreSetup(),
     this.asker,
     this.mortalReview,
+    this.siblings,
   });
 
   @override
@@ -224,6 +235,19 @@ class _PaifuScreenState extends State<PaifuScreen> {
   /// 최선 보기에서 누른 막대의 패 종류.
   int? _barTile;
 
+  /// 입체 탁자(설계서 mortal_review_design_1201.md 15절, ⚙ "입체 탁자"). 재생 · 복기 탁자 모두.
+  bool _tilt = PaifuTiltStore.current;
+
+  Future<void> _loadTilt() async {
+    final on = await PaifuTiltStore.load();
+    if (mounted && on != _tilt) setState(() => _tilt = on);
+  }
+
+  void _setTilt(bool on) {
+    setState(() => _tilt = on);
+    PaifuTiltStore.save(on);
+  }
+
   /// 수 띠 칸(리뷰가 바뀌면 다시 만든다).
   List<StripEntry>? _stripCache;
   PaifuReviewIndex? _stripFor;
@@ -270,6 +294,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
     if (kReviewAskEnabled && widget.asker == null) _askClient = ReviewAskClient();
     _ask.inputFocus.addListener(_askFocusChanged);
     _loadRules();
+    _loadTilt();
     _loadStartHand();
     _startEngineReview();
     _startMortal();
@@ -821,7 +846,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
 
   /// 재생 화면(지금까지의 배치): 가로면 탁자 왼쪽 · 패널 오른쪽, 세로면 탁자 위 · 패널 아래.
   Widget _playBody(BuildContext context, PaifuState state, BoxConstraints box) {
-    final table = PaifuTableView(paifu: _p, state: state, heroView: _infer?.viewAt(_p, state.step));
+    final table = PaifuTableView(paifu: _p, state: state, heroView: _infer?.viewAt(_p, state.step), tilted: _tilt);
     final wide = box.maxWidth > box.maxHeight * 1.2;
     if (wide) {
       final panelW = (box.maxWidth * 0.34).clamp(300.0, 460.0);
@@ -1031,7 +1056,9 @@ class _PaifuScreenState extends State<PaifuScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Mortal 차례는 엔진 후보(샹텐 · 유효패 · 엔진 최선) 대신 Mortal 후보 순위만(설계서 mortal_review_design_1201.md 12절).
-          if (_candidatesOn(t)) t?.mortal != null ? MortalCandidates(t) : ReviewCandidates(t),
+          // 가로 화면 Mortal 차례는 일번가 배치 패널(14절 1), 세로는 13절 패널.
+          if (_candidatesOn(t))
+            t?.mortal != null ? (_wide ? MortalTurnPanel(t!, polished: _tilt) : MortalCandidates(t)) : ReviewCandidates(t),
           if (_candidatesOn(t) && _engineShown(t)) const Divider(height: 16),
           if (_engineShown(t)) EngineReviewFold(turn: t, engine: _engine, seatLabel: _seatLabel),
         ],
@@ -1073,6 +1100,28 @@ class _PaifuScreenState extends State<PaifuScreen> {
       );
 
   Widget _reviewButtonRow(ThemeData theme, TurnReview? t, {required bool tight}) {
+    return SizedBox(
+      height: 48,
+      child: Row(
+        children: [
+          ..._reviewToggles(theme, t, tight: tight),
+          if (_playing)
+            IconButton(tooltip: '멈춤', icon: const Icon(Icons.pause), onPressed: _stop),
+          Expanded(
+            child: FilledButton(
+              key: const ValueKey('paifu-review-go'),
+              style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+              onPressed: _reviewNext,
+              child: const Text('다음', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 펼침 토글(최선 보기 · 후보 · 참고값 · 질문). 세로 단추 줄과 가로 조작 줄(21절)이 같이 쓴다.
+  List<Widget> _reviewToggles(ThemeData theme, TurnReview? t, {required bool tight}) {
     final scheme = theme.colorScheme;
     // 좁을 때 가로 여백만 0 으로. 세로는 칩 기본(테마 값, 없으면 M3 기본 8)을 그대로 둔다 — EdgeInsets.zero 를 주면
     // 세로 여백까지 없어져 칩 높이가 34 → 30 으로 납작해졌다(11-23).
@@ -1095,10 +1144,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
             onSelected: (_) => onTap(),
           ),
         );
-    return SizedBox(
-      height: 48,
-      child: Row(
-        children: [
+    return [
           toggle('최선 보기', const ValueKey('paifu-best-view'), _bestView, () => _toggleBest(t), dim: !_bestAvailable(t)),
           // 후보 · 참고값을 켜면 질문 창은 닫는다(같은 자리).
           toggle('후보', const ValueKey('paifu-fold-candidates-btn'), _candidatesOn(t), () {
@@ -1120,17 +1166,242 @@ class _PaifuScreenState extends State<PaifuScreen> {
             setState(() => _showEngine = !_showEngine);
           }, dim: t?.mortal != null),
           if (kReviewAskEnabled) toggle('질문', const ValueKey('paifu-ask-btn'), _askOpen, () => _setAskOpen(!_askOpen)),
-          if (_playing)
-            IconButton(tooltip: '멈춤', icon: const Icon(Icons.pause), onPressed: _stop),
-          Expanded(
-            child: FilledButton(
-              key: const ValueKey('paifu-review-go'),
-              style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-              onPressed: _reviewNext,
-              child: const Text('다음', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-            ),
+    ];
+  }
+
+  // ── 21절: 일번가 꼴 아래 조작 줄 · 판 정보 칸 ──
+
+  /// 같은 반장 패보 목록에서 지금 국의 자리(없으면 -1).
+  int get _siblingIndex {
+    final list = widget.siblings;
+    if (list == null) return -1;
+    return list.indexWhere((q) => q.id == _p.id);
+  }
+
+  /// 앞뒤 국으로([dir] −1 · +1). 같은 반장 목록을 모르거나 끝이면 아무것도 안 함.
+  void _switchRound(int dir) {
+    final list = widget.siblings;
+    final i = _siblingIndex;
+    if (list == null || i < 0) return;
+    final j = i + dir;
+    if (j < 0 || j >= list.length) return;
+    _stop();
+    setState(() {
+      _resetFor(list[j]);
+      _step = 0;
+    });
+    _loadRestoreState();
+    final s0 = _stageAt(0);
+    _go(0, stage: s0 == null ? null : 0);
+  }
+
+  /// 지금 걸음의 순(hero 버림 차례 번호): 지금 걸음까지의 마지막 내 차례. 없으면 null.
+  int? get _turnNow {
+    int? turn;
+    for (final s in _review.turnSteps) {
+      if (s > _step) break;
+      turn = _review.byStep[s]?.turn ?? turn;
+    }
+    return turn;
+  }
+
+  /// 가로 복기 화면 탁자 아래 조작 줄(21절 1, 17절 `_controlBar` 를 대신): [국 ◀ 이름 ▶] · [이전 순 · N순 · 다음] ·
+  /// [이전 걸음 · 다음 걸음] · [▶ 자동 재생 / ‖ 멈춤], 오른쪽 끝에 우리 단추(최선 보기 · 후보 · 참고값)를 작게. 수 띠는 넓으면
+  /// 같은 줄 가운데, 좁으면 그 위 얇은 한 줄(등급 아이콘으로 실수 위치를 보는 기능 · 시험 키를 지키려고 남김).
+  Widget _controlBar(ThemeData theme, TurnReview? t, Widget strip, {required bool typing}) {
+    final scheme = theme.colorScheme;
+    final list = widget.siblings;
+    final i = _siblingIndex;
+    final canPrevRound = list != null && i > 0;
+    final canNextRound = list != null && i >= 0 && i < list.length - 1;
+    final turn = _turnNow;
+    Widget icon(IconData d, String tip, Key key, VoidCallback? onTap) => IconButton(
+          key: key,
+          tooltip: tip,
+          visualDensity: VisualDensity.compact,
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+          icon: Icon(d, size: 22),
+          onPressed: onTap,
+        );
+    Widget group(List<Widget> children) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 2),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerHigh,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: scheme.outlineVariant),
           ),
-        ],
+          child: Row(mainAxisSize: MainAxisSize.min, children: children),
+        );
+    final label = theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700);
+    final round = group([
+      icon(Icons.chevron_left, '이전 국', const ValueKey('paifu-round-prev'), canPrevRound ? () => _switchRound(-1) : null),
+      ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 90),
+        child: Text(_p.round, key: const ValueKey('paifu-round-name'), maxLines: 1, overflow: TextOverflow.ellipsis, style: label),
+      ),
+      icon(Icons.chevron_right, '다음 국', const ValueKey('paifu-round-next'), canNextRound ? () => _switchRound(1) : null),
+    ]);
+    final turns = group([
+      icon(Icons.keyboard_double_arrow_left, '이전 순', const ValueKey('paifu-turn-prev'), () {
+        _stop();
+        _heroTurn(-1);
+      }),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Text(turn == null ? '배패' : '$turn순', key: const ValueKey('paifu-turn-now'), style: label),
+      ),
+      // 다음 순 = 지금의 큰 "다음"(다음 내 차례, 그 사이 단계 걸음에서 먼저 멈춤 — 키 · 동작 그대로).
+      Padding(
+        padding: const EdgeInsets.only(left: 2, right: 2),
+        child: FilledButton.tonal(
+          key: const ValueKey('paifu-review-go'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(0, 34),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            visualDensity: VisualDensity.compact,
+          ),
+          onPressed: _reviewNext,
+          child: const Text('다음', style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ]);
+    final steps = group([
+      icon(Icons.chevron_left, '이전 걸음', const ValueKey('paifu-step-prev'), () {
+        _stop();
+        _go(_step - 1);
+      }),
+      icon(Icons.chevron_right, '다음 걸음', const ValueKey('paifu-step-next'), () {
+        _stop();
+        _next();
+      }),
+    ]);
+    // 자동 재생: 재생 화면과 같은 타이머 · 속도(_play · _stop).
+    final play = icon(_playing ? Icons.pause_circle : Icons.play_circle, _playing ? '멈춤' : '자동 재생',
+        const ValueKey('paifu-review-play'), () => _playing ? _stop() : _play());
+    final toggles = Flexible(
+      flex: 2,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerRight,
+        child: Row(mainAxisSize: MainAxisSize.min, children: _reviewToggles(theme, t, tight: true)),
+      ),
+    );
+    const gap = SizedBox(width: 6);
+    return LayoutBuilder(
+      key: const ValueKey('paifu-control-bar'),
+      builder: (context, box) {
+        final inline = !typing && box.maxWidth >= 1000;
+        final bar = SizedBox(
+          height: 44,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // 좁으면 국 · 순 · 걸음 묶음이 먼저 자리를 갖고(3 : 2), 그래도 모자라면 글자째 줄어든다.
+              Flexible(
+                flex: 3,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [round, gap, turns, gap, steps, gap, play]),
+                ),
+              ),
+              if (inline) ...[gap, Expanded(flex: 4, child: strip)],
+              gap,
+              toggles,
+            ],
+          ),
+        );
+        if (inline || typing) return bar;
+        return Column(mainAxisSize: MainAxisSize.min, children: [strip, bar]);
+      },
+    );
+  }
+
+  /// 왼쪽 위 판 정보 칸(21절 2): 판 종류 · 도라 표시패(+ 국 끝의 뒷도라, 그 전엔 빈 칸) · 리치봉 · 본장.
+  Widget _tableInfoBox(ThemeData theme, PaifuState state) {
+    final scheme = theme.colorScheme;
+    final small = theme.textTheme.labelMedium?.copyWith(color: scheme.onSurface, fontWeight: FontWeight.w700);
+    final sticks = (_p.kyotaku ?? 0) + state.riichi.where((r) => r).length;
+    const tw = 18.0;
+    Widget slot() => Container(
+          width: tw,
+          height: tw * 1.4,
+          margin: const EdgeInsets.only(right: 2),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(3),
+            border: Border.all(color: scheme.outline),
+          ),
+        );
+    Widget bar(Color c, {bool dots = false}) => Container(
+          width: 26,
+          height: 7,
+          decoration: BoxDecoration(color: const Color(0xFFF4F1EA), borderRadius: BorderRadius.circular(4)),
+          alignment: Alignment.center,
+          child: dots
+              ? Row(mainAxisSize: MainAxisSize.min, children: [
+                  for (var i = 0; i < 4; i++)
+                    Container(
+                      width: 3,
+                      height: 3,
+                      margin: const EdgeInsets.symmetric(horizontal: 1),
+                      decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                    ),
+                ])
+              : Container(width: 5, height: 5, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
+        );
+    final ura = state.finished ? _p.uraIndicators : const <PaifuTile>[];
+    return IgnorePointer(
+      child: Container(
+        key: const ValueKey('paifu-info-box'),
+        padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHighest.withAlpha(225),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: scheme.outlineVariant),
+          boxShadow: const [BoxShadow(color: Color(0x4D000000), blurRadius: 6, offset: Offset(0, 2))],
+        ),
+        child: MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 기록에 판 종류(반장 · 동풍)가 없어 인원만.
+              Text('4인', key: const ValueKey('paifu-info-kind'), style: small),
+              const SizedBox(height: 4),
+              Row(
+                key: const ValueKey('paifu-info-dora'),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final d in _p.doraIndicators)
+                    Padding(padding: const EdgeInsets.only(right: 2), child: TileView(d.tile, red: d.red, width: tw)),
+                  // 뒷도라 자리: 국 끝(기록에 있을 때)만 채우고 그 전엔 빈 칸.
+                  const SizedBox(width: 4),
+                  if (ura.isNotEmpty)
+                    for (final d in ura)
+                      Padding(padding: const EdgeInsets.only(right: 2), child: TileView(d.tile, red: d.red, width: tw))
+                  else
+                    for (var k = 0; k < (_p.doraIndicators.isEmpty ? 1 : _p.doraIndicators.length); k++) slot(),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  bar(kioskRed),
+                  const SizedBox(width: 3),
+                  Text('×$sticks', key: const ValueKey('paifu-info-sticks'), style: small),
+                  const SizedBox(width: 10),
+                  bar(const Color(0xFF263238), dots: true),
+                  const SizedBox(width: 3),
+                  Text('×${_p.honba}', key: const ValueKey('paifu-info-honba'), style: small),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -1139,21 +1410,30 @@ class _PaifuScreenState extends State<PaifuScreen> {
   Widget _reviewBody(BuildContext context, PaifuState state, BoxConstraints box) {
     final theme = Theme.of(context);
     final t = _review.byStep[_step];
+    final wide = box.maxWidth > box.maxHeight * 1.2;
+    _wide = wide;
     final bestOn = _bestView && _bestAvailable(t);
-    final before = bestOn ? beforeHandOf(_p, t!) : null;
+    // 가로 화면 Mortal 차례(14절 2): 최선 보기와 같은 버리기 전 줄([beforeHandOf])에 "나" · "AI" 꼬리표. 세로 · 엔진 차례 ·
+    // 다른 걸음은 지금 그대로(버린 뒤 손패).
+    final mortalHand = !bestOn && _mortalPanelTurn(t) ? beforeHandOf(_p, t!) : null;
+    final before = bestOn ? beforeHandOf(_p, t!) : mortalHand;
+    final scheme = theme.colorScheme;
     final table = PaifuTableView(
       paifu: _p,
       state: state,
       heroView: _infer?.viewAt(_p, state.step),
       lastGrade: t?.shownGrade,
       before: before,
-      bars: before == null ? null : handBars(t!),
+      bars: bestOn && before != null ? handBars(t!) : null,
       selectedBar: _barTile,
       onBarTap: (tile) => setState(() => _barTile = _barTile == tile ? null : tile),
+      marks: mortalHand == null ? null : heroHandMarksOf(mortalHand, t!),
+      markColors: (scheme.error, scheme.onError, scheme.primary, scheme.onPrimary),
+      tilted: _tilt,
     );
-    final info = before != null && _barTile != null ? barInfoLine(t!, _barTile!) : null;
-    final wide = box.maxWidth > box.maxHeight * 1.2;
-    _wide = wide;
+    final info = bestOn && before != null && _barTile != null ? barInfoLine(t!, _barTile!) : null;
+    // 가로 화면 Mortal 차례에서 패널이 펼쳐져 있으면 말풍선을 그리지 않는다(같은 정보가 패널에 — 14절 1). 단계 말풍선은 그대로.
+    final hideBubble = wide && t?.mortal != null && _candidatesOn(t) && !(_stageAt(_step) != null && _stageVisible(_step));
     final folded = !_candidatesOn(t) && !_engineShown(t);
     final strip = ReviewMoveStrip(
       entries: _strip,
@@ -1168,42 +1448,71 @@ class _PaifuScreenState extends State<PaifuScreen> {
     );
     final buttons = _reviewButtons(theme, t);
     if (wide) {
-      final panelW = (box.maxWidth * 0.34).clamp(320.0, 460.0);
-      // 질문 창 + 글자판: 패널이 짧아지므로 말풍선 · 막대 설명 · 수 띠를 숨기고 추천 질문 줄도 접는다(단추 줄은 남김).
+      // 17절: 오른쪽은 좁고 긴 기둥(화면 너비의 16%, 200 ~ 300), 수 띠 · 단추는 탁자 아래 조작 줄. 넓어진 왼쪽만큼 탁자가 커진다.
+      final colW = reviewColumnWidth(box.maxWidth);
+      // 질문 창 + 글자판: 기둥이 짧아지므로 말풍선 · 막대 설명 · 수 띠를 숨기고 추천 질문 줄도 접는다(단추 줄은 남김).
       final typing = _askOpen && _keyboardUp;
+      // Mortal 차례 패널만 펼친 때: 좁은 기둥용 세로 쌓기(내 선택 → AI 선택, 등급 칸 없음).
+      final mortalOnly = !_askOpen && !folded && t?.mortal != null && _candidatesOn(t) && !_engineShown(t);
+      final Widget main;
+      if (_askOpen) {
+        main = Padding(padding: const EdgeInsets.only(top: 8), child: _askPanel(t, fill: true, compact: typing));
+      } else if (folded) {
+        main = const SizedBox.shrink();
+      } else if (mortalOnly) {
+        main = SingleChildScrollView(
+          key: const ValueKey('paifu-fold-scroll'),
+          padding: const EdgeInsets.only(top: 8),
+          child: MortalTurnPanel(t!, polished: _tilt, stacked: true),
+        );
+      } else {
+        main = SingleChildScrollView(
+          key: const ValueKey('paifu-fold-scroll'),
+          padding: const EdgeInsets.only(top: 8),
+          child: _foldContent(t),
+        );
+      }
       return Row(
         children: [
-          Expanded(child: Padding(padding: const EdgeInsets.all(8), child: Center(child: table))),
+          Expanded(
+            child: Column(
+              children: [
+                Expanded(
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: Padding(padding: const EdgeInsets.fromLTRB(8, 8, 8, 4), child: Center(child: table)),
+                      ),
+                      // 21절 2: 탁자 왼쪽 위에 겹친 판 정보 칸.
+                      Positioned(left: 14, top: 12, child: _tableInfoBox(theme, state)),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+                  child: _controlBar(theme, t, strip, typing: typing),
+                ),
+              ],
+            ),
+          ),
           SizedBox(
-            width: panelW,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(4, 8, 12, 8),
+            key: const ValueKey('paifu-side-column'),
+            width: colW,
+            child: ReviewNarrowScope(
+              narrow: true,
+              child: Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 10, 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (!typing) _bubble(state),
+                  if (!typing && !hideBubble) _bubble(state),
                   if (!typing && info != null)
                     Padding(padding: const EdgeInsets.only(top: 6), child: _barInfo(theme, info)),
                   // 키: 위아래 칸이 빠졌다 돌아와도 이 칸(질문 창 입력 줄)을 새로 만들지 않아 포커스 · 글자판이 유지된다.
-                  Expanded(
-                    key: const ValueKey('paifu-wide-main'),
-                    child: _askOpen
-                        ? Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: _askPanel(t, fill: true, compact: typing),
-                          )
-                        : folded
-                        ? const SizedBox.shrink()
-                        : SingleChildScrollView(
-                            key: const ValueKey('paifu-fold-scroll'),
-                            padding: const EdgeInsets.only(top: 8),
-                            child: _foldContent(t),
-                          ),
-                  ),
-                  if (!typing) strip,
-                  buttons,
+                  Expanded(key: const ValueKey('paifu-wide-main'), child: main),
                 ],
               ),
+            ),
             ),
           ),
         ],
@@ -1281,46 +1590,62 @@ class _PaifuScreenState extends State<PaifuScreen> {
           f();
         }
 
+        // 낮은 가로 화면(800×360 등)에서는 시트 높이 상한을 넘으므로 스크롤.
         return SafeArea(
-          child: Column(
-            key: const ValueKey('paifu-settings-sheet'),
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text('$_step / $_last', style: Theme.of(ctx).textTheme.bodySmall),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  IconButton(tooltip: '처음', icon: const Icon(Icons.first_page), onPressed: () => run(() => _go(0))),
-                  IconButton(
-                      tooltip: '이전 내 차례', icon: const Icon(Icons.fast_rewind), onPressed: () => run(() => _heroTurn(-1))),
-                  IconButton(
-                      tooltip: '다음 내 차례', icon: const Icon(Icons.fast_forward), onPressed: () => run(() => _heroTurn(1))),
-                  IconButton(tooltip: '끝', icon: const Icon(Icons.last_page), onPressed: () => run(() => _go(_last))),
-                ],
-              ),
-              ListTile(
-                key: const ValueKey('paifu-settings-log'),
-                leading: const Icon(Icons.list),
-                title: const Text('사건 목록'),
-                onTap: () => run(_openLog),
-              ),
-              ListTile(
-                key: const ValueKey('paifu-settings-play'),
-                leading: const Icon(Icons.play_circle_outline),
-                title: const Text('재생 화면으로 (자동 재생)'),
-                onTap: () => run(() => setState(() => _view = PaifuView.play)),
-              ),
-              if (canRevert)
-                ListTile(
-                  key: const ValueKey('paifu-settings-revert'),
-                  leading: const Icon(Icons.undo),
-                  title: const Text('손패 복원 되돌리기'),
-                  onTap: () => run(_revertRestore),
+          child: SingleChildScrollView(
+            child: Column(
+              key: const ValueKey('paifu-settings-sheet'),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text('$_step / $_last', style: Theme.of(ctx).textTheme.bodySmall),
                 ),
-            ],
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    IconButton(tooltip: '처음', icon: const Icon(Icons.first_page), onPressed: () => run(() => _go(0))),
+                    IconButton(
+                        tooltip: '이전 내 차례', icon: const Icon(Icons.fast_rewind), onPressed: () => run(() => _heroTurn(-1))),
+                    IconButton(
+                        tooltip: '다음 내 차례', icon: const Icon(Icons.fast_forward), onPressed: () => run(() => _heroTurn(1))),
+                    IconButton(tooltip: '끝', icon: const Icon(Icons.last_page), onPressed: () => run(() => _go(_last))),
+                  ],
+                ),
+                ListTile(
+                  key: const ValueKey('paifu-settings-log'),
+                  leading: const Icon(Icons.list),
+                  title: const Text('사건 목록'),
+                  onTap: () => run(_openLog),
+                ),
+                ListTile(
+                  key: const ValueKey('paifu-settings-play'),
+                  leading: const Icon(Icons.play_circle_outline),
+                  title: const Text('재생 화면으로 (자동 재생)'),
+                  onTap: () => run(() => setState(() => _view = PaifuView.play)),
+                ),
+                // 15절 5: 입체 탁자 켬/끔(시트는 열어 둔 채 바로 바뀜, 기기에 저장).
+                StatefulBuilder(
+                  builder: (ctx, setSheet) => SwitchListTile(
+                    key: const ValueKey('paifu-settings-tilt'),
+                    secondary: const Icon(Icons.view_in_ar_outlined),
+                    title: const Text('입체 탁자'),
+                    value: _tilt,
+                    onChanged: (on) {
+                      _setTilt(on);
+                      setSheet(() {});
+                    },
+                  ),
+                ),
+                if (canRevert)
+                  ListTile(
+                    key: const ValueKey('paifu-settings-revert'),
+                    leading: const Icon(Icons.undo),
+                    title: const Text('손패 복원 되돌리기'),
+                    onTap: () => run(_revertRestore),
+                  ),
+              ],
+            ),
           ),
         );
       },
@@ -1630,6 +1955,17 @@ class PaifuTableView extends StatelessWidget {
   final int? selectedBar;
   final ValueChanged<int>? onBarTap;
 
+  /// 가로 화면 Mortal 차례(설계서 mortal_review_design_1201.md 14절 2): [before] 줄을 흐림 없이 그리고, 내가 버린 패에 오류색
+  /// 테두리 + "나", Mortal 이 고른 패에 "AI" 꼬리표. [bars] 와 같이 쓰지 않는다(Mortal 차례는 최선 보기가 꺼짐).
+  final HeroHandMarks? marks;
+
+  /// [marks] 색(나 배경, 나 글자, AI 배경, AI 글자) — 화면 테마의 error / onError / primary / onPrimary 를 넘긴다.
+  final (Color, Color, Color, Color) markColors;
+
+  /// 입체 탁자(설계서 mortal_review_design_1201.md 15절): 탁자 평면을 원근으로 눕히고 패에 두께 면 · 그림자, hero 손패는
+  /// 원근 밖 아래에 세운 모양. 끄면(기본값) 지금까지의 평면 그림 그대로. 기울기 · 원근 값은 table_tilt.dart 상수.
+  final bool tilted;
+
   const PaifuTableView({
     super.key,
     required this.paifu,
@@ -1640,14 +1976,70 @@ class PaifuTableView extends StatelessWidget {
     this.bars,
     this.selectedBar,
     this.onBarTap,
+    this.marks,
+    this.markColors = (Colors.red, Colors.white, Colors.blue, Colors.white),
+    this.tilted = false,
   });
 
   int _seatAt(int side) => (paifu.hero + side) % 4;
+
+  // ── 입체 탁자의 단위(강의 패 너비 w 배수, 설계서 16절 4 — 빈 펠트를 줄여 강 · 가운데 판을 크게) ──
+
+  /// 둘레 테 · 펠트 여백 · 남의 손패 띠 · 가운데 정사각형(강) · 가까운 쪽 펠트.
+  static const _rim = 0.4;
+  static const _feltPad = 0.2;
+  static const _strip = 1.1;
+  static const _coreT = 18.2;
+  static const _feltNear = 0.8;
+
+  /// 가운데 판 상자 · 판과 강 사이(19절: 강을 판에 바짝).
+  static const _centerT = 5.8;
+  static const _riverGapT = 0.26;
+
+  /// 평면 너비 · 높이(눕히기 전).
+  static const _planeW = 2 * _rim + 2 * _feltPad + 2 * _strip + _coreT;
+  static const _planeH = 2 * _rim + _feltPad + _strip + _coreT + _feltNear;
+
+  /// 테 앞쪽 옆면 높이.
+  static const _rimFront = 0.45;
+
+  /// 19절: 눕힌 평면의 화면 자리(w = 1 단위). 원근 축(아래 가운데)을 둔 행렬로 평면 점을 화면 점으로.
+  static Offset _projUnit(double x, double y) {
+    const wp = _planeW, hp = _planeH;
+    final m = Matrix4.translationValues(wp / 2, hp, 0)
+      ..multiply(tableTiltMatrix(hp))
+      ..multiply(Matrix4.translationValues(-wp / 2, -hp, 0));
+    return MatrixUtils.transformPoint(m, Offset(x, y));
+  }
+
+  /// 가운데 정사각형(경기 구역) 경계 · 위 자리 띠 윗변(평면 좌표, w 단위).
+  static const _coreX0 = _rim + _feltPad + _strip;
+  static const _coreY0 = _rim + _feltPad + _strip;
+  static const _coreY1 = _coreY0 + _coreT;
+
+  /// 화면에서 경기 구역의 좌우 강이 놓이는 깊이(가운데에서 가까운 쪽으로 4w — 좌우 강의 가까운 끝) 너비 ·
+  /// 맨 위(세운 손패 위 여유 포함)부터 경기 구역 가까운 가장자리까지 높이(w 단위). 경기 구역 가까운 두 모서리는 강이 없는
+  /// 빈 펠트라 칸 밖으로 잘려도 된다.
+  static final double _coreNearW = _projUnit(_coreX0 + _coreT, _coreY0 + _coreT / 2 + 4).dx -
+      _projUnit(_coreX0, _coreY0 + _coreT / 2 + 4).dx;
+  /// 맨 위는 경기 구역 먼 가장자리(맞은편 강의 끝) — 맞은편 손패 줄은 칸 위로 잘려도 된다(19절 1).
+  static final double _blockTop = _projUnit(_planeW / 2, _coreY0).dy - 0.3;
+  static final double _blockH = _projUnit(_planeW / 2, _coreY1).dy - _blockTop;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, box) {
+        if (tilted) {
+          // 19절: 입체 탁자는 주어진 칸을 꽉 채운다(카메라를 낮고 가깝게 — 테 · 남의 손패 끝은 잘려도 됨).
+          return MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+            child: _tiltedTable(
+              box.maxWidth.isFinite ? box.maxWidth : 800,
+              box.maxHeight.isFinite ? box.maxHeight : 600,
+            ),
+          );
+        }
         // w = 강의 패 한 장 너비. 판 전체는 21.9w × 23w + 여백 0.3w.
         final byW = box.maxWidth.isFinite ? box.maxWidth / 22.5 : double.infinity;
         final byH = box.maxHeight.isFinite ? box.maxHeight / 23.6 : double.infinity;
@@ -1691,38 +2083,277 @@ class PaifuTableView extends StatelessWidget {
     );
   }
 
+  /// 입체 탁자: 위 = 원근으로 눕힌 탁자 평면(아래 가장자리 축이라 너비 [_planeW]w 안), 아래 = 세운 hero 손패(원근 밖).
+  /// 평면의 배치 상자는 화면 위로 넘쳐 있지만 그려지는 사다리꼴은 이 상자 안이라 누르기도 이 상자 안에서 받는다
+  /// (Transform 은 누른 점을 거꾸로 옮겨 평면 위 패에 맞춘다).
+  Widget _tiltedTable(double boxW, double boxH) {
+    // 손패: 칸 너비를 거의 다 쓰는 큰 패(14장 + 뽑은 패 + 깡 울기까지 15.3 장 폭), 높이는 칸의 26% 까지.
+    final tw = math.min(boxW * 0.97 / 15.3, boxH * (boxH < 500 ? 0.21 : 0.26) / 1.48);
+    final hw = tw / 1.38;
+    final handPad = 0.2 * hw;
+    final handTop = boxH - handPad - 1.4 * tw - 0.1 * tw;
+    // 탁자: 경기 구역(가운데 정사각형)이 칸 너비에 들고, 맨 위(맞은편 손패)부터 경기 구역 가까운 가장자리까지가 손패 위에 들게.
+    final w = math.max(4.0, math.min(boxW * 0.98 / _coreNearW, handTop / _blockH));
+    final planeW = _planeW * w, planeH = _planeH * w;
+    final left = (boxW - planeW) / 2;
+    // 경기 구역 가까운 가장자리를 손패 바로 위에 붙인다(칸이 남으면 위쪽이 비고, 탁자는 손패 뒤로 이어짐).
+    final top = handTop - (_blockTop + _blockH) * w;
+    final core = _coreT * w;
+    final feltR = BorderRadius.circular(0.45 * w);
+    final felt = Container(
+      foregroundDecoration: BoxDecoration(
+        borderRadius: feltR,
+        border: Border.all(color: kRimEdge, width: 0.05 * w),
+      ),
+      child: Stack(
+        children: [
+          // 펠트 바탕(조명 · 결 · 안쪽 그림자)은 걸음마다 다시 그리지 않게 따로 층.
+          Positioned.fill(
+            child: RepaintBoundary(child: CustomPaint(painter: FeltPainter(base: _tableFelt, radius: 0.45 * w))),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(_feltPad * w, _feltPad * w, _feltPad * w, 0),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: _strip * w,
+                  child: Center(child: RotatedBox(quarterTurns: 2, child: _sideStrip(_seatAt(2), w, core, q: 2))),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    RotatedBox(quarterTurns: 1, child: _sideStrip(_seatAt(3), w, core, q: 1)),
+                    _core(w, core, c: _centerT, gap: _riverGapT),
+                    RotatedBox(quarterTurns: 3, child: _sideStrip(_seatAt(1), w, core, q: 3)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    // 둘레 테: 위 면(먼 쪽이 밝은 가죽 · 나무 느낌 그라데이션) + 바깥 모서리 빛.
+    final plane = Container(
+      width: planeW,
+      height: planeH,
+      padding: EdgeInsets.all(_rim * w),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(0.8 * w),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF4C3B2E), kRimTop, Color(0xFF2B211A)],
+        ),
+      ),
+      // 바깥 모서리 빛(테두리는 배치 여백을 먹지 않게 앞 장식으로).
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(0.8 * w),
+        border: Border.all(color: const Color(0x40E2C178), width: 0.04 * w),
+      ),
+      child: felt,
+    );
+    return SizedBox(
+      key: const ValueKey('paifu-table-tilted'),
+      width: boxW,
+      height: boxH,
+      child: ClipRect(
+        child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // 테 앞쪽 옆면(가까운 가장자리 아래 — 원근 밖, 축이라 크기 그대로) + 탁자 그림자.
+          Positioned(
+            left: left,
+            top: top + planeH - 0.5 * w,
+            width: planeW,
+            height: (0.5 + _rimFront) * w,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(0.8 * w)),
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [kRimTop, kRimDeep, Color(0xFF120D0A)],
+                  stops: [0.5, 0.8, 1],
+                ),
+                boxShadow: [BoxShadow(color: const Color(0x99000000), blurRadius: 0.6 * w, offset: Offset(0, 0.25 * w))],
+              ),
+            ),
+          ),
+          Positioned(
+            left: left,
+            top: top,
+            width: planeW,
+            height: planeH,
+            child: Transform(
+              key: const ValueKey('paifu-table-plane'),
+              alignment: Alignment.bottomCenter,
+              transform: tableTiltMatrix(planeH),
+              child: plane,
+            ),
+          ),
+          Positioned(left: 0, right: 0, bottom: handPad, child: _heroStrip(hw)),
+        ],
+      ),
+      ),
+    );
+  }
+
+  /// 패 한 장([face] 는 앞면 그림, 자리 [bw] × [bh], 두께는 [unit] × 배수). [pass] 에 따라 평면 그대로 · 앞면만 ·
+  /// 두께 면만(같은 크기 자리) · 앞면 + 두께 면. [q] = 이 패를 담은 층이 시계 방향으로 돈 횟수(두께 면이 늘 화면 아래쪽).
+  Widget _piece(Widget Function() face, double bw, double bh, double unit, _Pass pass, {int q = 0}) {
+    switch (pass) {
+      case _Pass.flat:
+        return face();
+      case _Pass.faces:
+        return _standUp(TileGloss(radius: unit * 0.14, down: tiltDownIn(q), child: face()), q);
+      case _Pass.slabs:
+        return SizedBox(width: bw, height: bh, child: _slab(bw, bh, unit, kTableTileDepth, q));
+      case _Pass.single:
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(left: 0, top: 0, width: bw, height: bh, child: _slab(bw, bh, unit, kHandTileDepth, q)),
+            TileGloss(radius: unit * 0.14, down: tiltDownIn(q), child: face()),
+          ],
+        );
+      case _Pass.hand:
+        // 19절: 세운 손패 — 윗면 두께(몸통 + 금색 뒷면 층)가 패 위로 살짝, 그림자는 아래로.
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: 0,
+              top: 0,
+              width: bw,
+              height: bh,
+              child: TileSlab(
+                width: bw,
+                height: bh,
+                depth: kHandTopDepth * unit,
+                down: const Offset(0, -1),
+                radius: unit * 0.14,
+              ),
+            ),
+            TileGloss(radius: unit * 0.14, child: face()),
+          ],
+        );
+    }
+  }
+
+  /// 입체 탁자 강의 등급 배지(18절): 늘린 앞면 Transform 밖에서 패 칸의 오른쪽 위(평면과 같은 배치 자리)에 얹는다 —
+  /// 배지 가운데가 패 칸 안이라 원근 · 늘림 뒤에도 그 자리를 누르면 배지가 맞는다. [badge] 가 null 이면 [tile] 그대로.
+  Widget _withBadge(ReviewGrade? badge, double w, Widget tile) {
+    if (badge == null) return tile;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        tile,
+        Positioned(
+          top: -0.32 * w,
+          right: -0.32 * w,
+          child: ReviewGradeIcon(badge, key: const ValueKey('paifu-river-badge'), size: 0.72 * w),
+        ),
+      ],
+    );
+  }
+
+  /// 18절: 탁자 위 패 앞면을 가까운 가장자리 축으로 먼 쪽으로 늘려 눌림을 되돌린다(배치 · 누르기 칸은 Transform 이 같이 옮김).
+  Widget _standUp(Widget tile, int q) {
+    final d = tiltDownIn(q);
+    return Transform(alignment: Alignment(d.dx, d.dy), transform: tableFaceStretch(d), child: tile);
+  }
+
+  /// 먼 패부터 그리는 줄: 층 좌표 오른쪽이 화면 먼 쪽인 자리(q 3)의 앞면 층은 같은 배치를 거꾸로 깐다(오른→왼 + 순서 뒤집기).
+  /// 앞면을 늘린 패(18절)가 먼 쪽 이웃 패를 덮어야 해서.
+  Widget _depthRow(_Pass pass, int q, List<Widget> children,
+      {CrossAxisAlignment cross = CrossAxisAlignment.center, MainAxisSize size = MainAxisSize.min}) {
+    final rev = pass == _Pass.faces && q == 3;
+    return Row(
+      mainAxisSize: size,
+      crossAxisAlignment: cross,
+      textDirection: rev ? TextDirection.rtl : null,
+      children: rev ? children.reversed.toList() : children,
+    );
+  }
+
+  Widget _slab(double bw, double bh, double unit, double k, int q) => TileSlab(
+        width: bw,
+        height: bh,
+        depth: k * unit,
+        down: tiltDownIn(q),
+        quarterTurns: q,
+        radius: unit * 0.14,
+      );
+
+  /// 이웃 패와 줄이 닿는 묶음(강 · 남의 손패 띠): 두께 층을 먼저 다 그리고 그 위에 앞면 층을 같은 배치로 그린다 — 앞쪽
+  /// 패의 앞면이 뒤쪽 패의 두께 면을 덮도록(자리마다 화면 아래 방향이 달라 그리는 순서로는 못 맞춤).
+  Widget _layered(Widget Function(_Pass pass) build) {
+    if (!tilted) return build(_Pass.flat);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [IgnorePointer(child: build(_Pass.slabs)), build(_Pass.faces)],
+    );
+  }
+
   // ── 가운데 정사각형: 판 정보 + 네 자리의 강 ──
 
-  Widget _core(double w, double side) {
-    final c = 6.6 * w;
+  /// [c] = 가운데 판 상자, [gap] = 판과 강 사이(w 배수, 평면 6.6 · 0.6).
+  Widget _core(double w, double side, {double c = 6.6, double gap = 0.6}) {
+    final cw = c * w;
     return SizedBox(
+      key: tilted ? const ValueKey('paifu-core') : null,
       width: side,
       height: side,
       child: Stack(
         children: [
-          for (var s = 0; s < 4; s++)
+          // 입체 탁자(19절): 펠트 안쪽 경기 구역 테두리선(옅은 선, 가운데 정사각형 둘레).
+          if (tilted)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  key: const ValueKey('paifu-play-area'),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(0.3 * w),
+                    border: Border.all(color: const Color(0x2EE8F2EC), width: 0.045 * w),
+                  ),
+                ),
+              ),
+            ),
+          // 입체 탁자(18절): 판 상자를 먼저, 강은 먼 자리부터 — 세운 앞면 · 배지가 판이나 먼 패에 덮이지 않게.
+          if (tilted)
+            Positioned(left: (side - cw) / 2, top: (side - cw) / 2, width: cw, height: cw, child: _center(w, cw)),
+          for (final s in tilted ? const [2, 1, 3, 0] : const [0, 1, 2, 3])
             Positioned.fill(
               // 아래 자리 기준으로 그린 층을 자리 쪽으로 돌린다(오른쪽 = 반시계 90°).
-              child: RotatedBox(quarterTurns: (4 - s) % 4, child: _riverLayer(_seatAt(s), w, side, c)),
+              child: RotatedBox(
+                  quarterTurns: (4 - s) % 4, child: _riverLayer(_seatAt(s), w, side, cw, gap * w, (4 - s) % 4)),
             ),
-          Positioned(left: (side - c) / 2, top: (side - c) / 2, width: c, height: c, child: _center(w, c)),
+          if (!tilted)
+            Positioned(left: (side - cw) / 2, top: (side - cw) / 2, width: cw, height: cw, child: _center(w, cw)),
         ],
       ),
     );
   }
 
-  Widget _riverLayer(int seat, double w, double side, double c) {
+  Widget _riverLayer(int seat, double w, double side, double c, double gap, int q) {
+    // 리치봉은 판과 강 사이 가운데(평면: 판에서 0.15w, 높이 0.3w, 강은 0.6w).
+    final stickH = gap >= 0.6 * w ? 0.3 * w : 0.24 * w;
     return Stack(
       children: [
         if (state.riichi[seat])
           Positioned(
-            top: side / 2 + c / 2 + 0.15 * w,
+            top: side / 2 + c / 2 + (gap >= 0.6 * w ? 0.15 * w : (gap - stickH) / 2),
             left: (side - 3.4 * w) / 2,
             width: 3.4 * w,
-            height: 0.3 * w,
+            height: stickH,
             child: _stick(w),
           ),
-        Positioned(top: side / 2 + c / 2 + 0.6 * w, left: (side - c) / 2, child: _river(seat, w)),
+        Positioned(
+          top: side / 2 + c / 2 + gap,
+          left: (side - c) / 2,
+          child: _layered((pass) => _river(seat, w, pass: pass, q: q)),
+        ),
       ],
     );
   }
@@ -1741,7 +2372,7 @@ class PaifuTableView extends StatelessWidget {
         ),
       );
 
-  Widget _river(int seat, double w) {
+  Widget _river(int seat, double w, {_Pass pass = _Pass.flat, int q = 0}) {
     final all = state.rivers[seat];
     final shown = [
       for (final r in all)
@@ -1761,31 +2392,48 @@ class PaifuTableView extends StatelessWidget {
         e.type == PaifuEventType.discard &&
         e.seat == seat &&
         lastGrade != null;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+    // 맞은편(q 2)은 줄이 위로 갈수록 화면에서 먼 쪽 — 앞면 층은 먼 줄부터 그리게 같은 배치를 아래→위로 깐다(18절).
+    final upward = pass == _Pass.faces && q == 2;
+    final rows = <Widget>[
         for (var row = 0; row * 6 < shown.length; row++)
           Padding(
             padding: EdgeInsets.only(bottom: 0.05 * w),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
+            child: _depthRow(
+              cross: CrossAxisAlignment.end,
+              pass,
+              q,
+              [
                 for (var i = row * 6; i < shown.length && i < row * 6 + 6; i++)
                   Padding(
                     padding: EdgeInsets.only(right: 0.04 * w),
-                    child: _riverTile(
-                      shown[i],
+                    child: _withBadge(
+                      pass == _Pass.faces && heroJustDiscarded && i == shown.length - 1 ? lastGrade : null,
                       w,
-                      markLast && i == shown.length - 1,
-                      badge: heroJustDiscarded && i == shown.length - 1 ? lastGrade : null,
+                      _piece(
+                      () => _riverTile(
+                        shown[i],
+                        w,
+                        markLast && i == shown.length - 1,
+                        // 입체 탁자는 배지를 늘린 앞면 밖(아래 [_withBadge])에 — 평면과 같은 배치 자리, 누르기 칸 안.
+                        badge: !tilted && heroJustDiscarded && i == shown.length - 1 ? lastGrade : null,
+                      ),
+                      shown[i].riichi ? 1.4 * w : w,
+                      shown[i].riichi ? w : 1.4 * w,
+                      w,
+                      pass,
+                      q: q,
+                    ),
                     ),
                   ),
               ],
             ),
           ),
-      ],
+    ];
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      verticalDirection: upward ? VerticalDirection.up : VerticalDirection.down,
+      children: upward ? rows.reversed.toList() : rows,
     );
   }
 
@@ -1827,32 +2475,52 @@ class PaifuTableView extends StatelessWidget {
   Widget _center(double w, double c) {
     final acting = state.event?.seat;
     final r = paifu.result;
+    Widget windBadge(int seat) => Container(
+              width: 0.62 * w,
+              height: 0.62 * w,
+              alignment: Alignment.center,
+              decoration: tilted
+                  // 입체 탁자(16절 5): 바람 글자 칸도 위가 밝은 볼록한 칸.
+                  ? BoxDecoration(
+                      borderRadius: BorderRadius.circular(0.14 * w),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: paifu.dealer == seat
+                            ? const [Color(0xFFE0524F), kioskRed, Color(0xFF8E1B1B)]
+                            : const [Color(0xFF55675F), Color(0xFF3A4A43), Color(0xFF26322D)],
+                      ),
+                      border: Border.all(color: const Color(0x33FFFFFF), width: 0.025 * w),
+                      boxShadow: [BoxShadow(color: const Color(0x80000000), blurRadius: 0.1 * w, offset: Offset(0, 0.05 * w))],
+                    )
+                  : BoxDecoration(
+                      color: paifu.dealer == seat ? kioskRed : const Color(0xFF3A4A43),
+                      borderRadius: BorderRadius.circular(0.12 * w),
+                    ),
+              child: Text(
+                _winds[paifu.windOf(seat)],
+                style: TextStyle(fontSize: 0.4 * w, height: 1, fontWeight: FontWeight.w700, color: Colors.white),
+              ),
+            );
+    String nameOf(int seat) {
+      final name = paifu.names[seat];
+      return seat == paifu.hero && paifu.hasHeroHands ? (name.isEmpty ? '나' : '$name(나)') : name;
+    }
+
+    bool onOf(int seat) => acting == seat || (state.finished && r?.winner == seat);
     Widget label(int side) {
       final seat = _seatAt(side);
-      final on = acting == seat || (state.finished && r?.winner == seat);
-      final name = paifu.names[seat];
+      final on = onOf(seat);
       return ConstrainedBox(
         constraints: BoxConstraints(maxWidth: c - 1.6 * w),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 0.62 * w,
-              height: 0.62 * w,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: paifu.dealer == seat ? kioskRed : const Color(0xFF3A4A43),
-                borderRadius: BorderRadius.circular(0.12 * w),
-              ),
-              child: Text(
-                _winds[paifu.windOf(seat)],
-                style: TextStyle(fontSize: 0.4 * w, height: 1, fontWeight: FontWeight.w700, color: Colors.white),
-              ),
-            ),
+            windBadge(seat),
             SizedBox(width: 0.15 * w),
             Flexible(
               child: Text(
-                seat == paifu.hero && paifu.hasHeroHands ? (name.isEmpty ? '나' : '$name(나)') : name,
+                nameOf(seat),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -1875,7 +2543,8 @@ class PaifuTableView extends StatelessWidget {
             for (final t in tiles)
               Padding(
                 padding: EdgeInsets.only(right: 0.04 * w),
-                child: TileView(t.tile, red: t.red, width: 0.66 * w),
+                child: _piece(() => TileView(t.tile, red: t.red, width: 0.66 * w), 0.66 * w, 0.924 * w, 0.66 * w,
+                    tilted ? _Pass.single : _Pass.flat),
               ),
           ],
         );
@@ -1884,48 +2553,179 @@ class PaifuTableView extends StatelessWidget {
         ? null
         : switch (r.type) { 'ron' => '론', 'tsumo' => '쯔모', _ => '유국' };
 
-    return Container(
-      decoration: BoxDecoration(
-        color: _centerBg,
-        borderRadius: BorderRadius.circular(0.35 * w),
-        border: Border.all(color: const Color(0xFF2F5C49), width: 0.06 * w),
-      ),
-      padding: EdgeInsets.all(0.14 * w),
-      child: Stack(
-        children: [
-          Align(alignment: Alignment.bottomCenter, child: label(0)),
-          Align(alignment: Alignment.topCenter, child: label(2)),
-          Align(alignment: Alignment.centerRight, child: RotatedBox(quarterTurns: 3, child: label(1))),
-          Align(alignment: Alignment.centerLeft, child: RotatedBox(quarterTurns: 1, child: label(3))),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '${paifu.round}${paifu.honba > 0 ? ' ${paifu.honba}본장' : ''}',
-                  style: TextStyle(fontSize: 0.56 * w, height: 1.15, fontWeight: FontWeight.w800, color: kioskGold),
+    final info = Stack(
+      children: [
+        Align(alignment: Alignment.bottomCenter, child: label(0)),
+        Align(alignment: Alignment.topCenter, child: label(2)),
+        Align(alignment: Alignment.centerRight, child: RotatedBox(quarterTurns: 3, child: label(1))),
+        Align(alignment: Alignment.centerLeft, child: RotatedBox(quarterTurns: 1, child: label(3))),
+        Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${paifu.round}${paifu.honba > 0 ? ' ${paifu.honba}본장' : ''}',
+                style: TextStyle(fontSize: 0.56 * w, height: 1.15, fontWeight: FontWeight.w800, color: kioskGold),
+              ),
+              Text(
+                resultText ?? '남은 패 ${state.wallLeft}',
+                key: const ValueKey('paifu-wall'),
+                style: TextStyle(
+                  fontSize: (resultText != null ? 0.5 : 0.34) * w,
+                  height: 1.3,
+                  fontWeight: resultText != null ? FontWeight.w800 : FontWeight.w500,
+                  color: resultText != null ? Colors.white : const Color(0xFFCFD8D3),
                 ),
-                Text(
-                  resultText ?? '남은 패 ${state.wallLeft}',
-                  key: const ValueKey('paifu-wall'),
-                  style: TextStyle(
-                    fontSize: (resultText != null ? 0.5 : 0.34) * w,
-                    height: 1.3,
-                    fontWeight: resultText != null ? FontWeight.w800 : FontWeight.w500,
-                    color: resultText != null ? Colors.white : const Color(0xFFCFD8D3),
-                  ),
+              ),
+              SizedBox(height: 0.12 * w),
+              if (paifu.doraIndicators.isNotEmpty) indicators('도라', paifu.doraIndicators),
+              if (state.finished && paifu.uraIndicators.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.only(top: 0.08 * w),
+                  child: indicators('뒷도라', paifu.uraIndicators),
                 ),
-                SizedBox(height: 0.12 * w),
-                if (paifu.doraIndicators.isNotEmpty) indicators('도라', paifu.doraIndicators),
-                if (state.finished && paifu.uraIndicators.isNotEmpty)
-                  Padding(
-                    padding: EdgeInsets.only(top: 0.08 * w),
-                    child: indicators('뒷도라', paifu.uraIndicators),
-                  ),
-              ],
+            ],
+          ),
+        ),
+      ],
+    );
+    if (!tilted) {
+      return Container(
+        decoration: BoxDecoration(
+          color: _centerBg,
+          borderRadius: BorderRadius.circular(0.35 * w),
+          border: Border.all(color: const Color(0xFF2F5C49), width: 0.06 * w),
+        ),
+        padding: EdgeInsets.all(0.14 * w),
+        child: info,
+      );
+    }
+    // 입체 탁자(16 · 19절): 모서리 깎은 팔각 판 — 경사 테(왼쪽 위 빛 → 오른쪽 아래 그늘) + 펠트에 떨어지는 그림자, 안쪽은 어두운
+    // 판과 금빛 가는 선. 네 변에 자리 이름 · 국 시작 점수(기록에 있을 때), 네 모서리에 자리 바람(선은 빨강), 가운데 국 · 남은 패 · 도라.
+    final scores = paifu.startScores;
+    Widget sideLabel(int side) {
+      final seat = _seatAt(side);
+      final on = onOf(seat);
+      final sc = scores != null && seat < scores.length ? scores[seat] : null;
+      return ConstrainedBox(
+        key: ValueKey('paifu-board-side-$side'),
+        constraints: BoxConstraints(maxWidth: c - 2.2 * w),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Text(
+                nameOf(seat),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 0.3 * w,
+                  height: 1.1,
+                  fontWeight: on ? FontWeight.w800 : FontWeight.w500,
+                  color: on ? kioskGold : const Color(0xFFB9C6BF),
+                ),
+              ),
+            ),
+            if (sc != null) ...[
+              SizedBox(width: 0.14 * w),
+              Text(
+                '$sc',
+                key: ValueKey('paifu-board-score-$side'),
+                style: TextStyle(
+                  fontSize: 0.4 * w,
+                  height: 1.1,
+                  fontWeight: FontWeight.w800,
+                  color: on ? kioskGold : const Color(0xFFE9D9A6),
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+
+    final cut = BeveledRectangleBorder(borderRadius: BorderRadius.circular(1.0 * w));
+    final cutIn = BeveledRectangleBorder(
+      borderRadius: BorderRadius.circular(0.85 * w),
+      side: BorderSide(color: const Color(0x4DE2C178), width: 0.03 * w),
+    );
+    final board = Stack(
+      children: [
+        Align(alignment: Alignment.bottomCenter, child: sideLabel(0)),
+        Align(alignment: Alignment.topCenter, child: RotatedBox(quarterTurns: 2, child: sideLabel(2))),
+        Align(alignment: Alignment.centerRight, child: RotatedBox(quarterTurns: 3, child: sideLabel(1))),
+        Align(alignment: Alignment.centerLeft, child: RotatedBox(quarterTurns: 1, child: sideLabel(3))),
+        // 모서리 바람: 각 자리의 왼쪽 모서리(그 자리 쪽으로 돌려서).
+        for (final (side, align) in const [
+          (0, Alignment.bottomLeft),
+          (1, Alignment.bottomRight),
+          (2, Alignment.topRight),
+          (3, Alignment.topLeft),
+        ])
+          Align(
+            alignment: align,
+            child: Padding(
+              padding: EdgeInsets.all(0.12 * w),
+              child: RotatedBox(quarterTurns: (4 - side) % 4, child: windBadge(_seatAt(side))),
             ),
           ),
-        ],
+        Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${paifu.round}${paifu.honba > 0 ? ' ${paifu.honba}본장' : ''}',
+                style: TextStyle(fontSize: 0.56 * w, height: 1.15, fontWeight: FontWeight.w800, color: kioskGold),
+              ),
+              Text(
+                resultText ?? '남은 패 ${state.wallLeft}',
+                key: const ValueKey('paifu-wall'),
+                style: TextStyle(
+                  fontSize: (resultText != null ? 0.5 : 0.34) * w,
+                  height: 1.3,
+                  fontWeight: resultText != null ? FontWeight.w800 : FontWeight.w500,
+                  color: resultText != null ? Colors.white : const Color(0xFFCFD8D3),
+                ),
+              ),
+              SizedBox(height: 0.12 * w),
+              if (paifu.doraIndicators.isNotEmpty) indicators('도라', paifu.doraIndicators),
+              if (state.finished && paifu.uraIndicators.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.only(top: 0.08 * w),
+                  child: indicators('뒷도라', paifu.uraIndicators),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+    return Container(
+      key: const ValueKey('paifu-board'),
+      decoration: ShapeDecoration(
+        shape: cut,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF61766B), Color(0xFF2A3D34), Color(0xFF0B1410)],
+          stops: [0, 0.42, 1],
+        ),
+        shadows: [BoxShadow(color: const Color(0x8C000000), blurRadius: 0.5 * w, offset: Offset(0.1 * w, 0.28 * w))],
+      ),
+      padding: EdgeInsets.all(0.13 * w),
+      child: Container(
+        decoration: ShapeDecoration(
+          shape: cutIn,
+          gradient: const RadialGradient(
+            center: Alignment(0, -0.15),
+            radius: 0.85,
+            colors: [Color(0xFF1C352B), _centerBg, Color(0xFF09130F)],
+            stops: [0, 0.6, 1],
+          ),
+        ),
+        padding: EdgeInsets.all(0.1 * w),
+        child: board,
       ),
     );
   }
@@ -1943,19 +2743,24 @@ class PaifuTableView extends StatelessWidget {
     return state.melds[seat];
   }
 
-  Widget _back(double width) => Container(
-        width: width,
-        height: width * 1.4,
-        margin: EdgeInsets.only(right: width * 0.06),
-        decoration: BoxDecoration(
-          color: _backColor,
-          borderRadius: BorderRadius.circular(width * 0.14),
-          border: Border.all(color: const Color(0xFF8A6A1F), width: 1),
-        ),
-      );
+  Widget _back(double width, {_Pass pass = _Pass.flat, int q = 0}) {
+    Widget face() => Container(
+          width: width,
+          height: width * 1.4,
+          decoration: BoxDecoration(
+            color: _backColor,
+            borderRadius: BorderRadius.circular(width * 0.14),
+            border: Border.all(color: const Color(0xFF8A6A1F), width: 1),
+          ),
+        );
+    return Padding(
+      padding: EdgeInsets.only(right: width * 0.06),
+      child: _piece(face, width, width * 1.4, width, pass, q: q),
+    );
+  }
 
   /// 울기 묶음. 가져온 패는 준 자리 쪽 칸에 눕힌다. 안깡은 양 끝을 덮는다.
-  Widget _meld(PaifuMeld m, int seat, double width) {
+  Widget _meld(PaifuMeld m, int seat, double width, {_Pass pass = _Pass.flat, int q = 0}) {
     final n = m.tiles.length;
     final from = m.from;
     final closed = from == null || from == seat;
@@ -1965,19 +2770,27 @@ class PaifuTableView extends StatelessWidget {
         : switch ((from - seat) % 4) { 3 => 0, 2 => n > 1 ? 1 : 0, _ => n - 1 };
     return Padding(
       padding: EdgeInsets.only(left: width * 0.3),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
+      child: _depthRow(
+        pass,
+        q,
+        cross: CrossAxisAlignment.end,
+        [
           for (final (i, t) in m.tiles.indexed)
             if (closed && n == 4 && (i == 0 || i == 3))
-              _back(width)
+              _back(width, pass: pass, q: q)
             else
               Padding(
                 padding: EdgeInsets.only(right: width * 0.06),
-                child: i == lay
-                    ? RotatedBox(quarterTurns: 1, child: TileView(t.tile, red: t.red, width: width))
-                    : TileView(t.tile, red: t.red, width: width),
+                child: _piece(
+                  () => i == lay
+                      ? RotatedBox(quarterTurns: 1, child: TileView(t.tile, red: t.red, width: width))
+                      : TileView(t.tile, red: t.red, width: width),
+                  i == lay ? 1.4 * width : width,
+                  i == lay ? width : 1.4 * width,
+                  width,
+                  pass,
+                  q: q,
+                ),
               ),
         ],
       ),
@@ -1985,36 +2798,49 @@ class PaifuTableView extends StatelessWidget {
   }
 
   /// 다른 자리의 가장자리 띠(아래 자리 기준으로 그리고 밖에서 돌린다). 손패는 뒷면, 끝 공개 손패가 있으면 앞면.
-  Widget _sideStrip(int seat, double w, double length) {
+  /// 입체 탁자면 [q] = 띠를 돌린 횟수(두께 면 방향), 두께 층 · 앞면 층 두 겹.
+  Widget _sideStrip(int seat, double w, double length, {int q = 0}) =>
+      _layered((pass) => _sideStripPass(seat, w, length, pass, q));
+
+  Widget _sideStripPass(int seat, double w, double length, _Pass pass, int q) {
     final tw = 0.62 * w;
     final melds = _meldsOf(seat);
     final r = paifu.result;
     final open = state.finished && r != null && r.winner == seat && seat != paifu.hero ? r.hand : null;
     final count = 13 - 3 * melds.length;
+    // 입체 탁자(16절 3): 손패는 세운 뒷면(앞면 층) + 바닥 그림자(두께 층). 장수 · 자리는 눕힌 패와 같다.
+    Widget backTile() => switch (pass) {
+          _Pass.faces => Padding(
+              padding: EdgeInsets.only(right: tw * 0.06),
+              child: StandingTileBack(width: tw, slot: 1.4 * tw, sides: q != 2),
+            ),
+          _Pass.slabs => Padding(
+              padding: EdgeInsets.only(right: tw * 0.06),
+              child: StandingTileShadow(width: tw, slot: 1.4 * tw, quarterTurns: q),
+            ),
+          _ => _back(tw, pass: pass, q: q),
+        };
+    final hand = <Widget>[
+      if (open != null)
+        for (final t in open)
+          Padding(
+            padding: EdgeInsets.only(right: tw * 0.06),
+            child: _piece(() => TileView(t.tile, red: t.red, width: tw), tw, 1.4 * tw, tw, pass, q: q),
+          )
+      else
+        for (var i = 0; i < count; i++) backTile(),
+    ];
+    // 오른쪽 자리(q 3)는 띠의 오른쪽이 화면 먼 쪽이라, 먼 패부터 그리게 같은 배치를 거꾸로 깐다(오른→왼 + 순서 뒤집기).
     return SizedBox(
       width: length,
       height: 1.1 * w,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Center(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (open != null)
-                    for (final t in open)
-                      Padding(
-                        padding: EdgeInsets.only(right: tw * 0.06),
-                        child: TileView(t.tile, red: t.red, width: tw),
-                      )
-                  else
-                    for (var i = 0; i < count; i++) _back(tw),
-                ],
-              ),
-            ),
-          ),
-          for (final m in melds) _meld(m, seat, tw),
+      child: _depthRow(
+        pass,
+        q,
+        size: MainAxisSize.max,
+        [
+          Expanded(child: Center(child: _depthRow(pass, q, hand))),
+          for (final m in melds) _meld(m, seat, tw, pass: pass, q: q),
         ],
       ),
     );
@@ -2089,14 +2915,18 @@ class PaifuTableView extends StatelessWidget {
     final won = state.finished && r != null && r.winner == seat ? r.winTile : null;
     final b = before;
     final barMap = b == null ? null : bars;
-    final barH = barMap == null ? 0.0 : 2.6 * w;
+    final mk = b == null || barMap != null ? null : marks;
+    final barH = barMap != null ? 2.6 * w : (mk != null ? 0.9 * w : 0.0);
+    // 입체 탁자: 세운 패마다 아래 두께 면 · 그림자(버려서 흐리게 둔 패는 없이).
+    final hp = tilted ? _Pass.hand : _Pass.flat;
+    Widget stand(Widget tile) => _piece(() => tile, tw, 1.4 * tw, tw, hp);
     Widget face(PaifuTile t, {bool mark = false, bool ghost = false}) => Padding(
           padding: EdgeInsets.only(right: tw * 0.05),
           child: ghost
               ? TileView(t.tile, red: t.red, width: tw, dimmed: true)
               : mark
-                  ? _glow(TileView(t.tile, red: t.red, width: tw, highlighted: true), tw * 0.6)
-                  : TileView(t.tile, red: t.red, width: tw),
+                  ? stand(_glow(TileView(t.tile, red: t.red, width: tw, highlighted: true), tw * 0.6))
+                  : stand(TileView(t.tile, red: t.red, width: tw)),
         );
     // 막대 칸 + 패. 막대는 그 종류의 맨 오른쪽 패 위에만([barKind] 가 null 이면 빈 칸).
     Widget slot(Widget tile, int? barKind) {
@@ -2112,7 +2942,65 @@ class PaifuTableView extends StatelessWidget {
     }
 
     final List<Widget> tiles;
-    if (b != null) {
+    if (b != null && mk != null) {
+      // 14절 2: 버리기 전 줄 그대로(흐림 없음), 내 버림 오류색 테두리 + "나", Mortal 이 고른 패 "AI"(primary).
+      final all = b.all;
+      Widget tag(String s, Color bg, Color fg, Key key) => Container(
+            key: key,
+            margin: EdgeInsets.symmetric(horizontal: 0.04 * w),
+            padding: EdgeInsets.symmetric(horizontal: 0.14 * w),
+            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(0.15 * w)),
+            child: Text(s, style: TextStyle(fontSize: 0.5 * w, height: 1.2, fontWeight: FontWeight.w800, color: fg)),
+          );
+      Widget cell(int i) {
+        final t = all[i];
+        final isMine = i == mk.mine, isAi = i == mk.ai;
+        Widget tile = TileView(t.tile, red: t.red, width: tw);
+        if (isMine) {
+          tile = DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              border: Border.all(color: markColors.$1, width: 0.12 * w),
+              borderRadius: BorderRadius.circular(0.12 * w),
+            ),
+            child: tile,
+          );
+        }
+        tile = stand(tile);
+        return Padding(
+          key: ValueKey('paifu-hand-cell-$i'),
+          padding: EdgeInsets.only(right: tw * 0.05),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: tw,
+                height: barH,
+                child: isMine || isAi
+                    ? FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.bottomCenter,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (isMine) tag('나', markColors.$1, markColors.$2, const ValueKey('paifu-hand-tag-me')),
+                            if (isAi) tag('AI', markColors.$3, markColors.$4, const ValueKey('paifu-hand-tag-ai')),
+                          ],
+                        ),
+                      )
+                    : null,
+              ),
+              tile,
+            ],
+          ),
+        );
+      }
+
+      tiles = [
+        for (var i = 0; i < b.row.length; i++) cell(i),
+        if (b.drawn != null) ...[SizedBox(width: tw * 0.35), cell(b.row.length)],
+      ];
+    } else if (b != null) {
       final all = b.all;
       final rightmost = <int, int>{for (final (i, t) in all.indexed) t.tile: i};
       tiles = [
@@ -2137,7 +3025,7 @@ class PaifuTableView extends StatelessWidget {
             child: Stack(
               alignment: Alignment.bottomCenter,
               children: [
-                if (barH > 0)
+                if (barMap != null)
                   Positioned(
                     top: 0,
                     left: 0,
@@ -2171,7 +3059,7 @@ class PaifuTableView extends StatelessWidget {
               ],
             ),
           ),
-          for (final m in melds) _meld(m, seat, 1.05 * w),
+          for (final m in melds) _meld(m, seat, 1.05 * w, pass: hp),
         ],
       ),
     );
@@ -2186,14 +3074,14 @@ class PaifuTableView extends StatelessWidget {
       else if (heroView != null) ...[
         // 어느 뽑기 순서로 봐도 있는 패는 앞면, 그 순에 안 정해지는 패는 뒷면.
         for (final t in heroView!.known) face(t),
-        for (var i = 0; i < heroView!.unknown; i++) _back(tw),
+        for (var i = 0; i < heroView!.unknown; i++) _back(tw, pass: tilted ? _Pass.hand : _Pass.flat),
       ] else
-        for (var i = 0; i < 13 - 3 * melds.length; i++) _back(tw),
+        for (var i = 0; i < 13 - 3 * melds.length; i++) _back(tw, pass: tilted ? _Pass.hand : _Pass.flat),
       if (state.hasDrawn || won != null) SizedBox(width: tw * 0.35),
       if (won != null)
         face(won, mark: true)
       else if (state.hasDrawn)
-        state.drawn != null ? face(state.drawn!, mark: true) : _back(tw),
+        state.drawn != null ? face(state.drawn!, mark: true) : _back(tw, pass: tilted ? _Pass.hand : _Pass.flat),
     ];
   }
 }
@@ -2238,7 +3126,8 @@ class _PaifuListScreenState extends State<PaifuListScreen> {
               return ListView.separated(
                 itemCount: list.length,
                 separatorBuilder: (_, _) => const Divider(height: 1),
-                itemBuilder: (context, i) => _PaifuTile(list[i], gameId: widget.gameId, onReturn: _reload),
+                // 저장 대국의 패보는 한 반장 — 국 ◀ ▶ 로 앞뒤 국(21절 1).
+                itemBuilder: (context, i) => _PaifuTile(list[i], gameId: widget.gameId, onReturn: _reload, siblings: list),
               );
             },
           ),
@@ -2255,7 +3144,10 @@ class _PaifuTile extends StatelessWidget {
   /// 기기에 저장된 패보면 그 대국(재생 화면에 넘겨 손패 복원을 낸다). 예시는 null.
   final String? gameId;
   final VoidCallback? onReturn;
-  const _PaifuTile(this.p, {this.gameId, this.onReturn});
+
+  /// 같은 반장 패보(국 순서) — 재생 · 복기 화면의 국 ◀ ▶(21절 1).
+  final List<Paifu>? siblings;
+  const _PaifuTile(this.p, {this.gameId, this.onReturn, this.siblings});
 
   @override
   Widget build(BuildContext context) {
@@ -2274,7 +3166,8 @@ class _PaifuTile extends StatelessWidget {
       title: Text(p.title.isNotEmpty ? p.title : p.round),
       subtitle: Text('버림 $discards장 · $end · ${p.hasHeroHands ? (p.handSource == 'claude_api' ? '손패 복원함' : '손패 있음') : '버림만'}'),
       onTap: () async {
-        await Navigator.of(context).push(MaterialPageRoute(builder: (_) => PaifuScreen(paifu: p, gameId: gameId)));
+        await Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => PaifuScreen(paifu: p, gameId: gameId, siblings: siblings)));
         onReturn?.call();
       },
     );
@@ -2287,6 +3180,9 @@ class PaifuAssetListScreen extends StatefulWidget {
 
   /// 패보 예시를 담은 묶음 폴더. 경로 순으로 읽으므로 2반장(assets/paifu/) 뒤에 3반장(assets/paifu_h3/, 11-23 헤드 녹화로 복구).
   static const folders = ['assets/paifu/', 'assets/paifu_h3/'];
+
+  /// 예시 패보의 반장 묶음: 3반장(h3_ 로 시작하는 id)과 그 밖(2반장).
+  static String groupOf(Paifu p) => p.id.startsWith('h3_') ? 'h3' : 'h2';
 
   /// 묶음에 든 패보를 경로 순으로 읽는다. 못 읽는 파일은 건너뛴다.
   /// 같은 제목의 패보가 여럿이고 그중 손패가 있는 판이 있으면 손패 없는(버림만) 판은 뺀다
@@ -2338,7 +3234,9 @@ class _PaifuAssetListScreenState extends State<PaifuAssetListScreen> {
               return ListView.separated(
                 itemCount: list.length,
                 separatorBuilder: (_, _) => const Divider(height: 1),
-                itemBuilder: (context, i) => _PaifuTile(list[i]),
+                // 예시 묶음은 폴더가 반장 하나(2반장 assets/paifu · 3반장 assets/paifu_h3, id 앞머리 h3_) — 같은 묶음끼리 국 ◀ ▶.
+                itemBuilder: (context, i) => _PaifuTile(list[i],
+                    siblings: [for (final q in list) if (PaifuAssetListScreen.groupOf(q) == PaifuAssetListScreen.groupOf(list[i])) q]),
               );
             },
           ),

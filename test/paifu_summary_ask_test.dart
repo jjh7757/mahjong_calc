@@ -249,7 +249,6 @@ void main() {
     // 같은 키오스크 배치에서 단추 줄이 440 이상 되는 1600×900 가로.
     for (final (name, wideSize, narrow) in const [
       ('폰 세로 400×800 · 360×740 (기준 800×1280 세로)', Size(800, 1280), [Size(400, 800), Size(360, 740)]),
-      ('가로 1280×800 오른쪽 패널 (기준 키오스크 1600×900 가로)', Size(1600, 900), [Size(1280, 800)]),
     ]) {
       testWidgets('$name: 좁은 여백 칩 높이가 넓은 폭과 같고 "다음" ≥ 100', (tester) async {
         final (wide, wideTight, _) = await measure(tester, wideSize);
@@ -265,5 +264,21 @@ void main() {
         }
       });
     }
+
+    // 17 · 21절: 가로 복기 화면의 단추는 탁자 아래 조작 줄(일번가 꼴 — 국 · 순 · 걸음 · 자동 재생 + 오른쪽 끝 작은 토글).
+    // 토글 칩은 좁은 여백(작게)이고 칩 높이는 1600×900 과 같다. "다음"(다음 순)은 순 묶음 안의 작은 단추.
+    testWidgets('가로 1280×800 탁자 아래 조작 줄: 작은 토글 칩(높이는 1600×900 과 같음), 단추 · 수 띠는 탁자 아래 기둥 밖', (tester) async {
+      final (wide, _, _) = await measure(tester, const Size(1600, 900));
+      final (h, tight, _) = await measure(tester, const Size(1280, 800));
+      expect(tight, isTrue);
+      expect(h, wide);
+      final table = tester.getRect(find.byType(PaifuTableView));
+      final column = tester.getRect(find.byKey(const ValueKey('paifu-side-column')));
+      for (final k in [_go, const ValueKey('paifu-strip'), const ValueKey('paifu-turn-prev'), const ValueKey('paifu-review-play')]) {
+        final r = tester.getRect(find.byKey(k));
+        expect(r.top, greaterThanOrEqualTo(table.bottom - 1), reason: '$k');
+        expect(r.right, lessThanOrEqualTo(column.left + 1), reason: '$k');
+      }
+    });
   });
 }

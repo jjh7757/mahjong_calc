@@ -480,15 +480,22 @@ void main() {
                 reason: '걸음 $i $what $r');
             expect(r.height, greaterThan(0), reason: '걸음 $i $what');
           }
-          // 가로: 탁자 왼쪽 · 오른쪽 패널에 위에서부터 말풍선 → 띠 → 단추. 세로: 말풍선 → 탁자 → 띠 → 단추.
+          // 가로(17절): 탁자 왼쪽 · 오른쪽 좁은 기둥에 말풍선, 띠 · 단추는 탁자 아래 조작 줄(넓으면 한 줄 — 띠 | 단추).
+          // 세로: 말풍선 → 탁자 → 띠 → 단추.
           if (size.width > size.height * 1.2) {
             expect(table.right, lessThanOrEqualTo(bubble.left + 1), reason: '걸음 $i');
+            expect(table.bottom, lessThanOrEqualTo(strip.top + 1), reason: '걸음 $i');
+            expect(table.bottom, lessThanOrEqualTo(go.top + 1), reason: '걸음 $i');
+            expect(strip.right, lessThanOrEqualTo(bubble.left + 1), reason: '걸음 $i');
+            expect(go.right, lessThanOrEqualTo(bubble.left + 1), reason: '걸음 $i');
+            // 21절 조작 줄: "다음"(순 묶음)과 수 띠는 겹치지 않는다(넓으면 같은 줄, 좁으면 띠가 위 줄).
+            expect(strip.overlaps(go.deflate(1)), isFalse, reason: '걸음 $i');
           } else {
             expect(bubble.bottom, lessThanOrEqualTo(table.top + 1), reason: '걸음 $i');
             expect(table.bottom, lessThanOrEqualTo(strip.top + 1), reason: '걸음 $i');
+            expect(bubble.bottom, lessThanOrEqualTo(strip.top + 1), reason: '걸음 $i');
+            expect(strip.bottom, lessThanOrEqualTo(go.top + 1), reason: '걸음 $i');
           }
-          expect(bubble.bottom, lessThanOrEqualTo(strip.top + 1), reason: '걸음 $i');
-          expect(strip.bottom, lessThanOrEqualTo(go.top + 1), reason: '걸음 $i');
           table0 ??= table;
           bubble0 ??= bubble;
           expect(table, table0, reason: '걸음 $i: 탁자가 움직임');

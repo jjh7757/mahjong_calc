@@ -372,7 +372,7 @@ class _MortalSourceBlock extends StatelessWidget {
     final List<Widget> children;
     if (g != null) {
       children = [
-        Text('등급: Mortal-S42(딥러닝 마작 AI) · 숫자: Mortal 이 그 수를 고를 확률', style: theme.textTheme.bodyMedium),
+        Text('등급: Mortal-S42(딥러닝 마작 AI) · 순위: Mortal 이 매긴 후보 순서', style: theme.textTheme.bodyMedium),
         Text('결정 ${g.moves.length}번 가운데 ${g.countedTotal}번을 셌습니다(남의 버림에 대한 넘김 · 울기 포함).',
             key: const ValueKey('paifu-summary-mortal-count'), style: muted),
         Text(mortalRuleText(g.response.gradeRule), key: const ValueKey('paifu-summary-mortal-rule'), style: muted),

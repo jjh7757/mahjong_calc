@@ -119,9 +119,9 @@ void main() {
             texts++;
             expect(banned.hasMatch(s), isFalse, reason: '${r.name} ${t.turn}순: $s');
           }
-          // 두 줄은 모두 확률로 끝난다(" · 72%" · " · 1% 미만").
-          for (final l in b.lines) {
-            expect(RegExp(r' · (\d+%|1% 미만)$').hasMatch(l), isTrue, reason: '${r.name} ${t.turn}순: $l');
+          // 20절: 확률 없이 순위만 — 제목 · 구석 · 두 줄 · 문장 · 후보 줄 어디에도 % 가 없다.
+          for (final s in all) {
+            expect(s, isNot(contains('%')), reason: '${r.name} ${t.turn}순: $s');
           }
           if (b.lines.isNotEmpty) withProb++;
           // 문장에는 확률 꼬리 없음 · 구석은 "N위"(출처 표시가 이미 "Mortal") — 고정 높이 말풍선에서 안 잘리게(12-01 웹 확인).
@@ -197,45 +197,36 @@ void main() {
     });
   });
 
-  group('확률 · 순위 꼴(12절 1)', () {
+  group('순위 꼴(12절 1 → 20절: 확률 없음)', () {
     late List<TurnReview> h3;
     setUpAll(() {
       final r = recs.firstWhere((r) => r.name == 'h3_144748');
       h3 = attachMortal(engine[r.name]!, game(r)).turns;
     });
 
-    test('확률 글: 반올림 정수 %, 1% 미만', () {
-      expect(mortalPctText(0.6227), '62%');
-      expect(mortalPctText(1.0), '100%');
-      expect(mortalPctText(0.0), '1% 미만');
-      expect(mortalPctText(0.0099), '1% 미만');
-      expect(mortalPctText(0.01), '1%');
-      expect(mortalPctText(0.025), '3%');
-    });
-
     test('보통(h3_144748 결정 10: 실제 7통 · 최선 3만 · 큰 실수 · 2위)', () {
       final t = h3.firstWhere((t) => t.mortal!.headline.decision.n == 10);
       expect(mortalTurnTitle(t), '7통 버림 · 큰 실수');
-      expect(mortalTurnLines(t), ['내 수 7통 버림 · 1% 미만', 'Mortal 3만 버림 · 100%']);
+      expect(mortalTurnLines(t), ['내 수 7통 버림', 'Mortal 3만 버림']);
       expect(mortalTurnCorner(t), '2위');
       // 확률은 두 줄에만(문장에 붙이면 고정 높이 말풍선에서 잘림 — 12-01 웹 확인).
       expect(mortalTurnSentence(t), 'Mortal 은 3만을 골랐습니다. 차이가 아주 큽니다.');
       expect(
         mortalTopLine(t.mortal!.headline.decision),
-        '1 3만 100% · 2 7통(실제) 1% 미만 · 3 6통 1% 미만 · 4 5만 1% 미만 · 5 3통 1% 미만',
+        '1 3만 · 2 7통(실제) · 3 6통 · 4 5만 · 5 3통',
       );
     });
 
-    test('최선(결정 7: 8만 62%) — 첫 줄만 · 구석 없음 · 확률 꼬리 없는 문장', () {
+    test('최선(결정 7: 8만) — 첫 줄만 · 구석 없음 · 확률 없음(20절)', () {
       final t = h3.firstWhere((t) => t.mortal!.headline.decision.n == 7);
       expect(mortalTurnTitle(t), '8만 버림 · 최선입니다');
-      expect(mortalTurnLines(t), ['내 수 8만 버림 · 62%']);
+      expect(mortalTurnLines(t), ['내 수 8만 버림']);
       expect(mortalTurnCorner(t), isNull);
       expect(mortalTurnSentence(t), 'Mortal 도 이 수를 골랐습니다.');
-      expect(mortalTopLine(t.mortal!.headline.decision), startsWith('1 8만(실제) 62% · 2 7통 38% · 3 4삭 1% 미만'));
+      expect(mortalTopLine(t.mortal!.headline.decision), startsWith('1 8만(실제) · 2 7통 · 3 4삭'));
     });
 
-    test('내 수가 후보(top 5) 밖이면 p_actual · 순위를 씀', () {
+    test('내 수가 후보(top 5) 밖이면 끝에 그 순위만', () {
       const d = MortalDecision(
         n: 1,
         trigger: 'tsumo:0:1m',
@@ -253,9 +244,7 @@ void main() {
         grade: MortalGrade.blunder,
         rank: 7,
       );
-      expect(mortalProbOf(d, 'N'), 0.004);
-      expect(mortalProbOf(d, '9m'), isNull);
-      expect(mortalTopLine(d), '1 3만 70% · 2 4만 20% · 3 5만 5% · 4 6만 3% · 5 7만 2% · 7 북(실제) 1% 미만');
+      expect(mortalTopLine(d), '1 3만 · 2 4만 · 3 5만 · 4 6만 · 5 7만 · 7 북(실제)');
       final base = h3.firstWhere((t) => t.mortal!.headline.decision.n == 10);
       final t = base.withMortal(MortalTurn([
         MortalMove(
@@ -267,7 +256,7 @@ void main() {
           expected: 'N',
         ),
       ]));
-      expect(mortalTurnLines(t), ['내 수 북 버림 · 1% 미만', 'Mortal 3만 버림 · 70%']);
+      expect(mortalTurnLines(t), ['내 수 북 버림', 'Mortal 3만 버림']);
       expect(mortalTurnCorner(t), '7위');
       expect(mortalTurnSentence(t), 'Mortal 은 3만을 골랐습니다. 차이가 아주 큽니다.');
     });
@@ -288,10 +277,10 @@ void main() {
       final t = base.withMortal(MortalTurn([
         MortalMove(decision: d, kind: MortalMoveKind.turn, eventIndex: base.eventIndex, seat: 0, guessed: false, expected: '5p'),
       ]));
-      expect(mortalTurnLines(t), ['내 수 보통 5통 버림 · 19%', 'Mortal 적5통 버림 · 81%']);
+      expect(mortalTurnLines(t), ['내 수 보통 5통 버림', 'Mortal 적5통 버림']);
       expect(mortalTurnCorner(t), '2위');
       expect(mortalTurnSentence(t), 'Mortal 은 보통 5통 대신 적5통을 버렸습니다(같은 5, 적5 여부만 다름). 차이가 큽니다.');
-      expect(mortalTopLine(d), '1 적5통 81% · 2 5통(실제) 19%');
+      expect(mortalTopLine(d), '1 적5통 · 2 5통(실제)');
     });
 
     test('단계 문장: Mortal 을 쓰는 판은 남의 리치 "수비 판단은 평가하지 않습니다" · 끝 "이 판 패효율 N" 을 뺌, 배패 · 내 리치는 같음', () {
@@ -310,20 +299,20 @@ void main() {
       }
     });
 
-    test('남의 버림 결정 두 줄에 고를 확률(h3_150528 결정 7: 넘김 5% ↔ Mortal 퐁 95%), 규칙 위반은 꼬리 없음', () {
+    test('남의 버림 결정 두 줄(h3_150528 결정 7: 넘김 ↔ Mortal 퐁), 확률 없음(20절)', () {
       MortalMove move(String name, int n) =>
           game(recs.firstWhere((r) => r.name == name)).moves.firstWhere((m) => m.decision.n == n);
       final m = move('h3_150528', 7);
       expect(m.kind, MortalMoveKind.call);
-      expect(mortalCallLines(m), ['내 수 넘김 · 5%', 'Mortal 퐁 · 95%']);
+      expect(mortalCallLines(m), ['내 수 넘김', 'Mortal 퐁']);
       expect(mortalCallTitle(m, who: '남 A', tile: '3통'), '남 A · 3통 버림 → 넘김 · 부정확');
       expect(mortalCallSentence(m), '울어야 했는데 넘겼습니다 — Mortal 은 퐁을 골랐습니다.');
       final rv = move('h3_151410', 12);
       expect(rv.grade, MortalGrade.ruleViolation);
-      expect(mortalCallLines(rv), ['내 수 화료', 'Mortal 넘김 · 100%']);
+      expect(mortalCallLines(rv), ['내 수 화료', 'Mortal 넘김']);
     });
 
-    test('규칙 위반(p_actual 없음)은 확률 꼬리 없이', () {
+    test('규칙 위반(p_actual 없음)도 순위만', () {
       const d = MortalDecision(
         n: 1,
         trigger: 'tsumo:0:1m',
@@ -334,7 +323,7 @@ void main() {
         pActual: null,
         grade: MortalGrade.ruleViolation,
       );
-      expect(mortalTopLine(d), '1 3만 90%');
+      expect(mortalTopLine(d), '1 3만');
     });
   });
 }

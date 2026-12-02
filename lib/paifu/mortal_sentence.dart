@@ -36,24 +36,6 @@ String mortalActionText(String a) {
 /// 버림 행동이면 "3만 버림", 아니면 [mortalActionText].
 String mortalMoveText(String a) => paifuTileOfMjai(a) != null ? '${mortalActionText(a)} 버림' : mortalActionText(a);
 
-/// 확률 글(12절 1): 1% 미만은 "1% 미만", 그 밖은 반올림 정수 "72%".
-String mortalPctText(double p) => p < 0.01 ? '1% 미만' : '${(p * 100).round()}%';
-
-/// 결정 [d] 에서 행동 [a] 를 Mortal 이 고를 확률: 후보(top 5)에 있으면 그 p, 없고 실제 수면 `p_actual`. 모르면 null
-/// (실제 수가 규칙 밖이면 서버가 p 를 주지 않음).
-double? mortalProbOf(MortalDecision d, String a) {
-  for (final o in d.top) {
-    if (o.action == a) return o.p;
-  }
-  return a == d.actual ? d.pActual : null;
-}
-
-/// 행동 [a] 의 확률 꼬리(" · 72%"). 모르면 빈 글.
-String _pTail(MortalDecision d, String a) {
-  final p = mortalProbOf(d, a);
-  return p == null ? '' : ' · ${mortalPctText(p)}';
-}
-
 /// 차례의 행동 글: 리치 선언 결정의 실제 수는 "리치(5만 버림)".
 String _turnAction(TurnReview t, String a) {
   if (a == 'Riichi') return '리치(${tileText(t.discard)} 버림)';
@@ -74,16 +56,16 @@ String mortalTurnTitle(TurnReview t) {
   };
 }
 
-/// 두 줄 비교: "내 수 4만 버림 · 3%" / "Mortal 3만 버림 · 72%"(Mortal 이 그 수를 고를 확률). 최선이면 첫 줄만(확률 붙임),
-/// 짐작 손패 · 리치 중은 빈 목록. 내 수가 후보(top 5) 밖이면 `p_actual`.
+/// 두 줄 비교: "내 수 4만 버림" / "Mortal 3만 버림"(20절 — 확률 없이, 순위는 말풍선 구석). 최선이면 첫 줄만,
+/// 짐작 손패 · 리치 중은 빈 목록.
 List<String> mortalTurnLines(TurnReview t) {
   final m = t.mortal!;
   if (m.guessed || m.grade == MortalGrade.forced) return const [];
   final d = m.headline.decision;
   final (mine, best) = mortalChoiceTexts(t);
-  final first = '내 수 $mine${_pTail(d, d.actual)}';
+  final first = '내 수 $mine';
   if (d.best == d.actual) return [first];
-  return [first, '$mortalSourceLabel $best${_pTail(d, d.best)}'];
+  return [first, '$mortalSourceLabel $best'];
 }
 
 /// 대표 결정의 (내 선택, AI 선택) 글: "4만 버림" · "리치(4만 버림)" · "리치" · "3만 버림(리치 안 함)" · "보통 5통 버림" / "적5통 버림".
@@ -226,12 +208,12 @@ String mortalCallTitle(MortalMove m, {required String who, required String tile}
   };
 }
 
-/// 두 줄: "내 수 넘김 · 5%" / "Mortal 퐁 · 95%"(차례 글과 같은 고를 확률 꼬리 — 규칙 위반처럼 확률을 모르면 없음).
+/// 두 줄: "내 수 넘김" / "Mortal 퐁"(20절 — 확률 없이).
 List<String> mortalCallLines(MortalMove m) {
   final d = m.decision;
   return [
-    '내 수 ${mortalActionText(d.actual)}${_pTail(d, d.actual)}',
-    if (d.best != d.actual) '$mortalSourceLabel ${mortalActionText(d.best)}${_pTail(d, d.best)}',
+    '내 수 ${mortalActionText(d.actual)}',
+    if (d.best != d.actual) '$mortalSourceLabel ${mortalActionText(d.best)}',
   ];
 }
 
@@ -254,16 +236,15 @@ String mortalCallSentence(MortalMove m) {
   return '$s$tail';
 }
 
-/// Mortal 후보 순위 한 줄(고를 확률 붙임): "1 3만 72% · 2 4만(실제) 3% · 3 리치 1% 미만". 실제 수가 후보(top 5) 밖이면
-/// 끝에 그 순위 · 확률("7 북(실제) 1% 미만")을 붙인다(순위 · 확률을 알 때만).
+/// Mortal 후보 순위 한 줄(20절 — 순위만): "1 3만 · 2 4만(실제) · 3 리치". 실제 수가 후보(top 5) 밖이면 끝에 그 순위
+/// ("7 북(실제)")를 붙인다(순위를 알 때만).
 String mortalTopLine(MortalDecision d) {
   final parts = [
-    for (final (i, o) in d.top.indexed)
-      '${i + 1} ${mortalActionText(o.action)}${o.action == d.actual ? '(실제)' : ''} ${mortalPctText(o.p)}',
+    for (final (i, o) in d.top.indexed) '${i + 1} ${mortalActionText(o.action)}${o.action == d.actual ? '(실제)' : ''}',
   ];
-  final r = d.rank, pa = d.pActual;
-  if (!d.top.any((o) => o.action == d.actual) && r != null && pa != null) {
-    parts.add('$r ${mortalActionText(d.actual)}(실제) ${mortalPctText(pa)}');
+  final r = d.rank;
+  if (!d.top.any((o) => o.action == d.actual) && r != null) {
+    parts.add('$r ${mortalActionText(d.actual)}(실제)');
   }
   return parts.join(' · ');
 }
