@@ -1833,7 +1833,7 @@ class _PaifuScreenState extends State<PaifuScreen> {
             ),
           const SizedBox(height: 4),
           Text(
-            '어두운 패 = 쯔모기리 · 누운 패 = 리치 선언 · 테두리 = 방금 버린 패',
+            '누운 패 = 리치 선언 · 테두리 = 방금 버린 패',
             style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
           if (_p.note.isNotEmpty)
@@ -2471,13 +2471,8 @@ class PaifuTableView extends StatelessWidget {
   }
 
   Widget _riverTile(PaifuRiverTile r, double w, bool last, {ReviewGrade? badge}) {
+    // 24절: 쯔모기리는 강에 표시하지 않는다(걸음 기록 글 · 자료에는 남음).
     Widget t = TileView(r.tile.tile, red: r.tile.red, width: w, highlighted: last);
-    if (r.tsumogiri == true) {
-      t = Container(
-        foregroundDecoration: BoxDecoration(color: const Color(0x52000000), borderRadius: BorderRadius.circular(w * 0.14)),
-        child: t,
-      );
-    }
     if (last) t = _glow(t, w);
     if (badge != null) {
       t = Stack(
