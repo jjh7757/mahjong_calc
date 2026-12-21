@@ -9,7 +9,7 @@
 - 서버 worktree `C:\Users\jjh7757\dev\mahjong-recognizer-mlops`(브랜치 `feat/mlops`, origin/master a9ad648 에서, **커밋 · push 전**) — `models/registry.json` · `scripts/models.py`(verify/fetch/push) · `eval/gate.py` · `eval/scoring.py` · `eval/baseline.json` · `tests/test_gate.py` · `docs/mlops.md` · deploy.yml(PR 트리거 · eval 잡 · 모델 받기) · mortal-bench.yml(모델 받기) · ONNX 13개 `git rm --cached`.
 - 앱 저장소: `experiments/mlops/freeze_evalset.py` · `mlflow_backfill.py` · `evalset_v1/manifest.json`(커밋 대상), MLflow sqlite `experiments/mlops/mlflow.db`(ignore).
 - AWS(12-21 만듦): 버킷 `mahjong-mlops-403187831140`(비공개 · 버전 관리) — `models/` 13개 · `evalsets/v1/` 41개 올림. 역할 `mahjong-mlops-ci`(mahjong-recognizer OIDC 만, models/ · evalsets/ 읽기만, 시뮬레이터로 확인).
-- 측정은 metrics 표 18. 남은 것: 커밋 → 브랜치 push → PR 에서 OIDC · eval 잡이 실제로 도는지 확인(사용자 승인 뒤) → master 병합(= 운영 배포).
+- 측정은 metrics 표 18. **12-21 끝:** 서버 PR #1(267f227) CI test · eval 통과 → 사용자 "병합해" → master d159260 운영 배포 · 확인 측정 localroles 46/46. 앱 커밋 fc2433a · 6b1a08b 와 이 기록(push 안 함). 다음 후보(사용자 결정): 4 운영 감시 · 5 재학습 자동화 — 실사용 데이터가 없어 보류 제안.
 
 **★★★ 2026-11-27 저녁 — 포트폴리오 슬라이드 다듬기(프로젝트는 끝났고, 지금 하는 일은 슬라이드뿐). 새 세션이 "포트폴리오 이어서" 를 받으면 이 문단부터.**
 
