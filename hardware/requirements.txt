@@ -1,0 +1,4 @@
+# Python 3.13 에서 확인(2026-12-21)
+build123d==0.15.0
+numpy>=2.0
+matplotlib>=3.9

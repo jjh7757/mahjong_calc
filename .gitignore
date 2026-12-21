@@ -86,3 +86,5 @@ app.*.map.json
 
 # 마블리에서 읽어 온 멤버 · 대국 기록(실명, 커밋하지 않음)
 /experiments/mavely/results/
+hardware/.venv/
+hardware/out/
