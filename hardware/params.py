@@ -51,11 +51,13 @@ EDGE_COMPUTERS = ("jetson", "minipc")
 # ---------------------------------------------------------------- 기준 탁자(사서 쓸 전탁)
 @dataclass
 class TableRef:
-    model: str = p("AMOS JP2", CHOICE, "기계 상자를 가져다 쓸 후보 전탁", "AMOS JP2 제품 사양 / 대안 MJ-REVO Pro")
-    outer_w: float = p(830.0, PUBLIC, "원래 탁자 바깥 가로 = 세로(정사각)", "AMOS JP2 사양 830×830×760")
-    height: float = p(760.0, PUBLIC, "원래 탁자 높이(테두리 윗면까지로 봄)", "AMOS JP2 사양")
-    mass: float = p(42.0, PUBLIC, "원래 탁자 전체 질량", "AMOS JP2 사양")
-    power_w: float = p(180.0, PUBLIC, "원래 탁자 소비전력(AC100V)", "AMOS JP2 사양")
+    model: str = p("Aotomo 리치 28mm", CHOICE, "기계부를 사 올 탁(12-21 사용자 결정, 기본형 기계부 단품 · 杭州兆丰娱乐用品厂) — 높이 비교 · 부품표에 씀", "reports/기계부 단품 문의서.md / 옛 기준 AMOS JP2 830×830×760")
+    outer_w: float = p(800.0, PUBLIC, "같은 회사 완성품 탁 바깥 가로 = 세로(참고용 — 계산에 안 씀)", "npmahjong 사용기 80×80×76cm, 판매처마다 95×95 표기도 있음 — 기계부 81.4 보다 작아 표기가 의심스러움")
+    height: float = p(760.0, PUBLIC, "보통 완성품 탁 높이(테두리 윗면까지로 봄) — 우리 윗면 높이와 견줌", "Aotomo 완성품 76cm(npmahjong) · AMOS JP2 76cm 같음")
+    mass: float = p(75.0, PUBLIC, "같은 회사 완성품 탁 전체 질량(참고용)", "npmahjong 사용기")
+    power_w: float = p(180.0, PUBLIC, "기계부 소비전력", "공급사 답(Aotomo, 12-21 Alibaba): 220V/60Hz 정격 180W")
+    supply_v: float = p(220.0, PUBLIC, "기계부 전원 전압(AC)", "공급사 답(Aotomo, 12-21 Alibaba): 220V 60Hz 가능")
+    mech_price_usd: float = p(299.0, PUBLIC, "기계부 견본 1세트 값(달러, 공장 인도 EXW — 운송 · 관세 별도)", "공급사 답(Aotomo, 12-21): 견본 299, 125대 이상 244")
     alt_outer_w: float = p(890.0, PUBLIC, "대안 MJ-REVO Pro 바깥 가로(참고용, 계산에 안 씀)", "MJ-REVO Pro 사양 890×890×770")
     alt_height: float = p(770.0, PUBLIC, "대안 MJ-REVO Pro 높이(참고용)", "MJ-REVO Pro 사양")
 
@@ -63,15 +65,15 @@ class TableRef:
 # ---------------------------------------------------------------- 기계 상자(그대로 재사용)
 @dataclass
 class MechBox:
-    outer_w: float = p(700.0, MEASURE, "기계 상자 바깥 가로(X)", "짐작: 830 - 테두리 폭 65×2")
-    outer_d: float = p(700.0, MEASURE, "기계 상자 바깥 세로(Y)", "짐작")
-    height: float = p(280.0, MEASURE, "기계 상자 높이(밑면 ~ 펠트 윗면)", "짐작")
+    outer_w: float = p(814.0, PUBLIC, "기계 상자 바깥 가로(X)", "공급사 답(Aotomo 28mm 기본형 기계부, 12-21 Alibaba): 81.4×81.4×30cm — 설치 구멍 도면은 주문 뒤")
+    outer_d: float = p(814.0, PUBLIC, "기계 상자 바깥 세로(Y)", "공급사 답(Aotomo 28mm 기본형 기계부, 12-21 Alibaba)")
+    height: float = p(300.0, PUBLIC, "기계 상자 높이(밑면 ~ 펠트 윗면)", "공급사 답(Aotomo 28mm 기본형 기계부, 12-21 Alibaba): 기계부 전체 높이 30cm(펠트 윗면까지인지 확인 필요)")
     corner_r: float = p(10.0, MEASURE, "기계 상자 바깥 모서리 반지름(지금 모델엔 반영 안 함 — 직각 상자)", "짐작")
     felt_z: float = p(735.0, MEASURE, "바닥 ~ 펠트 윗면 높이(우리 받침대 높이를 이 값에 맞춤)", "짐작: 760 - 원래 테두리 턱 25")
     lift_len: float = p(380.0, MEASURE, "패산 올림판 구멍 길이(패산 방향)", "짐작: 17더미 357 + 여유")
     lift_w: float = p(40.0, MEASURE, "패산 올림판 구멍 폭", "짐작: 패 높이 28 + 여유")
     lift_depth: float = p(200.0, MEASURE, "올림판 구동부가 펠트 아래로 차지하는 깊이", "짐작")
-    wall_center_dist: float = p(184.0, MEASURE, "탁자 중심 ~ 패산 중심선 거리(올림판 구멍 중심)", "12-21 유튜브 AMOS 탁 사진 원근 추정: 벽 ~ 올림판 가장자리 약 137mm → 335 - 137 - 14 — 실측으로 고칠 것")
+    wall_center_dist: float = p(224.0, MEASURE, "탁자 중심 ~ 패산 중심선 거리(올림판 구멍 중심)", "12-21 유튜브 AMOS 탁 사진 원근 추정: 벽 ~ 올림판 가장자리 약 137mm → 375 - 137 - 14 — Aotomo 올림판 위치는 공급사 답에 없음, 도면 받고 고칠 것")
     console_r: float = p(80.0, MEASURE, "가운데 조작부(주사위 · 버튼) 원기둥 반지름", "짐작")
     console_h: float = p(20.0, MEASURE, "가운데 조작부가 펠트 위로 솟은 높이", "짐작")
     turntable_r: float = p(270.0, MEASURE, "안쪽 회전판(섞는 부분) 부피 반지름", "짐작")
@@ -86,11 +88,11 @@ class MechBox:
 class Tiles:
     h: float = p(28.0, PUBLIC, "28mm 리치 마작패 높이", "28 사이즈 패 규격")
     w: float = p(21.0, PUBLIC, "패 폭", "28 사이즈 패 규격")
-    t: float = p(16.5, PUBLIC, "패 두께", "28 사이즈 패 규격")
+    t: float = p(16.2, PUBLIC, "패 두께", "공급사 답(Aotomo 28mm 기본형 기계부, 12-21 Alibaba): 28×21×16.2mm(AMOS 는 16.5)")
     hand_count: int = p(14, PUBLIC, "세운 손패 장수(13 + 뽑은 패 1)", "리치 마작 규칙")
     tile_gap: float = p(0.5, ESTIMATE, "손패 사이 틈", "짐작")
     drawn_gap: float = p(10.0, ESTIMATE, "뽑은 패를 떼어 두는 틈", "사용자 설명(약 10mm)")
-    hand_row_center_dist: float = p(232.8, MEASURE, "탁자 중심 ~ 세운 손패 중심선 거리", "12-21 유튜브 AMOS 탁 사진 원근 추정: 안쪽 벽 ~ 손패 앞면 약 94mm(범위 80~110) → 335.05 - 94 - 8.25 — 실측으로 고칠 것")
+    hand_row_center_dist: float = p(272.9, MEASURE, "탁자 중심 ~ 세운 손패 중심선 거리", "12-21 유튜브 AMOS 탁 사진 원근 추정: 안쪽 벽 ~ 손패 앞면 약 94mm(범위 80~110) → 375 - 94 - 8.1(벽 375 는 Aotomo 천판 750 기준) — 실측으로 고칠 것")
     wall_stacks: int = p(17, PUBLIC, "한 변 패산 더미 수(2단)", "리치 마작 136장")
     wall_layers: int = p(2, PUBLIC, "패산 단 수", "리치 마작")
 
@@ -108,10 +110,10 @@ class Tiles:
 @dataclass
 class Rim:
     style: str = p("shell", CHOICE, "shell = 개념도처럼 기계 상자를 통째로 감싸는 껍데기(윗띠 · 비스듬한 면 · 치마 · 모서리 큰 깎은 면), box_rim = 옛 뼈대(상자 위 테두리 + 짧은 치마, 상자가 보임)", "개념도(12-21 사용자 그림)")
-    outer_w: float = p(900.0, ESTIMATE, "바깥 가로 = 세로(껍데기 가장 넓은 곳). legacy 프리셋은 830", "개념도 비율 짐작 ~900, 대안 MJ-REVO Pro 890")
+    outer_w: float = p(950.0, ESTIMATE, "바깥 가로 = 세로(껍데기 가장 넓은 곳). legacy 프리셋은 830", "12-21 사용자 결정 V5(legroom.py): 8인치 화면 · 화면 면 최소일 때 화면 면 위끝이 윗띠와 안 부딪히는 가장 작은 값(10.1인치 개념도 원안은 980)")
     corner_r: float = p(20.0, ESTIMATE, "box_rim 바깥 모서리 반지름(shell 은 깎은 면이라 안 씀)", "짐작")
     h_above_felt: float = p(45.0, ESTIMATE, "테두리 윗면(안쪽 낮은 벽)이 펠트보다 높은 정도 — 카메라 보드 38mm 를 벽 안에 세워 넣으려고 잡음. legacy 는 50", "설계값")
-    lip_overhang: float = p(15.0, MEASURE, "테두리 안쪽 턱이 기계 상자 윗면 가장자리를 덮는 폭(펠트 밖 테두리 자리)", "짐작")
+    lip_overhang: float = p(32.0, MEASURE, "테두리 안쪽 턱이 기계 상자 윗면 가장자리를 덮는 폭(펠트 밖 테두리 자리)", "공급사 답(Aotomo 28mm 기본형 기계부, 12-21 Alibaba): 천판 75×75cm → (814 - 750)/2 = 32, 천판이 곧 펠트 면인지 확인 필요")
     box_clearance: float = p(3.0, ESTIMATE, "치마(아래로 내린 부분) 안쪽 벽과 기계 상자 옆면 틈", "설계값")
     skirt_depth: float = p(80.0, MEASURE, "치마가 펠트 아래로 내려가는 깊이(상자 체결점 높이에 맞출 것)", "짐작")
     skirt_t_in: float = p(6.0, ESTIMATE, "치마 안쪽 벽 두께(상자 체결 볼트가 지나감)", "설계값")
@@ -141,19 +143,21 @@ class Shell:
     top_band_w: float = p(50.0, ESTIMATE, "평평한 윗띠 폭(안쪽 벽 ~ 윗띠 바깥 끝)", "개념도 비율 짐작")
     edge_bevel_w: float = p(13.0, ESTIMATE, "윗띠 바깥 작은 깎음 가로", "설계값")
     edge_bevel_h: float = p(10.0, ESTIMATE, "윗띠 바깥 작은 깎음 세로", "설계값")
-    face_top_drop: float = p(20.0, ESTIMATE, "윗면 ~ 화면 면 위끝 높이 차", "설계값")
-    face_h: float = p(185.0, ESTIMATE, "화면이 박히는 비스듬한 면 높이(세로)", "10인치 화면 + 틀이 들어가게 잡음")
+    face_top_drop: float = p(12.0, ESTIMATE, "윗면 ~ 화면 면 위끝 높이 차(윗띠 깎음 높이 10 보다 커야 함)", "12-21 V5: 화면 면을 위로 붙임(원안 20)")
+    face_h: float = p(136.0, ESTIMATE, "화면이 박히는 비스듬한 면 높이(세로)", "12-21 V5: 8인치 화면 + 틀이 겨우 들어가는 높이 — 화면 면 아래끝을 허벅지(600)보다 위(632)로(원안 10.1인치 185)")
     face_tilt: float = p(15.0, ESTIMATE, "화면 면 기울기(수직에서, 위가 안쪽으로 눕는 각)", "개념도 짐작")
-    skirt_h: float = p(85.0, ESTIMATE, "화면 면 아래 곧은 치마 높이", "개념도 비율 짐작")
-    bottom_step_in: float = p(50.0, ESTIMATE, "밑 깎음이 안으로 들어가는 폭(바닥판 가장자리)", "개념도 짐작")
+    skirt_h: float = p(15.0, ESTIMATE, "화면 면 아래끝(D) ~ 치마 아래끝(E) 높이 — V5 는 짧은 비탈로 바로 안으로 꺾임", "12-21 V5(원안 곧은 치마 85)")
+    bottom_step_in: float = p(0.0, ESTIMATE, "밑 깎음이 안으로 들어가는 폭(바닥판 가장자리, 치마 아래끝 E 반폭에서)", "12-21 V5: 0(이미 기계부에 붙음), 원안 50")
+    skirt_in: float = p(57.0, ESTIMATE, "치마 아래끝(E)을 바깥 반폭에서 안으로 들이는 폭 — 0 = 개념도 원안(치마가 바깥선까지), 크게 하면 화면 면 아래끝(D) 밑을 기계 상자 쪽으로 깎아 넣어 무릎이 들어감", "12-21 사용자 결정 V5(legroom.py): E 반폭 418 = 기계부 407 + 틈 3 + 벽 4 + 4")
+    c_skirt: float = p(6.0, ESTIMATE, "치마 아래끝(E) 모서리 깎은 크기 — 음수면 c_max 를 씀. skirt_in 을 크게 하면 기계 상자 모서리를 피하려고 작게", "12-21 V5: 기계부 모서리를 피하는 가장 큰 값")
     floor_gap: float = p(8.0, ESTIMATE, "기계 상자 밑면 ~ 껍데기 바닥판 윗면 틈", "설계값")
     wall_t: float = p(4.0, ESTIMATE, "껍데기 벽 두께(FRP · ABS 짐작)", "설계값")
     inner_wall_t: float = p(6.0, ESTIMATE, "펠트 쪽 안쪽 벽 두께(카메라 창이 뚫림)", "설계값")
     c_top: float = p(40.0, ESTIMATE, "윗띠 바깥 끝 모서리 깎은 크기(평면 45° 깎음의 다리 길이)", "개념도 짐작")
     c_bevel: float = p(55.0, ESTIMATE, "작은 깎음 아래 끝 모서리 깎은 크기", "개념도 짐작")
-    c_face_top: float = p(75.0, ESTIMATE, "화면 면 위끝 모서리 깎은 크기", "개념도 짐작")
+    c_face_top: float = p(40.0, ESTIMATE, "화면 면 위끝 모서리 깎은 크기", "12-21: 기계부 81.4cm 모서리를 피하려고 75 → 40")
     c_max: float = p(115.0, ESTIMATE, "가장 넓은 곳(화면 면 아래끝 · 치마) 모서리 깎은 크기", "개념도 짐작")
-    c_bottom: float = p(90.0, ESTIMATE, "바닥판 가장자리 모서리 깎은 크기", "개념도 짐작")
+    c_bottom: float = p(6.0, ESTIMATE, "바닥판 가장자리 모서리 깎은 크기", "12-21 V5: E 와 같게(원안 90 → Aotomo 40 → 6)")
     floor_hole_clear: float = p(5.0, ESTIMATE, "바닥판 가운데 구멍과 받침대 윗판 사이 틈(사방)", "설계값")
     pad_len: float = p(60.0, ESTIMATE, "모서리 윗띠 장식 판 길이(개념도의 작은 네모 판, 꾸밈)", "개념도")
     pad_w: float = p(14.0, ESTIMATE, "장식 판 폭", "개념도")
@@ -214,7 +218,7 @@ class Camera:
 @dataclass
 class Display:
     option: str = p("side_flush", CHOICE, "side_flush = 껍데기의 비스듬한 면에 매립(개념도), corner_top_tilt = 모서리 테두리 위 낮게 기울임, corner_arm = 모서리 기둥 위, side_face_tilt = 자기 변 오른쪽 끝 바깥 면에 덧댐(box_rim 만)", "개념도 / 설계 선택")
-    size_inch: float = p(10.1, CHOICE, "화면 대각(인치) — 원래 LCD 보다 커야 함, 7인치 이상. 개념도는 변 길이 약 1/3 의 가로 화면 → 10.1, legacy 는 7", "사용자 요구 · 개념도")
+    size_inch: float = p(8.0, CHOICE, "화면 대각(인치) — 원래 LCD 보다 커야 함, 7인치 이상. 개념도 원안 10.1, legacy 는 7", "12-21 사용자 결정 V5: 무릎이 탁자 밑으로 들어가게 8인치(legroom.py)")
     aspect_w: float = p(16.0, ESTIMATE, "화면비 가로", "흔한 10.1인치 터치 화면 16:10")
     aspect_h: float = p(10.0, ESTIMATE, "화면비 세로(legacy 는 9)", "흔한 10.1인치 터치 화면 16:10")
     flush_offset: float = p(0.0, CHOICE, "side_flush 화면 중심을 변 가운데에서 플레이어 오른쪽으로 옮긴 거리(네 자리 같은 회전 방향)", "설계 선택(12-21 사용자: 변 가운데, 개념도는 약 180 오른쪽)")
@@ -243,6 +247,7 @@ class Display:
     shoulder_side: float = p(180.0, ESTIMATE, "몸 중심 ~ 오른 어깨 옆 거리", "짐작")
     reach: float = p(600.0, ESTIMATE, "앉아서 편히 닿는 팔 길이(어깨에서)", "짐작")
     thigh_z: float = p(600.0, ESTIMATE, "앉은 허벅지 윗면 높이(바닥에서) — 다리가 탁자 밑으로 들어가는 폭을 볼 때 씀", "짐작: 의자 450 + 허벅지 150")
+    seat_z: float = p(450.0, ESTIMATE, "의자 앉는 면 높이(바닥에서) — 허벅지는 seat_z ~ thigh_z 를 차지한다고 봄", "짐작")
 
     def tilt(self, face_tilt_from_vertical: float = 15.0) -> float:
         if self.option == "side_flush":    # 껍데기 면을 따름: 수평에서 = 90 - 수직에서
@@ -270,8 +275,8 @@ class Electronics:
     jetson: tuple = p((100.0, 79.0, 21.0), PUBLIC, "Jetson Orin Nano 개발 키트 보드 가로·세로·높이(방열판 · 팬 높이는 따로)", "NVIDIA 개발 키트 보드 치수")
     jetson_cooler_h: float = p(30.0, MEASURE, "Jetson 방열판 · 팬이 더하는 높이", "짐작")
     minipc: tuple = p((130.0, 130.0, 50.0), ESTIMATE, "미니 PC 크기", "흔한 미니 PC 짐작")
-    poe_switch: tuple = p((160.0, 100.0, 30.0), ESTIMATE, "5~8구 PoE 스위치", "흔한 제품 짐작")
-    smps: tuple = p((160.0, 98.0, 38.0), ESTIMATE, "12V SMPS", "흔한 제품 짐작")
+    poe_switch: tuple = p((286.0, 112.0, 25.4), PUBLIC, "PoE 스위치(PoE+ 16포트 · 120 W, 카메라 9대 + 여유)", "TP-Link TL-SG116P 사양 286×111.7×25.4 mm(12-21 부품 조사, 값은 확인 못 함)")
+    smps: tuple = p((159.0, 97.0, 30.0), PUBLIC, "12V SMPS 150 W", "Mean Well LRS-150-12 사양 159×97×30 mm(12-21 부품 조사)")
     fuse_switch: tuple = p((80.0, 50.0, 40.0), ESTIMATE, "퓨즈 · 전원 스위치 · 인렛 묶음", "짐작")
     gap: float = p(15.0, ESTIMATE, "부품 사이 · 벽과의 여유(바람길)", "설계값")
     wall_t: float = p(2.0, ESTIMATE, "전자 상자 벽 두께(판금)", "설계값")
@@ -312,7 +317,7 @@ class Base:
     ped_shelf_z: float = p(40.0, ESTIMATE, "전자 부품 선반 높이(바닥판 윗면에서)", "설계값")
     ped_shelf_t: float = p(3.0, ESTIMATE, "전자 부품 선반 두께", "설계값")
     steel_density: float = p(7.85, PUBLIC, "강 밀도 g/cm³", "일반 강")
-    mech_mass: float = p(32.0, MEASURE, "재사용할 기계 상자만의 질량(JP2 42kg 에서 원래 테두리 · 다리를 뺀 짐작)", "짐작 — 뜯고 잴 것")
+    mech_mass: float = p(45.0, PUBLIC, "기계 상자만의 질량", "공급사 답(Aotomo 28mm 기본형 기계부, 12-21 Alibaba): 45kg(포장 50kg)")
     elec_mass: float = p(4.0, ESTIMATE, "전자 부품 · 화면 · 카메라 · 선 질량 합", "짐작")
     top_plate_t: float = p(12.0, ESTIMATE, "윗판 두께(기계 상자 밑면과 볼트 체결)", "설계값")
     top_plate_inset: float = p(30.0, ESTIMATE, "윗판이 기계 상자 밑면보다 안쪽으로 들어간 폭", "설계값")
@@ -385,6 +390,8 @@ def make_params(preset: str = "concept") -> Params:
         prm.display.aspect_h = 9.0
         prm.base.type = "center_column"
         prm.overhead.enabled = False
+        prm.elec.poe_switch = (160.0, 100.0, 30.0)   # 첫 뼈대 때 짐작 크기(지금 기본은 TL-SG116P 실제 크기 — 가운데 기둥 전자 상자엔 안 들어감)
+        prm.elec.smps = (160.0, 98.0, 38.0)
     return prm
 
 

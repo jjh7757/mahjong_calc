@@ -7,7 +7,7 @@
 치수 숫자는 모두 params · 모델 형상에서 가져온다(손으로 친 숫자 없음). 치수 상태 표시:
   그냥 숫자        = 공개자료 · 설계 선택
   ≒숫자           = 추정(설계 초안값 · 짐작, DFM 에서 바뀔 수 있음)
-  네모 친 숫자      = 실측 필요(재사용 기계 상자 실측에 따라 바뀌는 값 포함)
+  네모 친 숫자      = 실측 필요(기계부 외형도 · 실물로 확인할 값과 그 값에 딸린 치수)
 상태는 그 치수를 정하는 params 꼬리표 중 가장 약한 것(실측 필요 > 추정 > 공개 · 선택)으로 정한다.
 
 DXF 는 도면 종이 좌표(mm, 축척을 적용한 뒤)로 쓴다 — 모형 1:1 이 아니다. 글꼴은 맑은 고딕(malgun.ttf) 스타일.
@@ -542,13 +542,13 @@ def _legend(sh: Sheet):
     h = 2.0
     rows = [("735", PUBLIC, "공개자료 · 설계 선택"),
             ("≒900", ESTIMATE, "추정 — 설계 초안값 · 짐작(DFM 에서 바뀔 수 있음)"),
-            ("735", MEASURE, "실측 필요 — 재사용 기계 상자를 재야 정해짐(그 값에 딸린 치수 포함)")]
+            ("735", MEASURE, "실측 필요 — 기계부 외형도 · 실물로 확인해야 정해짐(그 값에 딸린 치수 포함)")]
     for s, st, desc in rows:
         sh.text((x0 + 9, y), s, h, ha="center", va="center", color=ST_COL[st], box=(st == MEASURE))
         sh.text((x0 + 17, y), desc, h, va="center")
         y -= 5.2
     sh.line([(x0 + 3, y), (x0 + 15, y)], "MECH")
-    sh.text((x0 + 17, y), "보라 점선 = 재사용 기계 상자(자리 채움, 실측 필요)", h, va="center")
+    sh.text((x0 + 17, y), "보라 점선 = 기계부(Aotomo 28mm 기본형 단품, 자리 채움 — 바깥 치수는 공급사 답)", h, va="center")
     y -= 5.0
     sh.text((x0 + 3, y), "단면 해칭: 껍데기 = 오른쪽 위 빗금, 받침대 강판 = 왼쪽 위 빗금 — 공차 · 재질 · 표면처리는 DFM 에서 정함", 1.7,
             va="center", color="#333333")
@@ -608,9 +608,9 @@ def sheet1(prm: Params, B: dict, G: dict) -> Sheet:
          ["base.ped_plate_w"], prm)
     cw = G["col_w"]
     hdim(sh, VF, (-cw / 2, 360), (cw / 2, 360), 360, "받침대 기둥 바깥(가로 = 세로)", ["base.ped_column_w"], prm)
-    leader(sh, VF((m.outer_w / 2, 500)), (137, 104), "", lines=["재사용 기계 상자", "(실측 필요, 숨음)"],
+    leader(sh, VF((m.outer_w / 2, 500)), (137, 104), "", lines=["기계부(Aotomo 단품)", "(공급사 치수, 숨음)"],
            color=LAYERS["MECH"][0], h=1.9)
-    leader(sh, VF((110, G["disp_z"] - 40)), (137, 124), "", lines=["화면 10.1인치 매립", "(변 가운데, 네 변)"], h=1.9)
+    leader(sh, VF((110, G["disp_z"] - 40)), (137, 124), "", lines=[f"화면 {prm.display.size_inch:g}인치 매립", "(변 가운데, 네 변)"], h=1.9)
     sh.text((VF.x(0), 69), "정면도 (자리 0 쪽, 남에서 봄)", 3.0, ha="center", bold=True)
 
     # ---- 우측면도 높이 표시
@@ -621,15 +621,19 @@ def sheet1(prm: Params, B: dict, G: dict) -> Sheet:
           (fz, "펠트 윗면", ["mech.felt_z"]),
           (G["L"]["D"][0], "화면 면 아래끝 · 조각 나눔", ["mech.felt_z", "rim.h_above_felt", "shell.face_top_drop",
                                                  "shell.face_h"]),
-          (G["L"]["E"][0], "치마 아래끝", ["mech.felt_z", "rim.h_above_felt", "shell.face_top_drop", "shell.face_h",
+          (G["L"]["E"][0], "치마 끝", ["mech.felt_z", "rim.h_above_felt", "shell.face_top_drop", "shell.face_h",
                                        "shell.skirt_h"]),
           (zb, "받침대 윗면 = 기계 상자 밑면", ["mech.felt_z", "mech.height"])]
     keys = {top_z: "높이: 최고점(위 카메라 머리 윗면)", G["rim_top"]: "높이: 테두리 윗면", fz: "높이: 펠트 윗면",
             G["L"]["D"][0]: "높이: 화면 면 아래끝(조각 나눔)", G["L"]["E"][0]: "높이: 치마 아래끝",
             zb: "높이: 받침대 윗면 = 기계 상자 밑면"}
-    low = {fz, zb}
+    prev_y, prev_dx, prev_w = None, 0.0, 0.0
     for z, lab, src in lv:
-        level(sh, VR, z, ua, lab, keys[z], src, prm, below=z in low)
+        y = VR.y(z)
+        close = prev_y is not None and prev_y - y < 3.5 and prev_dx == 0.0
+        dx = prev_w + 4.0 if close else 0.0            # 가까우면 바로 위 표시 글 끝 너머로 비켜 씀
+        level(sh, VR, z, ua, lab, keys[z], src, prm, dx=dx)
+        prev_y, prev_dx, prev_w = y, dx, 6.0 + text_w(fmtv(z), 1.9) + text_w(lab, 1.9)
     sh.text((VR.x(0), 69), "우측면도 (자리 1 쪽, 동에서 봄)", 3.0, ha="center", bold=True)
 
     # ---- 등각 참고 그림
@@ -682,8 +686,8 @@ def sheet2(prm: Params, B: dict, G: dict) -> Sheet:
     tt0 = zb + m.turntable_bottom_above_box_bottom
     tt1 = fz - m.turntable_top_below_felt
     sh.rect(*VA((-m.turntable_r, tt0)), *VA((0, tt1)), "MECH", lw=0.2)
-    sh.text(VA((-m.outer_w / 2 + 12, zb + 30)), "재사용 기계 상자(실측 필요)", 2.2, color=LAYERS["MECH"][0], bold=True)
-    sh.text(VA((-m.outer_w / 2 + 12, zb + 5)), "회전판 · 올림판 자리(점선)는 짐작", 1.7, color=LAYERS["MECH"][0])
+    sh.text(VA((-m.outer_w / 2 + 12, zb + 30)), f"기계부(Aotomo 단품 — 바깥 {m.outer_w:.0f}×{m.outer_d:.0f}×{m.height:.0f} 공급사 답)", 2.2, color=LAYERS["MECH"][0], bold=True)
+    sh.text(VA((-m.outer_w / 2 + 12, zb + 5)), "회전판 · 올림판 자리(점선)는 짐작 — 외형도 받은 뒤 고침", 1.7, color=LAYERS["MECH"][0])
     # 중심선
     sh.line([VA((0, -30)), VA((0, 870))], "CENTER")
     sh.text(VA((4, 845)), "탁자 중심(대칭)", 1.8, color=LAYERS["CENTER"][0])
@@ -710,16 +714,16 @@ def sheet2(prm: Params, B: dict, G: dict) -> Sheet:
     tilt_v = G["face_tilt_from_vertical"]
     angle_mark(sh, D, 17.0, 90.0 - tilt_v, 90.0, "", pstat(prm, "shell.face_tilt"))
     st_t = pstat(prm, "shell.face_tilt")
-    sh.text((LX, D[1] + 17.5), f"화면 면 기울기 ≒{90 - tilt_v:.0f}°(수평 기준)", 1.9, color=ST_COL[st_t])
-    sh.text((LX, D[1] + 14.7), f"= 수직에서 ≒{tilt_v:.0f}° 눕힘 →", 1.9, color=ST_COL[st_t])
+    sh.text((LX, VA.y(737)), f"화면 면 기울기 ≒{90 - tilt_v:.0f}°(수평 기준)", 1.9, color=ST_COL[st_t])
+    sh.text((LX, VA.y(723)), f"= 수직에서 ≒{tilt_v:.0f}° 눕힘 →", 1.9, color=ST_COL[st_t])
     reg(sh, "화면 면 기울기(수평 기준)", f"{90 - tilt_v:.0f}°", st_t, ("shell.face_tilt",))
     # 지시선
-    leader(sh, VA((dc[1] + 2, dc[2] + 30)), (LX, VA.y(735)), "",
-           lines=["화면 10.1인치(16:10) 매립", f"바깥 ≒{G['disp_wh'][0]:.0f}×{G['disp_wh'][1]:.0f}, 틀 ≒{prm.display.flush_trim:.0f}"],
+    leader(sh, VA((dc[1] + 2, dc[2] + 30)), (LX, VA.y(772)), "",
+           lines=[f"화면 {prm.display.size_inch:g}인치(16:10) 매립", f"바깥 ≒{G['disp_wh'][0]:.0f}×{G['disp_wh'][1]:.0f}, 틀 ≒{prm.display.flush_trim:.0f}"],
            h=1.8)
     reg(sh, "화면 바깥 크기(가로 × 세로)", f"{G['disp_wh'][0]:.0f}×{G['disp_wh'][1]:.0f}", ESTIMATE,
         ("display.size_inch", "display.aspect_w", "display.bezel"))
-    leader(sh, VA((-oh + prm.shell.wall_t / 2, L["E"][0] + 40)), (LX, VA.y(L["E"][0] + 5)),
+    leader(sh, VA((-L["E"][1] + prm.shell.wall_t / 2, (L["E"][0] + L["F"][0]) / 2)), (LX, VA.y(L["E"][0] - 40)),
            f"껍데기 두께 ≒{prm.shell.wall_t:.0f}", h=1.8, status=ESTIMATE)
     reg(sh, "껍데기 벽 두께", fmtv(prm.shell.wall_t), ESTIMATE, ("shell.wall_t",))
     leader(sh, VA((-L["F"][1] + 30, L["F"][0] + 2)), (LX, VA.y(L["F"][0] - 25)), "",
@@ -740,7 +744,7 @@ def sheet2(prm: Params, B: dict, G: dict) -> Sheet:
     if wall0 is not None:
         wb = wall0.bounding_box()
         leader(sh, VA((wb.center().Y, wb.min.Z + 8)), (VA.x(-150), VA.y(712)), "패산 2단", h=1.8, dot=True)
-    leader(sh, VA((-inner - prm.shell.inner_wall_t / 2, fz + 25)), (LX, VA.y(800)),
+    leader(sh, VA((-inner - prm.shell.inner_wall_t / 2, fz + 25)), (LX, VA.y(805)),
            f"안쪽 벽 두께 ≒{prm.shell.inner_wall_t:.0f}", h=1.8, status=ESTIMATE)
     reg(sh, "안쪽 벽 두께", fmtv(prm.shell.inner_wall_t), ESTIMATE, ("shell.inner_wall_t",))
     # 높이 표시(중심선 오른쪽)
@@ -754,8 +758,14 @@ def sheet2(prm: Params, B: dict, G: dict) -> Sheet:
           (zb, "기계 상자 밑면 = 받침대 윗면", "높이: 받침대 윗면 = 기계 상자 밑면", ["mech.felt_z", "mech.height"], 0.0),
           (L["F"][0], "껍데기 바닥판 밑면", "높이: 껍데기 바닥판 밑면",
            ["mech.felt_z", "mech.height", "shell.floor_gap", "shell.wall_t"], 0.0)]
+    prev_y, prev_dx = None, 0.0
     for z, lab, key, src, dx in lv:
-        level(sh, VA, z, 1.0, lab, key, src, prm, dx=dx, below=(z == L["F"][0]))
+        y = VA.y(z)
+        below = z == L["F"][0]
+        if not below and prev_y is not None and prev_y - y < 3.5 and prev_dx == 0.0:
+            dx = 32.0          # 바로 위 표시와 너무 가까우면 글을 오른쪽으로 비켜 씀
+        level(sh, VA, z, 1.0, lab, key, src, prm, dx=dx, below=below)
+        prev_y, prev_dx = y, dx
     sh.text((VA.x(-300), 252), "단면 A-A  (x = 0, 자리 0 변 가운데 — 동쪽에서 봄)  1:5", 3.0, ha="center", bold=True)
     sh.text((VA.x(-300), 247), "자른 면만 그림(너머 보이는 선 생략) · 이 단면엔 손패 카메라 없음 → 상세 B · 아치 1장 · 받침대 4장 · 단면 위치 3장", 1.8,
             ha="center", color="#333333")
@@ -992,7 +1002,7 @@ def sheet3(prm: Params, B: dict, G: dict) -> Sheet:
         ("ovh", f"위 카메라 아치 — 모서리 {o.corner} 받침 Ø{o.base_d:.0f} → 관 Ø{o.tube_d:.0f} → 가운데 머리, 렌즈 펠트 위 ≒{o.cam_h_above_felt:.0f}"),
         ("cable", "선 길(개략) — 장치 뒤 원 안 X 표시에서 껍데기 속으로 내려감 → 바닥판 구멍(주황 네모, 펠트 아래) → 받침대 기둥 안"),
         ("hid", f"받침대 기둥 □{prm.base.ped_column_w:.0f}(아래, 숨은선)"),
-        ("mech", "올림판 · 가운데 조작부(재사용 기계 상자, 실측 필요)"),
+        ("mech", "올림판 · 가운데 조작부(기계부 — 자리는 짐작, 외형도 받은 뒤 고침)"),
         ("tile", "손패 14장 · 패산 17더미 2단(28 패)"),
     ]
     for kind, txt in items:
@@ -1145,7 +1155,7 @@ def sheet4(prm: Params, B: dict, G: dict) -> Sheet:
         ty -= 3.3
         side = {"엣지": "+X 면", "PoE": "-Y 면", "SMPS": "+Y 면", "퓨즈": "-X 면"}[next(kk for kk in lab if kk in n)]
         sh.text((170, ty), f"· {n} {w_:.0f}×{d_:.0f}×{h_:.0f} — {side} 점검 구멍 쪽", 1.7, va="top")
-    sh.text((170, ty - 3.3), "  (Jetson 보드 크기만 공개자료, 나머지 추정)", 1.6, va="top", color="#444444")
+    sh.text((170, ty - 3.3), "  (Jetson · PoE 스위치 TL-SG116P · SMPS LRS-150-12 는 공개 사양, 퓨즈 · 스위치는 추정)", 1.6, va="top", color="#444444")
     # 평면 치수
     vdim(sh, VP, (-fp, -fp), (-fp, fp), -b.ped_plate_w / 2 - 7 * S, "발 중심 간격(가로 = 세로)",
          ["base.ped_plate_w", "base.ped_foot_inset"], prm)
@@ -1182,7 +1192,7 @@ def sheet4(prm: Params, B: dict, G: dict) -> Sheet:
 
 def _block_diagram(sh, prm, x0, y0, x1, y1):
     sh.rect(x0, y0, x1, y1, "THIN", lw=0.3)
-    sh.text((x0 + 1.5, y1 - 1.0), "전원 · 신호 개략(안) — 연결 방식 대부분 미정", 2.2, va="top", bold=True)
+    sh.text((x0 + 1.5, y1 - 1.0), "전원 · 신호 개략(안) — 카메라 PoE", 2.2, va="top", bold=True)
     bw, bh = 30.0, 7.5
 
     def box(cx, cy, s1, s2=""):
@@ -1204,7 +1214,7 @@ def _block_diagram(sh, prm, x0, y0, x1, y1):
 
     cy1, cy2, cy3 = y1 - 12, y1 - 27, y1 - 42
     xa = x0 + 18
-    ac = box(xa, cy1, "AC 인렛", "전압 확인 필요")
+    ac = box(xa, cy1, "AC 인렛", f"AC {prm.table.supply_v:.0f}V 하나")
     fu = box(xa, cy2, "퓨즈 · 스위치")
     sm = box(xa, cy3, "12V SMPS")
     link(ac - (0, bh / 2), fu + (0, bh / 2))
@@ -1217,19 +1227,19 @@ def _block_diagram(sh, prm, x0, y0, x1, y1):
     link(ps - (0, bh / 2), jc + (0, bh / 2), "#1f4e9c", "LAN")
     xc = x0 + 104
     oc_ = box(xc, cy1, "위 카메라 1", "PoE(≒ IP 카메라)")
-    hc = box(xc, cy2, "손패 카메라 8", "USB(허브 · 방식 미정)")
+    hc = box(xc, cy2, "손패 카메라 8", "PoE(IP 보드, 샘플 시험 뒤)")
     dp = box(xc, cy3, "화면 4", "HDMI · USB 터치(미정)")
     link(ps + (bw / 2, 0), oc_ - (bw / 2, 0), "#1f4e9c", "PoE")
-    link(hc - (bw / 2, 0), jc + (bw / 2, 3), "#1f4e9c")
+    link(hc - (bw / 2, 0), ps + (bw / 2, -3), "#1f4e9c", "PoE")
     link(jc + (bw / 2, -1), dp - (bw / 2, 0), "#1f4e9c")
     xd = x0 + 145
-    mb = box(xd, cy2, "재사용 기계 상자", "원래 전원 · 배선(실측)")
-    sh.text((xd - bw / 2, cy3 - 1), f"원래 전탁: AC100V · {prm.table.power_w:.0f}W", 1.5, va="top", color="#444444")
-    sh.text((xd - bw / 2, cy3 - 4), "(공개자료) — 강압 여부 확인", 1.5, va="top", color="#444444")
+    mb = box(xd, cy2, "기계부(Aotomo)", "전원 · 신호 단자(외형도 뒤)")
+    sh.text((xd - bw / 2, cy3 - 1), f"기계부: AC{prm.table.supply_v:.0f}V · {prm.table.power_w:.0f}W", 1.5, va="top", color="#444444")
+    sh.text((xd - bw / 2, cy3 - 4), "(공급사 답) — 강압 없이 바로", 1.5, va="top", color="#444444")
     ry = y1 - 6.2                       # 첫 줄 상자 위로 돌아가는 전원선
     sh.line([ac + (0, bh / 2), (ac[0], ry), (mb[0], ry), mb + (0, bh / 2)], "DIM", color="#c0262d")
     arrow(sh, mb + (0, bh / 2), (0, -1), "#c0262d", L=1.5, W=0.35)
-    sh.text(((ac[0] + mb[0]) / 2, ry + 0.5), "AC(원래 전탁 전원)", 1.4, ha="center", color="#c0262d")
+    sh.text(((ac[0] + mb[0]) / 2, ry + 0.5), f"AC {prm.table.supply_v:.0f}V(기계부 전원)", 1.4, ha="center", color="#c0262d")
     sh.text((x0 + 1.5, y0 + 1.5), "빨강 = 전원, 파랑 = 신호. 화면 전원 · 카메라 전원 경로는 부품 확정 뒤 정함.", 1.5,
             color="#444444")
 
@@ -1252,24 +1262,25 @@ def sheet5(prm: Params, B: dict, G: dict) -> Sheet:
         ("8", "받침대 발", "4", "구매/제작", "미정", f"Ø{b.ped_foot_d:.0f}×{b.ped_foot_h:.0f} · 수평 조절 검토"),
         ("9", "전자 부품 선반", "1", "제작", f"미정(DFM) · t≒{b.ped_shelf_t:.0f}", "electronics_shelf.step"),
         ("10", "위 카메라 아치(받침 · 관 · 머리)", "1", "제작", f"미정(DFM) · 알루미늄 관 Ø{o.tube_d:.0f} 추정", "arch.step"),
-        ("11", "손패 카메라 모듈", "8", "구매", f"USB 보드 {c.board_w:.0f}×{c.board_w:.0f}, ≒{c.hfov:.0f}° 어안 추정", "모듈 미정"),
-        ("12", "위 카메라", "1", "구매", f"4K · ≒{o.hfov:.0f}°×{o.vfov:.0f}° 추정(IP/PoE?)", "모듈 미정"),
+        ("11", "손패 카메라 모듈", "8", "구매", f"PoE IP 보드 {c.board_w:.0f}×{c.board_w:.0f} + M12 광각 ≒{c.hfov:.0f}°", "샘플 시험 뒤 확정(대안 USB)"),
+        ("12", "위 카메라", "1", "구매", f"4K PoE · ≒{o.hfov:.0f}°×{o.vfov:.0f}° 추정", "샘플 시험 뒤 확정"),
         ("13", "화면(터치)", "4", "구매", f"{d.size_inch}인치 16:10", "모듈 미정"),
         ("14", "엣지 컴퓨터", "1", "구매", f"Jetson Orin Nano 개발 키트 {jet[0]:.0f}×{jet[1]:.0f}", "또는 미니 PC"),
-        ("15", "PoE 스위치", "1", "구매", "5~8구", f"≒{e.poe_switch[0]:.0f}×{e.poe_switch[1]:.0f}×{e.poe_switch[2]:.0f}"),
+        ("15", "PoE 스위치", "1", "구매", "PoE 9구 이상(16구)", f"≒{e.poe_switch[0]:.0f}×{e.poe_switch[1]:.0f}×{e.poe_switch[2]:.0f}"),
         ("16", "12V SMPS", "1", "구매", "용량 미정", f"≒{e.smps[0]:.0f}×{e.smps[1]:.0f}×{e.smps[2]:.0f}"),
         ("17", "퓨즈 · 전원 스위치 · 인렛", "1식", "구매", "규격 미정", f"≒{e.fuse_switch[0]:.0f}×{e.fuse_switch[1]:.0f}×{e.fuse_switch[2]:.0f}"),
         ("18", "배선 하네스(카메라 · 화면 · LAN · 전원)", "1식", "제작/구매", "미정", "길이는 실측 뒤"),
         ("19", "체결 부품 · 브래킷(껍데기 ~ 기계 상자 등)", "1식", "구매/제작", "미정(실측 뒤 설계)", f"윗판 {prm.fast.base_bolt} 자리만"),
-        ("20", f"재사용 자동 전탁({prm.table.model})", "1", "구매(기존 제품)", "원래 테두리 · 다리 떼고 기계 상자만 씀",
-         f"{prm.table.outer_w:.0f}×{prm.table.outer_w:.0f}×{prm.table.height:.0f}(공개)"),
+        ("20", f"자동 탁 기계부({prm.table.model} 기본형 단품)", "1", "구매(공급사 단품)",
+         f"견본 {prm.table.mech_price_usd:.0f}달러 EXW · 천판 · 패 2세트 포함",
+         f"{prm.mech.outer_w:.0f}×{prm.mech.outer_d:.0f}×{prm.mech.height:.0f} · {prm.base.mech_mass:.0f}kg(답)"),
     ]
     cols = [("번호", 9), ("품목", 60), ("수량", 10), ("제작/구매", 24), ("공법 · 재질", 54), ("비고 · 모델 파일", 53)]
     y, _ = _table(sh, 24, 282, "부품표(BOM 초안) — 수량은 concept 프리셋 모델 기준", cols, bom, h=1.85, rh=4.6)
     # 주기
     notes = [
         "1. 단위 mm, 각도 도(°). 이 도면은 견적 · 지원 사업 신청용 1차 레이아웃이며 제작 도면이 아님.",
-        "2. 재사용 기계 상자와 맞닿는 치수(상자 크기 · 펠트 높이 · 체결점 · 올림판 자리)는 실측 전 짐작 — 네모 친 값.",
+        f"2. 기계부 바깥 {prm.mech.outer_w:.0f}×{prm.mech.outer_d:.0f}×{prm.mech.height:.0f} · 천판 개구 {prm.rim.inner_half(prm.mech) * 2:.0f} 은 공급사 답(12-21). 펠트 높이 · 체결점 · 올림판 자리는 외형도 받기 전 짐작 — 네모 친 값.",
         "   높이는 모두 펠트 높이(실측 필요)에 딸려 있어 함께 바뀜.",
         "3. 벽 ~ 손패 앞면 · 벽 ~ 올림판(패산) 가장자리는 12-21 사진 원근 추정(범위 80~110) — 실측으로 고칠 것.",
         "4. ≒ 값은 개념도 비율 · 흔한 부품 크기로 잡은 초안값. 공차 · 재질 · 표면처리 · 조각 이음 · 체결 브래킷은 DFM 단계에서 정함.",
@@ -1281,14 +1292,14 @@ def sheet5(prm: Params, B: dict, G: dict) -> Sheet:
     ]
     y = sh.mtext((24, y - 5), ["주기"], h=2.6, bold=True)
     y = sh.mtext((24, y), notes, h=1.85, gap=1.6)
-    sh.text((24, y - 2.5), "실측 체크리스트(원래 테두리를 뜯은 뒤 — 전체 목록은 hardware/README.md):", 1.85, va="top",
+    sh.text((24, y - 2.5), "확인 목록(기계부 외형도 · 실물 받은 뒤 — 전체 목록은 hardware/README.md):", 1.85, va="top",
             bold=True)
-    left = ["□ 기계 상자 가로 · 세로 · 높이, 모서리 반지름", "□ 펠트 가장자리 ~ 상자 바깥 면 폭(테두리 턱)",
+    left = ["□ 기계부 바깥 치수(답 814×814×300) · 모서리 반지름", "□ 천판 75cm 가 펠트 면인지, 천판 아래 여유 15.5cm 뜻",
             "□ 올림판 4개 길이 · 폭 · 중심 거리 · 구동부 깊이", "□ 손패 앞면 ~ 안쪽 벽 거리(대국 사진 여러 장)",
-            "□ 전원 인렛 · 스위치 위치, 원래 배선 출구", "□ Jetson 방열판 · 팬 높이(실물)"]
-    right = ["□ 바닥 ~ 펠트 윗면 높이", "□ 원래 테두리 체결점 위치 · 높이 · 나사 · 방향",
+            "□ 전원 인렛 · 스위치 · 신호 단자 위치", "□ Jetson 방열판 · 팬 높이(실물)"]
+    right = ["□ 바닥 ~ 펠트 윗면 높이", "□ 껍데기 · 받침대를 붙일 체결점 위치 · 나사 · 방향",
              "□ 가운데 조작부 지름 · 높이, 회전판 부피", "□ 상자 밑면 체결점 · 볼트 · 밑 돌출(모터)",
-             "□ 기계 상자만의 무게, 껍데기 붙일 자리"]
+             "□ 기계부 무게(답 45kg) · 무게중심"]
     y1 = sh.mtext((26, y - 6.5), left, h=1.8, gap=1.6)
     sh.mtext((122, y - 6.5), right, h=1.8, gap=1.6)
     # 치수 상태 표(오른쪽 칸에 다 안 들어가면 나머지는 왼쪽 아래로)

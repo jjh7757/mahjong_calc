@@ -5,8 +5,8 @@
   B 작은 깎음 아래 끝                    h = A + edge_bevel_w
   C 화면 면 위끝                         h = 바깥 반폭 - face_h·tan(face_tilt)
   D 화면 면 아래끝(가장 넓음)             h = 바깥 반폭
-  E 곧은 치마 아래끝                     h = 바깥 반폭
-  F 바닥판(밑 깎음이 안으로 들어감)       h = 바깥 반폭 - bottom_step_in
+  E 곧은 치마 아래끝                     h = 바깥 반폭 - skirt_in(0 이면 개념도 그대로)
+  F 바닥판(밑 깎음이 안으로 들어감)       h = E - bottom_step_in
 높이마다 모서리를 c 만큼 45° 로 깎은 팔각형을 두고 '곧은 선 잇기(ruled loft)' 로 이어 모서리에 삼각 면을 만든다.
 속은 wall_t 만큼 안으로 줄인 팔각형 잇기로 파내고, 펠트 쪽 안쪽 벽(inner_wall_t)만 남긴다.
 바닥판 가운데는 받침대 윗판이 지나가는 구멍.
@@ -46,10 +46,11 @@ def levels(prm: Params) -> dict[str, tuple[float, float, float]]:
     zC = T - s.face_top_drop
     hC = oh - s.face_h * math.tan(math.radians(s.face_tilt))
     zD, hD = zC - s.face_h, oh
-    zE, hE = zD - s.skirt_h, oh
+    zE, hE = zD - s.skirt_h, oh - s.skirt_in
     zF = box_bottom_z(prm) - s.floor_gap - s.wall_t
-    hF = oh - s.bottom_step_in
-    L = {"F": (zF, hF, s.c_bottom), "E": (zE, hE, s.c_max), "D": (zD, hD, s.c_max),
+    hF = hE - s.bottom_step_in
+    cE = s.c_max if s.c_skirt < 0 else s.c_skirt
+    L = {"F": (zF, hF, s.c_bottom), "E": (zE, hE, cE), "D": (zD, hD, s.c_max),
          "C": (zC, hC, s.c_face_top), "B": (zB, hB, s.c_bevel), "A": (zA, hA, s.c_top)}
     zs = [v[0] for v in L.values()]
     assert all(a < b for a, b in zip(zs, zs[1:])), f"껍데기 높이 단계 순서가 꼬임: {L}"
@@ -60,6 +61,7 @@ def levels(prm: Params) -> dict[str, tuple[float, float, float]]:
     for name in ("E", "D"):
         z, h, c = L[name]
         assert (2 * (h - s.wall_t) - c) / math.sqrt(2) > mech_diag, f"{name} 높이에서 껍데기 모서리가 기계 상자 모서리를 침범"
+        assert h - s.wall_t >= max(m.outer_w, m.outer_d) / 2 + r.box_clearance - 1e-6, f"{name} 높이에서 껍데기 옆면이 기계 상자 옆면을 침범(skirt_in 이 큼)"
     return L
 
 

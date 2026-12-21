@@ -82,7 +82,7 @@ def mass_and_cog(prm: Params, B: dict) -> tuple[float, tuple[float, float], list
     add("받침대(강)", [s for _, s in parts], prm.base.steel_density)
     if B["arch"]:
         add("아치(알루미늄)", [s for n, s in B["arch"] if "관" in n or "받침" in n], prm.overhead.density)
-    rows.append(("기계 상자(재사용)", prm.base.mech_mass, 0.0, 0.0))
+    rows.append(("기계부(Aotomo)", prm.base.mech_mass, 0.0, 0.0))
     rows.append(("전자 부품 · 화면 · 카메라", prm.base.elec_mass, 0.0, 0.0))
     M = sum(r[1] for r in rows)
     cx = sum(r[1] * r[2] for r in rows) / M
@@ -94,24 +94,35 @@ def mass_and_cog(prm: Params, B: dict) -> tuple[float, tuple[float, float], list
     return M, (cx, cy), lines
 
 
-def thigh_room(prm: Params) -> str:
-    """앉은 허벅지 높이에서 탁자 몸통 바깥 반폭 — 다리가 탁자 밑으로 들어가는 폭."""
-    z = prm.display.thigh_z
-    m = prm.mech
+def knee_stop(prm: Params) -> dict:
+    """앉은 허벅지(높이 seat_z ~ thigh_z)가 탁자 몸통에 처음 닿는 반폭(탁자 중심에서).
+    허벅지 높이 구간 안에서 몸통 바깥 반폭의 최댓값 — 그보다 안으로는 무릎이 못 들어간다.
+    floor = 이 기계부로 만들 수 있는 가장 안쪽(기계 상자 옆면 + 틈 + 껍데기 벽)."""
+    d, m = prm.display, prm.mech
     mech_half = max(m.outer_w, m.outer_d) / 2
+    zs = [d.seat_z + (d.thigh_z - d.seat_z) * k / 30 for k in range(31)]
     if prm.rim.style == "shell":
         import shell as shell_mod
         L = shell_mod.levels(prm)
-        if z < L["F"][0]:
-            ext = 0.0
-        else:
-            ext, _ = shell_mod._interp(L, min(z, L["A"][0]))
+        zF, zA = L["F"][0], L["A"][0]
+        ext = max((shell_mod._interp(L, min(z, zA))[0] if z >= zF else 0.0) for z in zs)
+        floor = mech_half + prm.rim.box_clearance + prm.shell.wall_t
     else:
-        ext = mech_half if z < prm.mech.felt_z - prm.rim.skirt_depth else prm.rim.outer_half
-    under = prm.rim.outer_half - ext
-    ref = prm.table.outer_w / 2 - mech_half
-    return (f"허벅지 높이(바닥 {z:.0f}mm)에서 몸통 바깥 반폭 {ext:.0f}mm → 탁자 바깥선 밑으로 다리가 들어가는 폭 {under:.0f}mm "
-            f"(원래 {prm.table.model}: 테두리 {prm.table.outer_w / 2:.0f} − 기계 상자 {mech_half:.0f} = {ref:.0f}mm, 추정)")
+        ext = max((mech_half if z < m.felt_z - prm.rim.skirt_depth else prm.rim.outer_half) for z in zs)
+        floor = mech_half
+    wall = prm.rim.inner_half(m)
+    hand_front = prm.tiles.hand_row_center_dist + prm.tiles.t / 2
+    return {"ext": ext, "under": prm.rim.outer_half - ext, "floor": floor, "behind": ext - floor,
+            "to_wall": ext - wall, "to_hand": ext - hand_front}
+
+
+def thigh_room(prm: Params) -> str:
+    """앉은 허벅지 높이에서 탁자 몸통 바깥 반폭 — 다리가 탁자 밑으로 들어가는 폭."""
+    k = knee_stop(prm)
+    d = prm.display
+    return (f"허벅지(바닥 {d.seat_z:.0f} ~ {d.thigh_z:.0f}mm)가 닿는 몸통 반폭 {k['ext']:.0f}mm → 탁자 바깥선 밑으로 다리가 들어가는 폭 "
+            f"{k['under']:.0f}mm, 기계부에 바로 붙인 몸통(하한 {k['floor']:.0f}mm)보다 {k['behind']:.0f}mm 뒤에 앉음, "
+            f"무릎 ~ 안쪽 벽 {k['to_wall']:.0f}mm · 무릎 ~ 손패 앞면 {k['to_hand']:.0f}mm")
 
 
 def run_checks(prm: Params, B: dict, preset: str) -> tuple[str, bool, dict]:
@@ -154,7 +165,7 @@ def run_checks(prm: Params, B: dict, preset: str) -> tuple[str, bool, dict]:
     top = m.felt_z + r.h_above_felt
     info = [
         f"펠트 높이 {m.felt_z:.0f} mm, 테두리 윗면 높이 {top:.0f} mm "
-        f"(원래 {prm.table.model} {prm.table.height:.0f} mm, 차이 {top - prm.table.height:+.0f} mm), 기계 상자 밑면 {te.box_bottom_z(prm):.0f} mm = 받침대 높이",
+        f"(보통 완성품 탁 {prm.table.height:.0f} mm, 차이 {top - prm.table.height:+.0f} mm), 기계 상자 밑면 {te.box_bottom_z(prm):.0f} mm = 받침대 높이",
         f"바깥 {r.outer_w:.0f} mm, 테두리 폭(펠트 위) {r.outer_half - r.inner_half(m):.0f} mm, 안쪽 벽 ~ 손패 앞면 "
         f"{r.inner_half(m) - prm.tiles.hand_row_center_dist - prm.tiles.t / 2:.1f} mm, 손패 줄 길이 {prm.tiles.hand_len:.0f} mm",
         f"전자 상자/선반({ei['mode']}) {ei['outer'][0]:.0f}×{ei['outer'][1]:.0f}×{ei['outer'][2]:.0f} mm, "
