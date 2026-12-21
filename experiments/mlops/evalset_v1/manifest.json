@@ -1,0 +1,1694 @@
+{
+ "version": "v1",
+ "created": "2026-12-21T16:49:00+0900",
+ "source": "experiments/speed/seat_grow.py eval_scenes() — B·C·D: experiments/field_20261024/kakao_photos/k*.jpg(격자·정답 seat_grow.BCD), 10-31: experiments/visit_20261031/captures/<name>/original.jpg(정답 truth.json 또는 label.json), 11-07: experiments/visit_20261107/captures/<name>/original.jpg(정답 label.json + LABEL_FIX_1107, 격자 grids.json). 무게 w = 이름이 2026 으로 시작하면 1, 아니면(B·C·D) 2 — robust_suite.scenes 와 같음",
+ "rule": "원본 B·C·D + 10-31 + 11-07, EXCLUDED 제외 — 2026-11-10 사용자 지침",
+ "excluded": [
+  "20261024_124007",
+  "20261024_143443",
+  "20261031_142535",
+  "20261031_172424",
+  "20261031_174020",
+  "20261031_175951",
+  "20261031_183022",
+  "20261107_151320",
+  "20261107_153638"
+ ],
+ "n_scenes": 40,
+ "set_sha256": "efbb28385a7a91e38ffc164f7b71a61a16c1b78c4a8b3738ba77f78ba2e89a62",
+ "scenes": [
+  {
+   "name": "20261031_123140",
+   "set": "visit",
+   "w": 1,
+   "side": "right",
+   "grid": {
+    "x1": 277,
+    "x2": 760,
+    "y1": 159,
+    "y2": 832,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     391,
+     445,
+     603,
+     639
+    ]
+   },
+   "hand": [
+    "1m",
+    "1m",
+    "1m",
+    "2m",
+    "2m",
+    "3m",
+    "5m"
+   ],
+   "melds": [
+    "8m 8m 8m",
+    "5m 6m 7m"
+   ],
+   "file": "images/20261031_123140.jpg",
+   "sha256": "349cea550ebe56094d1c6ea9d70826ca861e9a189b50f242168d6588ea3a7f5d",
+   "bytes": 1841970,
+   "source": "experiments/visit_20261031/captures/20261031_123140/original.jpg"
+  },
+  {
+   "name": "20261031_124654",
+   "set": "visit",
+   "w": 1,
+   "side": "right",
+   "grid": {
+    "x1": 263,
+    "x2": 763,
+    "y1": 171,
+    "y2": 821,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     376,
+     416,
+     586,
+     576
+    ]
+   },
+   "hand": [
+    "5m",
+    "6m",
+    "4p",
+    "0p",
+    "6p",
+    "7s",
+    "8s",
+    "9s",
+    "5z",
+    "5z",
+    "7z",
+    "7z",
+    "7z"
+   ],
+   "melds": [],
+   "file": "images/20261031_124654.jpg",
+   "sha256": "6ef52708dca914fdd9c3fc84ddcb38a822eb2e3d03f9b69d696d994ed75c2731",
+   "bytes": 1885178,
+   "source": "experiments/visit_20261031/captures/20261031_124654/original.jpg"
+  },
+  {
+   "name": "20261031_125839",
+   "set": "visit",
+   "w": 1,
+   "side": "top",
+   "grid": {
+    "x1": 263,
+    "x2": 763,
+    "y1": 171,
+    "y2": 821,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     376,
+     416,
+     586,
+     576
+    ]
+   },
+   "hand": [
+    "1m",
+    "1m",
+    "1m",
+    "9s",
+    "9s",
+    "9s",
+    "9p",
+    "5z",
+    "5z",
+    "6z",
+    "6z",
+    "6z",
+    "9p"
+   ],
+   "melds": [],
+   "file": "images/20261031_125839.jpg",
+   "sha256": "083b105bda00d2bbf7536a7e1078ee82f97ba1e23266d361abf89db72cf3611d",
+   "bytes": 1898197,
+   "source": "experiments/visit_20261031/captures/20261031_125839/original.jpg"
+  },
+  {
+   "name": "20261031_130743",
+   "set": "visit",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 263,
+    "x2": 763,
+    "y1": 171,
+    "y2": 821,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     376,
+     416,
+     586,
+     576
+    ]
+   },
+   "hand": [
+    "1m",
+    "2m",
+    "3m",
+    "9m",
+    "9m",
+    "4s",
+    "0s",
+    "6s",
+    "1p",
+    "2p",
+    "3p",
+    "8p",
+    "7p"
+   ],
+   "melds": [],
+   "file": "images/20261031_130743.jpg",
+   "sha256": "e0d376b64d5b8e110f917d4f00b3145b6660229d6c0f01891e575de46400d283",
+   "bytes": 1923775,
+   "source": "experiments/visit_20261031/captures/20261031_130743/original.jpg"
+  },
+  {
+   "name": "20261031_131411",
+   "set": "visit",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 266,
+    "x2": 673,
+    "y1": 227,
+    "y2": 814,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     400,
+     400,
+     610,
+     568
+    ]
+   },
+   "hand": [
+    "1m",
+    "2m",
+    "3m",
+    "9m",
+    "9m",
+    "4s",
+    "0s",
+    "6s",
+    "1p",
+    "2p",
+    "3p",
+    "8p",
+    "7p"
+   ],
+   "melds": [],
+   "file": "images/20261031_131411.jpg",
+   "sha256": "19096ef442bd1eaf9f29bad2b108434cada7081ee0305a2ac13a63381bd43175",
+   "bytes": 1636319,
+   "source": "experiments/visit_20261031/captures/20261031_131411/original.jpg"
+  },
+  {
+   "name": "20261031_132239",
+   "set": "visit",
+   "w": 1,
+   "side": "right",
+   "grid": {
+    "x1": 266,
+    "x2": 673,
+    "y1": 227,
+    "y2": 814,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     400,
+     400,
+     610,
+     568
+    ]
+   },
+   "hand": [
+    "1s",
+    "4s",
+    "4s",
+    "4s",
+    "5s",
+    "5s",
+    "6s",
+    "7s",
+    "8s",
+    "3p",
+    "4p",
+    "5p",
+    "1s"
+   ],
+   "melds": [],
+   "file": "images/20261031_132239.jpg",
+   "sha256": "fb18094f3c93294351b12148b5633437895fda14abcc76dba6316d042df01312",
+   "bytes": 1604897,
+   "source": "experiments/visit_20261031/captures/20261031_132239/original.jpg"
+  },
+  {
+   "name": "20261031_132954",
+   "set": "visit",
+   "w": 1,
+   "side": "top",
+   "grid": {
+    "x1": 266,
+    "x2": 673,
+    "y1": 227,
+    "y2": 814,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     400,
+     400,
+     610,
+     568
+    ]
+   },
+   "hand": [
+    "1s",
+    "2s",
+    "3s",
+    "2p",
+    "2p",
+    "4p",
+    "0p",
+    "2m",
+    "3m",
+    "4m"
+   ],
+   "melds": [
+    "5m 6m 7m"
+   ],
+   "file": "images/20261031_132954.jpg",
+   "sha256": "f617e1e6f7c28d68f138cfd8567c362173fc9c30724ccfc386dc89bb38ec83bb",
+   "bytes": 1898489,
+   "source": "experiments/visit_20261031/captures/20261031_132954/original.jpg"
+  },
+  {
+   "name": "20261031_133030",
+   "set": "visit",
+   "w": 1,
+   "side": "top",
+   "grid": {
+    "x1": 266,
+    "x2": 673,
+    "y1": 227,
+    "y2": 814,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     400,
+     400,
+     610,
+     568
+    ]
+   },
+   "hand": [
+    "4s",
+    "2s",
+    "3s",
+    "2p",
+    "2p",
+    "4p",
+    "0p",
+    "2m",
+    "3m",
+    "4m"
+   ],
+   "melds": [
+    "5m 6m 7m"
+   ],
+   "file": "images/20261031_133030.jpg",
+   "sha256": "754ba3cbdadc7c92c5c79281e9683f87c7a35264ead3c371ca2da15e0e16d144",
+   "bytes": 1897393,
+   "source": "experiments/visit_20261031/captures/20261031_133030/original.jpg"
+  },
+  {
+   "name": "20261031_133826",
+   "set": "visit",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 266,
+    "x2": 673,
+    "y1": 227,
+    "y2": 814,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     400,
+     400,
+     610,
+     568
+    ]
+   },
+   "hand": [
+    "4p",
+    "5p",
+    "6p",
+    "2m",
+    "3m",
+    "4m",
+    "5m",
+    "6s",
+    "5s",
+    "7s",
+    "8p",
+    "8p",
+    "2m"
+   ],
+   "melds": [],
+   "file": "images/20261031_133826.jpg",
+   "sha256": "d6244b7636fe4856d40972f5f49a2a64bd663ae81aff7593ce273c16ada03877",
+   "bytes": 1567760,
+   "source": "experiments/visit_20261031/captures/20261031_133826/original.jpg"
+  },
+  {
+   "name": "20261031_134815",
+   "set": "visit",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 266,
+    "x2": 673,
+    "y1": 227,
+    "y2": 814,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     400,
+     400,
+     610,
+     568
+    ]
+   },
+   "hand": [
+    "0m",
+    "5m",
+    "6m",
+    "7m",
+    "6p",
+    "7p",
+    "8p"
+   ],
+   "melds": [
+    "2p 3p 4p",
+    "2m 2m 2m"
+   ],
+   "file": "images/20261031_134815.jpg",
+   "sha256": "850ad039e766a099b3d97f65487018f14d8d0744edbb9d6ad40c81a90dc31860",
+   "bytes": 1933531,
+   "source": "experiments/visit_20261031/captures/20261031_134815/original.jpg"
+  },
+  {
+   "name": "20261031_143104",
+   "set": "visit",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 237,
+    "x2": 722,
+    "y1": 173,
+    "y2": 886,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     394,
+     389,
+     611,
+     555
+    ]
+   },
+   "hand": [
+    "5s",
+    "6s",
+    "6p",
+    "7p",
+    "8p",
+    "2m",
+    "3m",
+    "4m",
+    "7m",
+    "8m",
+    "9m",
+    "6z",
+    "6z",
+    "7s"
+   ],
+   "melds": [],
+   "file": "images/20261031_143104.jpg",
+   "sha256": "08d39c570407fe43e06a667e4e9f5fda01ee699dfc515e949ace7abcf74917b0",
+   "bytes": 1623208,
+   "source": "experiments/visit_20261031/captures/20261031_143104/original.jpg"
+  },
+  {
+   "name": "20261031_164501",
+   "set": "visit",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "3z",
+    "3z",
+    "3z",
+    "2p",
+    "3p",
+    "5p",
+    "5p",
+    "7p",
+    "8p",
+    "9p"
+   ],
+   "melds": [
+    "5z 5z 5z"
+   ],
+   "file": "images/20261031_164501.jpg",
+   "sha256": "fe5d7ca348a67e84ec844530e25fe036d92fcf4a45d70a17e065517c223b325f",
+   "bytes": 1868644,
+   "source": "experiments/visit_20261031/captures/20261031_164501/original.jpg"
+  },
+  {
+   "name": "20261031_165043",
+   "set": "visit",
+   "w": 1,
+   "side": "right",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "1s",
+    "1s",
+    "5m",
+    "5m",
+    "2p",
+    "2p",
+    "4p",
+    "4p",
+    "6p",
+    "6p",
+    "0s",
+    "2m",
+    "2m"
+   ],
+   "melds": [],
+   "file": "images/20261031_165043.jpg",
+   "sha256": "0d679a1beab32018fb9451479489cd6d8cbc75e58349505709c83a3daa4130db",
+   "bytes": 1993509,
+   "source": "experiments/visit_20261031/captures/20261031_165043/original.jpg"
+  },
+  {
+   "name": "20261031_165614",
+   "set": "visit",
+   "w": 1,
+   "side": "top",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "1p",
+    "2p",
+    "3p",
+    "7p",
+    "7p",
+    "8p",
+    "8p",
+    "0m",
+    "6m",
+    "7m",
+    "7m",
+    "8m",
+    "9m",
+    "7p"
+   ],
+   "melds": [],
+   "file": "images/20261031_165614.jpg",
+   "sha256": "4db09431c532aeb25150dbfce10a3616c24de15f90478161ee4666c96a05f7c5",
+   "bytes": 1826899,
+   "source": "experiments/visit_20261031/captures/20261031_165614/original.jpg"
+  },
+  {
+   "name": "20261031_170105",
+   "set": "visit",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "9p",
+    "7p",
+    "6m",
+    "7m",
+    "7m",
+    "8m",
+    "8m",
+    "9m",
+    "2m",
+    "2m",
+    "9s",
+    "9s",
+    "9s"
+   ],
+   "melds": [],
+   "file": "images/20261031_170105.jpg",
+   "sha256": "a9965c2d6661a51f37b25f6b35185ec6e4040172f999d352c88c9f8c014160bd",
+   "bytes": 2140187,
+   "source": "experiments/visit_20261031/captures/20261031_170105/original.jpg"
+  },
+  {
+   "name": "20261031_171025",
+   "set": "visit",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "2p",
+    "3p",
+    "3p",
+    "3p",
+    "9p",
+    "9p",
+    "9p",
+    "6m",
+    "7m",
+    "8m",
+    "4m",
+    "4m",
+    "4m"
+   ],
+   "melds": [],
+   "file": "images/20261031_171025.jpg",
+   "sha256": "a2bc2e638c633e75d72496abb36c0ef637b20759ee805e22908aab2c52d1328c",
+   "bytes": 2153786,
+   "source": "experiments/visit_20261031/captures/20261031_171025/original.jpg"
+  },
+  {
+   "name": "20261031_171245",
+   "set": "visit",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "2p",
+    "3p",
+    "4p",
+    "4m",
+    "5m",
+    "8s",
+    "8s",
+    "8p",
+    "8p",
+    "8p"
+   ],
+   "melds": [
+    "5z 5z 5z"
+   ],
+   "file": "images/20261031_171245.jpg",
+   "sha256": "90452ea504a601404b29e15fc38963164834b907014280bd31996684d602044d",
+   "bytes": 2037695,
+   "source": "experiments/visit_20261031/captures/20261031_171245/original.jpg"
+  },
+  {
+   "name": "20261031_171505",
+   "set": "visit",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "6s",
+    "7s",
+    "8s",
+    "2p",
+    "2p",
+    "4m",
+    "5m",
+    "5p",
+    "6p",
+    "7p",
+    "3m"
+   ],
+   "melds": [
+    "7z 7z 7z"
+   ],
+   "file": "images/20261031_171505.jpg",
+   "sha256": "f9a5619d31b8d54cab285afe5e499826fc08ef2ff183e8bd4a64a2f5a82ae9a4",
+   "bytes": 2224274,
+   "source": "experiments/visit_20261031/captures/20261031_171505/original.jpg"
+  },
+  {
+   "name": "20261031_181209",
+   "set": "visit",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "2s",
+    "2s",
+    "7s",
+    "8s",
+    "3m",
+    "4m",
+    "5m",
+    "6m",
+    "7m",
+    "8m",
+    "0p",
+    "6p",
+    "7p",
+    "9s"
+   ],
+   "melds": [],
+   "file": "images/20261031_181209.jpg",
+   "sha256": "f346532b6e1e6b686332fe53a77e1676d0328f29cf634e8e7d3d4cdc6988df09",
+   "bytes": 2221030,
+   "source": "experiments/visit_20261031/captures/20261031_181209/original.jpg"
+  },
+  {
+   "name": "20261031_183627",
+   "set": "visit",
+   "w": 1,
+   "side": "right",
+   "grid": {
+    "x1": 265,
+    "x2": 706,
+    "y1": 198,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     430,
+     432,
+     621,
+     586
+    ]
+   },
+   "hand": [
+    "5m",
+    "6m",
+    "2s",
+    "3s",
+    "4s",
+    "7s",
+    "8s",
+    "9s",
+    "1m",
+    "1m",
+    "9m",
+    "9m",
+    "9m",
+    "4m"
+   ],
+   "melds": [],
+   "file": "images/20261031_183627.jpg",
+   "sha256": "85fc91deb8d36a694dfe31e935082343b5bad9af59e14306ae7fae5684e752c1",
+   "bytes": 2241268,
+   "source": "experiments/visit_20261031/captures/20261031_183627/original.jpg"
+  },
+  {
+   "name": "20261107_121515",
+   "set": "visit1107",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 382,
+    "x2": 798,
+    "y1": 214,
+    "y2": 766,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     389,
+     505,
+     597,
+     668
+    ]
+   },
+   "hand": [
+    "6m",
+    "6m",
+    "8m",
+    "8m",
+    "8m",
+    "6p",
+    "7p",
+    "8p",
+    "4s",
+    "5s",
+    "6s",
+    "9s",
+    "9s"
+   ],
+   "melds": [],
+   "file": "images/20261107_121515.jpg",
+   "sha256": "35c868017e6160cb99b98341c2395a0915c054c53f713a173dd7e58895f880fa",
+   "bytes": 2075840,
+   "source": "experiments/visit_20261107/captures/20261107_121515/original.jpg"
+  },
+  {
+   "name": "20261107_122315",
+   "set": "visit1107",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 351,
+    "x2": 763,
+    "y1": 237,
+    "y2": 789,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     417,
+     481,
+     616,
+     638
+    ]
+   },
+   "hand": [
+    "1p",
+    "2p",
+    "3p",
+    "5p",
+    "5p",
+    "5p",
+    "4s",
+    "6s",
+    "5s",
+    "1m",
+    "2m",
+    "3m",
+    "4m"
+   ],
+   "melds": [],
+   "file": "images/20261107_122315.jpg",
+   "sha256": "18c2f4563ab54ebd9c7e9b4f3ede4401cf9de0aab3630a82e52062add5aa0ce6",
+   "bytes": 1931204,
+   "source": "experiments/visit_20261107/captures/20261107_122315/original.jpg"
+  },
+  {
+   "name": "20261107_123102",
+   "set": "visit1107",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 351,
+    "x2": 765,
+    "y1": 236,
+    "y2": 789,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     415,
+     482,
+     615,
+     639
+    ]
+   },
+   "hand": [
+    "1s",
+    "2s",
+    "3s",
+    "8s",
+    "8s",
+    "8s",
+    "6m",
+    "8m",
+    "9m",
+    "9m"
+   ],
+   "melds": [
+    "6z 6z 6z"
+   ],
+   "file": "images/20261107_123102.jpg",
+   "sha256": "3908b85018e1e2b988e685942579940d945e3a1c1088d8310c0c43905faae5cf",
+   "bytes": 1425361,
+   "source": "experiments/visit_20261107/captures/20261107_123102/original.jpg"
+  },
+  {
+   "name": "20261107_123721",
+   "set": "visit1107",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 352,
+    "x2": 764,
+    "y1": 237,
+    "y2": 788,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     416,
+     482,
+     615,
+     639
+    ]
+   },
+   "hand": [
+    "2m",
+    "3m",
+    "4m",
+    "5m",
+    "6m",
+    "7m",
+    "6p",
+    "6p",
+    "4s",
+    "0s",
+    "6s",
+    "1z",
+    "1z"
+   ],
+   "melds": [],
+   "file": "images/20261107_123721.jpg",
+   "sha256": "81920f9f021361fa24c9efe10029fb9ef9f1754986f49915de0bef94279d75f6",
+   "bytes": 1753939,
+   "source": "experiments/visit_20261107/captures/20261107_123721/original.jpg"
+  },
+  {
+   "name": "20261107_124650",
+   "set": "visit1107",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 351,
+    "x2": 765,
+    "y1": 236,
+    "y2": 789,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     416,
+     482,
+     615,
+     639
+    ]
+   },
+   "hand": [
+    "2s",
+    "2s",
+    "2s",
+    "3s",
+    "3s",
+    "3s",
+    "4s",
+    "4s",
+    "4s",
+    "4p",
+    "5p",
+    "6p",
+    "1s"
+   ],
+   "melds": [],
+   "file": "images/20261107_124650.jpg",
+   "sha256": "a349eb11f03d83049338da2cdfecc2a61e63ae107dec3f57fc258b56c5d92a75",
+   "bytes": 1815522,
+   "source": "experiments/visit_20261107/captures/20261107_124650/original.jpg"
+  },
+  {
+   "name": "20261107_125510",
+   "set": "visit1107",
+   "w": 1,
+   "side": "top",
+   "grid": {
+    "x1": 356,
+    "x2": 770,
+    "y1": 237,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     416,
+     487,
+     616,
+     645
+    ]
+   },
+   "hand": [
+    "3m",
+    "4m",
+    "5m",
+    "4m",
+    "5m",
+    "6m",
+    "5m",
+    "6m",
+    "7m",
+    "7m",
+    "0m",
+    "6m",
+    "8m"
+   ],
+   "melds": [],
+   "file": "images/20261107_125510.jpg",
+   "sha256": "a132f3b403730983e8c74ec46fed7e657df3bbdec4cfb7b8fdb7f1cf7d86f96a",
+   "bytes": 1522851,
+   "source": "experiments/visit_20261107/captures/20261107_125510/original.jpg"
+  },
+  {
+   "name": "20261107_130623",
+   "set": "visit1107",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 357,
+    "x2": 769,
+    "y1": 238,
+    "y2": 790,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     416,
+     487,
+     617,
+     644
+    ]
+   },
+   "hand": [
+    "2s",
+    "3s",
+    "4s",
+    "3m",
+    "3m",
+    "3m",
+    "7p"
+   ],
+   "melds": [
+    "6s 7s 8s",
+    "4s 0s 6s"
+   ],
+   "file": "images/20261107_130623.jpg",
+   "sha256": "5e0ed95dd692247b042a8c57086683973ab47bbc0af3bd86fc09a2f0692402aa",
+   "bytes": 1803602,
+   "source": "experiments/visit_20261107/captures/20261107_130623/original.jpg"
+  },
+  {
+   "name": "20261107_140015",
+   "set": "visit1107",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 346,
+    "x2": 748,
+    "y1": 235,
+    "y2": 770,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     402,
+     467,
+     603,
+     625
+    ]
+   },
+   "hand": [
+    "4m",
+    "2m",
+    "3m",
+    "3m",
+    "4m",
+    "5m",
+    "8s",
+    "7s",
+    "6s",
+    "2s"
+   ],
+   "melds": [
+    "5p 6p 7p"
+   ],
+   "file": "images/20261107_140015.jpg",
+   "sha256": "426c4d2e0bf718ee60aa70ab8bf82bc7c543bce0d595656c762616d9953ead39",
+   "bytes": 2307820,
+   "source": "experiments/visit_20261107/captures/20261107_140015/original.jpg"
+  },
+  {
+   "name": "20261107_153029",
+   "set": "visit1107",
+   "w": 1,
+   "side": "left",
+   "grid": {
+    "x1": 367,
+    "x2": 770,
+    "y1": 237,
+    "y2": 773,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     406,
+     489,
+     604,
+     645
+    ]
+   },
+   "hand": [
+    "1z",
+    "1s",
+    "2s",
+    "3s",
+    "5s",
+    "5s",
+    "6m",
+    "7m",
+    "8m",
+    "6p",
+    "7p",
+    "8p",
+    "1z"
+   ],
+   "melds": [],
+   "file": "images/20261107_153029.jpg",
+   "sha256": "f056d911a36d1e0d5800b88323e7a3ec06aea5395fd9d02a74a524900ee1d34c",
+   "bytes": 1660152,
+   "source": "experiments/visit_20261107/captures/20261107_153029/original.jpg"
+  },
+  {
+   "name": "20261107_153311",
+   "set": "visit1107",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 367,
+    "x2": 770,
+    "y1": 237,
+    "y2": 773,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     406,
+     489,
+     604,
+     645
+    ]
+   },
+   "hand": [
+    "0s",
+    "5s",
+    "4p",
+    "4p",
+    "4s",
+    "4s",
+    "4s",
+    "4p"
+   ],
+   "melds": [
+    "1z 1z 1z",
+    "3z 3z 3z"
+   ],
+   "file": "images/20261107_153311.jpg",
+   "sha256": "c84fa229bc3460528155cb75db447276140c7f6527d73b539abd96c31f10d79f",
+   "bytes": 2032183,
+   "source": "experiments/visit_20261107/captures/20261107_153311/original.jpg"
+  },
+  {
+   "name": "20261107_153939",
+   "set": "visit1107",
+   "w": 1,
+   "side": "bottom",
+   "grid": {
+    "x1": 367,
+    "x2": 770,
+    "y1": 237,
+    "y2": 773,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     406,
+     489,
+     604,
+     645
+    ]
+   },
+   "hand": [
+    "5s",
+    "6s",
+    "7s",
+    "8s",
+    "9s",
+    "9m",
+    "9m",
+    "4p",
+    "0p",
+    "6p",
+    "6p",
+    "7p",
+    "8p",
+    "4s"
+   ],
+   "melds": [],
+   "file": "images/20261107_153939.jpg",
+   "sha256": "f190719b499895270f1b3c4553136de7da1b73e6855ad74005bcc139268cc887",
+   "bytes": 2015072,
+   "source": "experiments/visit_20261107/captures/20261107_153939/original.jpg"
+  },
+  {
+   "name": "20261107_154417",
+   "set": "visit1107",
+   "w": 1,
+   "side": "top",
+   "grid": {
+    "x1": 367,
+    "x2": 770,
+    "y1": 237,
+    "y2": 773,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     406,
+     489,
+     604,
+     645
+    ]
+   },
+   "hand": [
+    "4s",
+    "5s",
+    "6s",
+    "4p",
+    "4p",
+    "5p",
+    "0p",
+    "6p",
+    "6p",
+    "7p",
+    "7p",
+    "6m",
+    "7m"
+   ],
+   "melds": [],
+   "file": "images/20261107_154417.jpg",
+   "sha256": "2cbf21879341363a75d3321011dbe3e32e92bec8497da5c36f9764f7c6fccc55",
+   "bytes": 2150145,
+   "source": "experiments/visit_20261107/captures/20261107_154417/original.jpg"
+  },
+  {
+   "name": "20261107_154904",
+   "set": "visit1107",
+   "w": 1,
+   "side": "right",
+   "grid": {
+    "x1": 367,
+    "x2": 770,
+    "y1": 237,
+    "y2": 773,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     406,
+     489,
+     604,
+     645
+    ]
+   },
+   "hand": [
+    "2m",
+    "3m",
+    "4m",
+    "7m",
+    "7m",
+    "4s",
+    "4s",
+    "3p",
+    "4p",
+    "4p",
+    "5p",
+    "5p",
+    "6p",
+    "7m"
+   ],
+   "melds": [],
+   "file": "images/20261107_154904.jpg",
+   "sha256": "bbacfaa224e80926a5eff9b682ac59f1d0903e648ba3d8410f25dd782fa93d95",
+   "bytes": 2238375,
+   "source": "experiments/visit_20261107/captures/20261107_154904/original.jpg"
+  },
+  {
+   "name": "20261107_155553",
+   "set": "visit1107",
+   "w": 1,
+   "side": "right",
+   "grid": {
+    "x1": 431,
+    "x2": 837,
+    "y1": 255,
+    "y2": 795,
+    "dora": [
+     500,
+     750,
+     1250,
+     1250
+    ],
+    "sticks": [
+     423,
+     552,
+     628,
+     713
+    ]
+   },
+   "hand": [
+    "2m",
+    "3m",
+    "4m",
+    "2p",
+    "3p",
+    "3p",
+    "3p",
+    "4p",
+    "6p",
+    "7p",
+    "8p",
+    "5s",
+    "6s"
+   ],
+   "melds": [],
+   "file": "images/20261107_155553.jpg",
+   "sha256": "bd75db5eb7e0d1e6b06a47ea5c4c9cf64afb76aa7075dc0062fcde7a5d9d5cb3",
+   "bytes": 2178035,
+   "source": "experiments/visit_20261107/captures/20261107_155553/original.jpg"
+  },
+  {
+   "name": "k12",
+   "set": "bcd",
+   "w": 2,
+   "side": "bottom",
+   "grid": {
+    "x1": 280,
+    "x2": 745,
+    "y1": 173,
+    "y2": 713
+   },
+   "hand": [
+    "1m",
+    "2m",
+    "3m",
+    "4m",
+    "0m",
+    "6m",
+    "7m",
+    "8m",
+    "9m",
+    "2z"
+   ],
+   "melds": [
+    "6m 7m 8m"
+   ],
+   "file": "images/k12.jpg",
+   "sha256": "07e9f21f45053fcf90fe255f2f15add3146c84b5f7289d39f40a789d50bb7d64",
+   "bytes": 3637819,
+   "source": "experiments/field_20261024/kakao_photos/k12.jpg"
+  },
+  {
+   "name": "k15",
+   "set": "bcd",
+   "w": 2,
+   "side": "left",
+   "grid": {
+    "x1": 320,
+    "x2": 760,
+    "y1": 142,
+    "y2": 717
+   },
+   "hand": [
+    "1z",
+    "1z",
+    "1z",
+    "1m",
+    "2m",
+    "3m",
+    "4m",
+    "5m",
+    "6m",
+    "7m",
+    "8m",
+    "9m",
+    "2z"
+   ],
+   "melds": [],
+   "file": "images/k15.jpg",
+   "sha256": "fbaa10e668c78b5ba3b79c2c9efe308efe94a06e92593d8f09532c592263b333",
+   "bytes": 3634811,
+   "source": "experiments/field_20261024/kakao_photos/k15.jpg"
+  },
+  {
+   "name": "k16",
+   "set": "bcd",
+   "w": 2,
+   "side": "bottom",
+   "grid": {
+    "x1": 280,
+    "x2": 745,
+    "y1": 173,
+    "y2": 713
+   },
+   "hand": [
+    "1m",
+    "2m",
+    "3m",
+    "4m",
+    "0m",
+    "6m",
+    "7m",
+    "8m",
+    "9m",
+    "2z"
+   ],
+   "melds": [
+    "6m 7m 8m"
+   ],
+   "file": "images/k16.jpg",
+   "sha256": "97cee13b747dd603987a41f6cf274a7de2a3506a73f5232040fb20ca28f0b781",
+   "bytes": 3926716,
+   "source": "experiments/field_20261024/kakao_photos/k16.jpg"
+  },
+  {
+   "name": "k25",
+   "set": "bcd",
+   "w": 2,
+   "side": "right",
+   "grid": {
+    "x1": 272,
+    "x2": 735,
+    "y1": 137,
+    "y2": 727
+   },
+   "hand": [
+    "7z",
+    "1m",
+    "1m",
+    "1m",
+    "9s",
+    "9s",
+    "9s",
+    "9p",
+    "9p",
+    "9p"
+   ],
+   "melds": [
+    "6z 6z 6z"
+   ],
+   "file": "images/k25.jpg",
+   "sha256": "00f0a6681be6f393bd8231bf0de86491686ff0273b02f518b83f62e18b43d209",
+   "bytes": 3384005,
+   "source": "experiments/field_20261024/kakao_photos/k25.jpg"
+  },
+  {
+   "name": "k26",
+   "set": "bcd",
+   "w": 2,
+   "side": "left",
+   "grid": {
+    "x1": 320,
+    "x2": 760,
+    "y1": 142,
+    "y2": 717
+   },
+   "hand": [
+    "1z",
+    "1z",
+    "1z",
+    "1m",
+    "2m",
+    "3m",
+    "4m",
+    "5m",
+    "6m",
+    "7m",
+    "8m",
+    "9m",
+    "2z"
+   ],
+   "melds": [],
+   "file": "images/k26.jpg",
+   "sha256": "df60f7cf46527ec1ef2ffe139cd8369d4f07927cd71a6baaf2242267ddab69ef",
+   "bytes": 3827213,
+   "source": "experiments/field_20261024/kakao_photos/k26.jpg"
+  },
+  {
+   "name": "k28",
+   "set": "bcd",
+   "w": 2,
+   "side": "right",
+   "grid": {
+    "x1": 272,
+    "x2": 735,
+    "y1": 137,
+    "y2": 727
+   },
+   "hand": [
+    "7z",
+    "1m",
+    "1m",
+    "1m",
+    "9s",
+    "9s",
+    "9s",
+    "9p",
+    "9p",
+    "9p"
+   ],
+   "melds": [
+    "6z 6z 6z"
+   ],
+   "file": "images/k28.jpg",
+   "sha256": "54977318d0960052784f0189dbd7945e986e67a77a8fa37a7b5cb4ffa995b7d8",
+   "bytes": 3194605,
+   "source": "experiments/field_20261024/kakao_photos/k28.jpg"
+  }
+ ]
+}

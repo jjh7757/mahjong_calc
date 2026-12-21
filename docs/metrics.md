@@ -9073,3 +9073,17 @@ C 구간 표: 0 · 16,980 · 0.20 · 0.00 · 0.12 · −0.08 / 0 ~ 1 · 13,447 �
 - 판 평균의 평균: A 4.24 · B 4.53 · C\*mix 3.93 · Q 4.06 · QB 4.04(QB − B −0.49).
 - 151953 은 guess 줄 하나 때문에 정렬 정도 0.99(빼면 1.00) — 정의대로 < 1 쪽.
 - 2반장 줄은 같은 고정 세기로 지금 `assets/paifu` 를 다시 돌린 값(9절 `turns_noflag.jsonl` 을 다시 채점하면 −0.45). 같은 시각 비교가 아님(9절 실행은 11-21 09:15).
+
+## 표 18. MLOps 평가 게이트 — 고정 평가 세트 v1 을 서버 코드로 채점해 기준보다 나빠지면 배포를 막음 (`mahjong-recognizer` 브랜치 `feat/mlops` 의 `eval/gate.py`, 흐름 `docs/mlops.md`)
+
+평가 세트 v1 = `experiments/mlops/freeze_evalset.py` 가 `seat_grow.eval_scenes()`(B·C·D 6 + 10-31 20 + 11-07 14, EXCLUDED 뺌)를 원본 그대로 얼린 40장 /46 회(B·C·D 무게 2), 86.9MB, set_sha256 `efbb2838…`, S3 `mahjong-mlops-403187831140/evalsets/v1/`. 읽기는 `robust_suite.py run --models prod` 의 orig 와 같은 경로(`read_roles` hybrid, 저장 격자, prepare_image 4080, threads 2), 노트북 CPU, API 없음. 게이트 판정 = ROBUST.md 채택 규칙(맞음 ≥ 기준, unsafe·틀린 자동 ≤ 기준, 패 단위 −2%p 이내, err 0). **운영 모델이 이 사진들을 학습했으므로 기준이 꽉 참 — 나빠짐만 잡고 좋아짐은 못 봄.**
+
+| 시각 | 무엇 | 모델 | 맞음 /46 | 패 | unsafe · 틀린 자동 (앱 기준) | 시간 중앙 / p90 / 최대 초 | 판정 | 채택 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-21 16:54 | 기준 쓰기(`--write-baseline`, 하위 에이전트) | 운영 active(cls v3 · alt v3 · roles v3r15d · obb r8 · yolo26n), 서버 a9ad648(app/ = 운영 9d2a4f6) | 46 | 606/606 | 0 · 0 (0 · 0) | 1.938 / 2.234 / 3.179 | — | ✓ 기준 |
+| 2026-12-21 오후 | 실패 확인(하위 에이전트 게이트) | 옛 조합 `LOCAL_CLS_MODEL=tile-cls-mnv3s` · `LOCAL_ROLE_MODEL=tile-roles` | 45 | 605/606 | 1 · 1 (1 · 1), 틀린 장면 20261107_125510 | — | ❌ 실패(종료 1, 이유 5) | — |
+| 2026-12-21 17:0x | 대조: 기존 `robust_suite.py run --models prod --only orig`(tag mlopscheck_1221 · mlopscheck_old_1221, RECOGNIZER_REPO = feat/mlops worktree) | 운영 active / 옛 조합 | 46 / 45 | 606 / 605 | 0 · 0 / 1 · 1 (같은 장면 125510) | 80초(40장 전체) | 게이트와 같음 | — |
+| 2026-12-21 17:0x | CI 흉내: S3 에서 받은 모델(`scripts/models.py fetch`, sha256 확인) · 평가 세트로 게이트 | 운영 active | 46 | 606/606 | 0 · 0 (0 · 0) | 1.962 / 2.285 / 3.094 | ✅ 통과 | ✓ |
+
+- 매니페스트 대조(세션 따로 계산): 40장면 이름 · 손패 · 울기 · 격자 · 자리 · 무게 · 원본 sha256 이 `eval_scenes()` 와 모두 같음(어긋남 0, 무게 합 46).
+- 시간은 노트북 값. CI(ubuntu x86)는 시간을 판정에 쓰지 않는다.

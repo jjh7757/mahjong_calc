@@ -83,6 +83,9 @@ app.*.map.json
 /experiments/ondevice/results/
 # 태블릿 정리 전 받아 둔 사진·기록(2026-11-11, 커밋 안 함)
 /experiments/tablet_backup_*/
+# MLOps: MLflow 추적 저장소(sqlite)·산출물(ONNX 사본) — experiments/mlops/mlflow_backfill.py 로 다시 만듦. 평가 세트 사진은 위 *.jpg 줄로 빠짐
+/experiments/mlops/mlflow.db
+/experiments/mlops/mlartifacts/
 
 # 마블리에서 읽어 온 멤버 · 대국 기록(실명, 커밋하지 않음)
 /experiments/mavely/results/

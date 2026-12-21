@@ -4,6 +4,13 @@
 
 ## ★ 다음 세션은 여기부터 (2026-11-22 밤 적음 — 이 컴퓨터 시계 기준. 앞 세션은 같은 날을 11-23 으로 적었다)
 
+**★★★ 2026-12-21 — MLOps 1~3(모델 등록부 · 평가 게이트 · MLflow), 사용자 "1~3번부터 시작" → AWS "만들어".**
+
+- 서버 worktree `C:\Users\jjh7757\dev\mahjong-recognizer-mlops`(브랜치 `feat/mlops`, origin/master a9ad648 에서, **커밋 · push 전**) — `models/registry.json` · `scripts/models.py`(verify/fetch/push) · `eval/gate.py` · `eval/scoring.py` · `eval/baseline.json` · `tests/test_gate.py` · `docs/mlops.md` · deploy.yml(PR 트리거 · eval 잡 · 모델 받기) · mortal-bench.yml(모델 받기) · ONNX 13개 `git rm --cached`.
+- 앱 저장소: `experiments/mlops/freeze_evalset.py` · `mlflow_backfill.py` · `evalset_v1/manifest.json`(커밋 대상), MLflow sqlite `experiments/mlops/mlflow.db`(ignore).
+- AWS(12-21 만듦): 버킷 `mahjong-mlops-403187831140`(비공개 · 버전 관리) — `models/` 13개 · `evalsets/v1/` 41개 올림. 역할 `mahjong-mlops-ci`(mahjong-recognizer OIDC 만, models/ · evalsets/ 읽기만, 시뮬레이터로 확인).
+- 측정은 metrics 표 18. 남은 것: 커밋 → 브랜치 push → PR 에서 OIDC · eval 잡이 실제로 도는지 확인(사용자 승인 뒤) → master 병합(= 운영 배포).
+
 **★★★ 2026-11-27 저녁 — 포트폴리오 슬라이드 다듬기(프로젝트는 끝났고, 지금 하는 일은 슬라이드뿐). 새 세션이 "포트폴리오 이어서" 를 받으면 이 문단부터.**
 
 - **고치는 파일:** `docs/portfolio/portfolio_slides.html` → headless Chrome 으로 `portfolio_slides.pdf`(16:9, 지금 32장). 만드는 법 · 문체 규칙은 메모 `portfolio-file-and-build`. 폴더 `docs/portfolio/` 는 git 추적 안 함(커밋 안 함). 문서판 `portfolio_submit.html` · `portfolio_draft.html` 은 이번에 안 고침 — 사용자가 "문서판도 고쳐" 를 곧바로 "ㄴㄴ" 로 거둠.
