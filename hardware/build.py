@@ -6,7 +6,7 @@
                   [--camera-layout center1|two_per_side|rim_top_angled]
                   [--display side_flush|corner_top_tilt|corner_arm|side_face_tilt]
                   [--base box_pedestal|center_column|four_legs] [--rim-split one|four]
-                  [--no-arch] [--no-preview] [--no-lines]
+                  [--no-arch] [--no-preview] [--no-lines] [--drawings]
 
 결과 폴더: concept 프리셋 그대로면 out/concept/, legacy 는 out/<카메라>__<화면>__<받침대>/,
           concept 에 선택지를 바꾸면 out/concept__<카메라>__<화면>__<받침대>/.
@@ -286,6 +286,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-arch", action="store_true", help="위 카메라 아치 빼기")
     ap.add_argument("--no-preview", action="store_true", help="그림 만들기 건너뜀(빠름)")
     ap.add_argument("--no-lines", action="store_true", help="숨은선 선 그림(SVG) 건너뜀")
+    ap.add_argument("--drawings", action="store_true",
+                    help="1차 레이아웃 도면(A3 5장 PDF · PNG · DXF)을 <결과 폴더>/drawings/ 에 만듦(concept 프리셋 기준)")
     ap.add_argument("--out", default=str(HERE / "out"))
     a = ap.parse_args(argv)
 
@@ -325,6 +327,9 @@ def main(argv=None) -> int:
     if not a.no_preview:
         title = f"스마트 전탁 뼈대 [{a.preset}] {prm.camera.layout} · {prm.display.option} · {prm.base.type}"
         files += previews(prm, B, res["cov"], out, title, not a.no_lines)
+    if a.drawings:
+        import drawings
+        files += drawings.make_drawings(prm, B, out, rep)
     print("\n내보낸 파일:")
     for f in files + [out / "report.txt", out / "params.md"]:
         print(f"  {f}")

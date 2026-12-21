@@ -33,6 +33,8 @@ python -m venv .venv
 .venv/Scripts/python build.py --preset legacy --display side_face_tilt --base four_legs
 .venv/Scripts/python build.py --no-preview                   # 그림 없이 빠르게(STEP · 점검만)
 .venv/Scripts/python params.py                               # 치수 표(마크다운) 찍기
+.venv/Scripts/python drawings.py                             # 1차 레이아웃 도면(A3 5장) → out/concept/drawings/
+.venv/Scripts/python build.py --drawings                     # 만들기 · 점검 · STEP · 그림 뒤 도면까지
 ```
 
 - Python 3.13 + build123d 0.15.0 + pyvista 0.49.3 에서 확인함(2026-12-21, Windows 11, 화면 밖 그리기 됨).
@@ -78,7 +80,8 @@ python -m venv .venv
 | `checks.py` | 간섭(필수), 카메라 덮음 · 화면 · 넘어짐 · 위 카메라(보고), 한국어 표 |
 | `render_pv.py` | **제품 같은 그림**(pyvista): 등각 · 속 보기 · 위 · 단면, 개념도와 나란히 |
 | `render.py` | matplotlib 그림: 숨은선 선 그림(SVG + PNG), 자리 0 덮음, 자리 0 얇은 단면, (pyvista 실패 때) 면 칠한 등각 |
-| `build.py` | 명령줄: 만들기 → 점검 → STEP · 그림 내보내기 |
+| `build.py` | 명령줄: 만들기 → 점검 → STEP · 그림 내보내기(`--drawings` 면 도면까지) |
+| `drawings.py` | **1차 레이아웃 도면**(A3 가로 5장: 외형도 · 단면도 · 배치도 · 받침대 · 전장도 · BOM/치수 상태 표) — PDF + 장마다 PNG · DXF(종이 좌표 mm, 맑은 고딕). 치수는 params · 모델 형상에서, 상태 표시(그냥 / ≒추정 / 네모 = 실측 필요)는 params 꼬리표에서. `crosscheck.txt` 에 report.txt 와 대조 |
 | `ref/concept.webp` | 사용자 개념도(비교 그림에 씀) |
 
 ### 좌표
