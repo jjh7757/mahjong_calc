@@ -9084,6 +9084,7 @@ C 구간 표: 0 · 16,980 · 0.20 · 0.00 · 0.12 · −0.08 / 0 ~ 1 · 13,447 �
 | 2026-12-21 오후 | 실패 확인(하위 에이전트 게이트) | 옛 조합 `LOCAL_CLS_MODEL=tile-cls-mnv3s` · `LOCAL_ROLE_MODEL=tile-roles` | 45 | 605/606 | 1 · 1 (1 · 1), 틀린 장면 20261107_125510 | — | ❌ 실패(종료 1, 이유 5) | — |
 | 2026-12-21 17:0x | 대조: 기존 `robust_suite.py run --models prod --only orig`(tag mlopscheck_1221 · mlopscheck_old_1221, RECOGNIZER_REPO = feat/mlops worktree) | 운영 active / 옛 조합 | 46 / 45 | 606 / 605 | 0 · 0 / 1 · 1 (같은 장면 125510) | 80초(40장 전체) | 게이트와 같음 | — |
 | 2026-12-21 17:0x | CI 흉내: S3 에서 받은 모델(`scripts/models.py fetch`, sha256 확인) · 평가 세트로 게이트 | 운영 active | 46 | 606/606 | 0 · 0 (0 · 0) | 1.962 / 2.285 / 3.094 | ✅ 통과 | ✓ |
+| 2026-12-21 17:1x | GitHub Actions PR 실행(run 50758173462, ubuntu-24.04 x86, 역할 mahjong-mlops-ci OIDC 로 S3 모델 7개 · 평가 세트 받음) | 운영 active, 서버 feat/mlops 267f227 | 46 | 606/606 | 0 · 0 (0 · 0) | 0.611 / 0.680 / 0.871 | ✅ 통과(test 도 통과, deploy 건너뜀) | ✓ |
 
 - 매니페스트 대조(세션 따로 계산): 40장면 이름 · 손패 · 울기 · 격자 · 자리 · 무게 · 원본 sha256 이 `eval_scenes()` 와 모두 같음(어긋남 0, 무게 합 46).
 - 시간은 노트북 값. CI(ubuntu x86)는 시간을 판정에 쓰지 않는다.
