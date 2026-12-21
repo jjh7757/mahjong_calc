@@ -10,6 +10,7 @@
 - 앱 저장소: `experiments/mlops/freeze_evalset.py` · `mlflow_backfill.py` · `evalset_v1/manifest.json`(커밋 대상), MLflow sqlite `experiments/mlops/mlflow.db`(ignore).
 - AWS(12-21 만듦): 버킷 `mahjong-mlops-403187831140`(비공개 · 버전 관리) — `models/` 13개 · `evalsets/v1/` 41개 올림. 역할 `mahjong-mlops-ci`(mahjong-recognizer OIDC 만, models/ · evalsets/ 읽기만, 시뮬레이터로 확인).
 - 측정은 metrics 표 18. **12-21 끝:** 서버 PR #1(267f227) CI test · eval 통과 → 사용자 "병합해" → master d159260 운영 배포 · 확인 측정 localroles 46/46. 앱 커밋 fc2433a · 6b1a08b 와 이 기록(push 안 함). 다음 후보(사용자 결정): 4 운영 감시 · 5 재학습 자동화 — 실사용 데이터가 없어 보류 제안.
+- **12-21 밤 덧붙임 — 과거 학습 이력 되채움(사용자 "예전 학습 기록들로 적용했다 치고 기록"):** `experiments/mlops/mlflow_history.py`(커밋 전) 가 캐글 · 로컬 학습 결과 파일로 같은 mlflow.db 에 실험 넷 `history-tile-det`(검출 1 ~ 9회차 · fb, 58 run, 에폭 곡선) · `history-zone-pose`(10) · `history-tile-cls`(cls1 ~ 7, 84) · `history-tile-roles`(37) 를 만듦 — 189 run, 모두 tag `backfilled=true` · `source_path`, 값은 파일 그대로 · 시각은 원래 학습 시각(캐글 out mtime 은 UTC 라 9시간 고침, 근거 tag `time_source`), 운영에 들어간 7개는 `adopted=yes` · `tile_models_run_id` 로 이음. 측정이 아니라 metrics.md 는 안 고침.
 
 **★★★ 2026-11-27 저녁 — 포트폴리오 슬라이드 다듬기(프로젝트는 끝났고, 지금 하는 일은 슬라이드뿐). 새 세션이 "포트폴리오 이어서" 를 받으면 이 문단부터.**
 
