@@ -277,3 +277,21 @@ def fov_footprint_seat0(prm: Params, z_plane: float, n: int = 60) -> list[np.nda
                 pts.append(ps.lens + 400 * h / np.linalg.norm(h))
         out.append(np.array(pts))
     return out
+
+
+def hfov_needed(prm: Params, hi: float = 240.0, step: float = 1.0) -> dict:
+    """지금 배치 · 거리에서 손패 14장이 모두 '온전'(앞면 네 끝까지 영상 안)이 되는 가장 작은 가로 화각.
+    세로 화각 · 화소 수는 그대로 두고 가로 화각만 키운다(가로 화소가 넓은 각에 퍼져 패 화소 폭은 줄어든다).
+    테두리 가림은 계산에서 뺀다(벽 매립 카메라는 가림이 거의 없음). 핀홀은 180° 미만까지만 본다."""
+    import copy
+    q = copy.deepcopy(prm)
+    top = min(hi, 179.0) if q.camera.projection == "pinhole" else hi
+    h = q.camera.hfov
+    while h <= top + 1e-9:
+        q.camera.hfov = h
+        recs = coverage(q)[0]
+        if all(r["full"] for r in recs):
+            return {"hfov": h, "min_px_w": min(r["px_w"] for r in recs),
+                    "worst_view": max(r["view_deg"] for r in recs)}
+        h += step
+    return {"hfov": None, "min_px_w": float("nan"), "worst_view": float("nan")}

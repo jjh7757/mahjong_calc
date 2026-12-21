@@ -1,5 +1,8 @@
 """테두리(기계 상자를 두르는 새 틀) + 화면 받침 — 매개변수 뼈대.
 
+rim.style = shell(개념도, 기본) 이면 몸통은 shell.py 의 껍데기, 화면 side_flush 는 껍데기 면 매립.
+아래 설명은 rim.style = box_rim(legacy) 의 단면이다.
+
 단면(자리 0, 바깥 → 안):
   윗덩어리: 펠트 높이 ~ 펠트 + h_above_felt, 안쪽 벽(inner_half) ~ 바깥 끝(outer_half).
            안쪽 턱(lip_overhang)이 기계 상자 윗면 가장자리 위에 얹힌다.
@@ -111,6 +114,11 @@ def displays_seat0(prm: Params) -> dict:
     cuts = []
     if d.option in ("corner_top_tilt", "corner_arm"):
         mid = (oh + inner) / 2
+        if r.style == "shell":   # 껍데기는 모서리가 깎였으므로 모서리 윗띠의 대각선 가운데에 세움
+            import shell as shell_mod
+            _, hA, cA = shell_mod.levels(prm)["A"]
+            dd = (inner * math.sqrt(2) + (2 * hA - cA) / math.sqrt(2)) / 2
+            mid = dd / math.sqrt(2)
         xy = np.array([mid + d.corner_offset_x, -mid + d.corner_offset_y])
         n, xd = _panel_frame(prm, xy, tilt)
         c = np.array([xy[0], xy[1], rt])
@@ -146,6 +154,9 @@ def displays_seat0(prm: Params) -> dict:
 
 
 def displays(prm: Params) -> list[dict]:
+    if prm.display.option == "side_flush":
+        import shell as shell_mod
+        return shell_mod.flush_displays(prm)
     d0 = displays_seat0(prm)
     out = []
     for k in range(4):
@@ -158,6 +169,9 @@ def displays(prm: Params) -> list[dict]:
 
 
 def display_rim_cuts(prm: Params) -> list[Part]:
+    if prm.display.option == "side_flush":
+        import shell as shell_mod
+        return shell_mod.flush_display_cuts(prm)
     d0 = displays_seat0(prm)
     return [seat_rotate(c, k) for k in range(4) for c in d0["cuts"]]
 
@@ -170,7 +184,14 @@ def _quadrant(k: int) -> Part:
 
 
 def build_rim(prm: Params) -> list[tuple[str, Part]]:
-    """테두리 조각 목록 [(이름, 입체)]. split='one' 이면 하나."""
+    """테두리 조각 목록 [(이름, 입체)]. split='one' 이면 하나(껍데기는 위 · 아래 둘)."""
+    if prm.rim.style == "shell":
+        import shell as shell_mod
+        from base import pedestal_top_half
+        body = shell_mod.shell_body(prm, pedestal_top_half(prm) + prm.shell.floor_hole_clear)
+        for c in rim_cuts_for_cameras(prm) + display_rim_cuts(prm):
+            body -= c
+        return shell_mod.split_shell(prm, body)
     body = rim_body(prm)
     for c in rim_cuts_for_cameras(prm) + display_rim_cuts(prm):
         body -= c

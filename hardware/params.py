@@ -37,9 +37,12 @@ def p(value, status: str, note: str, source: str = ""):
 
 
 # ---------------------------------------------------------------- 선택지
+# 각 묶음의 첫 값이 개념도(concept 프리셋) 기본값이다.
+PRESETS = ("concept", "legacy")
+RIM_STYLES = ("shell", "box_rim")
 CAMERA_LAYOUTS = ("center1", "two_per_side", "rim_top_angled")
-DISPLAY_OPTIONS = ("corner_top_tilt", "corner_arm", "side_face_tilt")
-BASE_TYPES = ("center_column", "four_legs")
+DISPLAY_OPTIONS = ("side_flush", "corner_top_tilt", "corner_arm", "side_face_tilt")
+BASE_TYPES = ("box_pedestal", "center_column", "four_legs")
 RIM_SPLITS = ("one", "four")
 PROJECTIONS = ("equidistant", "pinhole")
 EDGE_COMPUTERS = ("jetson", "minipc")
@@ -68,7 +71,7 @@ class MechBox:
     lift_len: float = p(380.0, MEASURE, "패산 올림판 구멍 길이(패산 방향)", "짐작: 17더미 357 + 여유")
     lift_w: float = p(40.0, MEASURE, "패산 올림판 구멍 폭", "짐작: 패 높이 28 + 여유")
     lift_depth: float = p(200.0, MEASURE, "올림판 구동부가 펠트 아래로 차지하는 깊이", "짐작")
-    wall_center_dist: float = p(215.0, MEASURE, "탁자 중심 ~ 패산 중심선 거리(올림판 구멍 중심)", "짐작")
+    wall_center_dist: float = p(184.0, MEASURE, "탁자 중심 ~ 패산 중심선 거리(올림판 구멍 중심)", "12-21 유튜브 AMOS 탁 사진 원근 추정: 벽 ~ 올림판 가장자리 약 137mm → 335 - 137 - 14 — 실측으로 고칠 것")
     console_r: float = p(80.0, MEASURE, "가운데 조작부(주사위 · 버튼) 원기둥 반지름", "짐작")
     console_h: float = p(20.0, MEASURE, "가운데 조작부가 펠트 위로 솟은 높이", "짐작")
     turntable_r: float = p(270.0, MEASURE, "안쪽 회전판(섞는 부분) 부피 반지름", "짐작")
@@ -87,7 +90,7 @@ class Tiles:
     hand_count: int = p(14, PUBLIC, "세운 손패 장수(13 + 뽑은 패 1)", "리치 마작 규칙")
     tile_gap: float = p(0.5, ESTIMATE, "손패 사이 틈", "짐작")
     drawn_gap: float = p(10.0, ESTIMATE, "뽑은 패를 떼어 두는 틈", "사용자 설명(약 10mm)")
-    hand_row_center_dist: float = p(280.0, MEASURE, "탁자 중심 ~ 세운 손패 중심선 거리", "짐작 — 매장 사진 · 실측으로 고칠 것")
+    hand_row_center_dist: float = p(232.8, MEASURE, "탁자 중심 ~ 세운 손패 중심선 거리", "12-21 유튜브 AMOS 탁 사진 원근 추정: 안쪽 벽 ~ 손패 앞면 약 94mm(범위 80~110) → 335.05 - 94 - 8.25 — 실측으로 고칠 것")
     wall_stacks: int = p(17, PUBLIC, "한 변 패산 더미 수(2단)", "리치 마작 136장")
     wall_layers: int = p(2, PUBLIC, "패산 단 수", "리치 마작")
 
@@ -104,9 +107,10 @@ class Tiles:
 # ---------------------------------------------------------------- 테두리(우리가 새로 만듦)
 @dataclass
 class Rim:
-    outer_w: float = p(830.0, ESTIMATE, "새 테두리 바깥 가로 = 세로(원래 탁자와 같게 둠)", "AMOS JP2 830 을 따름")
-    corner_r: float = p(20.0, ESTIMATE, "테두리 바깥 모서리 반지름", "짐작")
-    h_above_felt: float = p(50.0, ESTIMATE, "테두리 윗면이 펠트보다 높은 정도 — 카메라 보드 38mm 를 세워 넣으려고 잡음(원래 테두리보다 높을 수 있음)", "설계값")
+    style: str = p("shell", CHOICE, "shell = 개념도처럼 기계 상자를 통째로 감싸는 껍데기(윗띠 · 비스듬한 면 · 치마 · 모서리 큰 깎은 면), box_rim = 옛 뼈대(상자 위 테두리 + 짧은 치마, 상자가 보임)", "개념도(12-21 사용자 그림)")
+    outer_w: float = p(900.0, ESTIMATE, "바깥 가로 = 세로(껍데기 가장 넓은 곳). legacy 프리셋은 830", "개념도 비율 짐작 ~900, 대안 MJ-REVO Pro 890")
+    corner_r: float = p(20.0, ESTIMATE, "box_rim 바깥 모서리 반지름(shell 은 깎은 면이라 안 씀)", "짐작")
+    h_above_felt: float = p(45.0, ESTIMATE, "테두리 윗면(안쪽 낮은 벽)이 펠트보다 높은 정도 — 카메라 보드 38mm 를 벽 안에 세워 넣으려고 잡음. legacy 는 50", "설계값")
     lip_overhang: float = p(15.0, MEASURE, "테두리 안쪽 턱이 기계 상자 윗면 가장자리를 덮는 폭(펠트 밖 테두리 자리)", "짐작")
     box_clearance: float = p(3.0, ESTIMATE, "치마(아래로 내린 부분) 안쪽 벽과 기계 상자 옆면 틈", "설계값")
     skirt_depth: float = p(80.0, MEASURE, "치마가 펠트 아래로 내려가는 깊이(상자 체결점 높이에 맞출 것)", "짐작")
@@ -128,10 +132,62 @@ class Rim:
         return self.outer_w / 2
 
 
+# ---------------------------------------------------------------- 껍데기(rim.style = shell, 개념도)
+@dataclass
+class Shell:
+    """개념도의 한 덩어리 바깥 껍데기. 단면(바깥 → 아래):
+    안쪽 낮은 벽 → 평평한 윗띠 → 작은 모서리 깎음 → 화면이 박히는 비스듬한 면 → 곧은 치마 → 안으로 들어가는 밑 깎음 → 바닥판.
+    평면은 모서리를 크게 깎은 팔각형이고, 높이마다 깎은 크기가 달라 모서리에 삼각 면이 생긴다(개념도처럼)."""
+    top_band_w: float = p(50.0, ESTIMATE, "평평한 윗띠 폭(안쪽 벽 ~ 윗띠 바깥 끝)", "개념도 비율 짐작")
+    edge_bevel_w: float = p(13.0, ESTIMATE, "윗띠 바깥 작은 깎음 가로", "설계값")
+    edge_bevel_h: float = p(10.0, ESTIMATE, "윗띠 바깥 작은 깎음 세로", "설계값")
+    face_top_drop: float = p(20.0, ESTIMATE, "윗면 ~ 화면 면 위끝 높이 차", "설계값")
+    face_h: float = p(185.0, ESTIMATE, "화면이 박히는 비스듬한 면 높이(세로)", "10인치 화면 + 틀이 들어가게 잡음")
+    face_tilt: float = p(15.0, ESTIMATE, "화면 면 기울기(수직에서, 위가 안쪽으로 눕는 각)", "개념도 짐작")
+    skirt_h: float = p(85.0, ESTIMATE, "화면 면 아래 곧은 치마 높이", "개념도 비율 짐작")
+    bottom_step_in: float = p(50.0, ESTIMATE, "밑 깎음이 안으로 들어가는 폭(바닥판 가장자리)", "개념도 짐작")
+    floor_gap: float = p(8.0, ESTIMATE, "기계 상자 밑면 ~ 껍데기 바닥판 윗면 틈", "설계값")
+    wall_t: float = p(4.0, ESTIMATE, "껍데기 벽 두께(FRP · ABS 짐작)", "설계값")
+    inner_wall_t: float = p(6.0, ESTIMATE, "펠트 쪽 안쪽 벽 두께(카메라 창이 뚫림)", "설계값")
+    c_top: float = p(40.0, ESTIMATE, "윗띠 바깥 끝 모서리 깎은 크기(평면 45° 깎음의 다리 길이)", "개념도 짐작")
+    c_bevel: float = p(55.0, ESTIMATE, "작은 깎음 아래 끝 모서리 깎은 크기", "개념도 짐작")
+    c_face_top: float = p(75.0, ESTIMATE, "화면 면 위끝 모서리 깎은 크기", "개념도 짐작")
+    c_max: float = p(115.0, ESTIMATE, "가장 넓은 곳(화면 면 아래끝 · 치마) 모서리 깎은 크기", "개념도 짐작")
+    c_bottom: float = p(90.0, ESTIMATE, "바닥판 가장자리 모서리 깎은 크기", "개념도 짐작")
+    floor_hole_clear: float = p(5.0, ESTIMATE, "바닥판 가운데 구멍과 받침대 윗판 사이 틈(사방)", "설계값")
+    pad_len: float = p(60.0, ESTIMATE, "모서리 윗띠 장식 판 길이(개념도의 작은 네모 판, 꾸밈)", "개념도")
+    pad_w: float = p(14.0, ESTIMATE, "장식 판 폭", "개념도")
+    pad_h: float = p(1.5, ESTIMATE, "장식 판 두께", "개념도")
+    density: float = p(1.35, ESTIMATE, "껍데기 재료 밀도 g/cm³(FRP · ABS)", "짐작")
+
+
+# ---------------------------------------------------------------- 위 카메라 아치(개념도)
+@dataclass
+class Overhead:
+    enabled: bool = p(True, CHOICE, "위에서 내려보는 카메라 아치를 넣을지(legacy 는 False)", "개념도")
+    corner: int = p(3, CHOICE, "아치를 세울 모서리: 0 = (+X,-Y) 자리0 오른쪽, 1 = (+X,+Y), 2 = (-X,+Y), 3 = (-X,-Y) 자리0 왼쪽", "개념도(보는 사람 쪽에서 왼쪽 모서리)")
+    tube_d: float = p(30.0, ESTIMATE, "아치 관 바깥 지름", "개념도 짐작")
+    tube_wall: float = p(3.0, ESTIMATE, "아치 관 두께(속으로 선 통과)", "설계값")
+    bend_r: float = p(260.0, ESTIMATE, "관이 수직에서 수평으로 휘는 반지름(관 중심선)", "개념도 짐작")
+    base_d: float = p(56.0, ESTIMATE, "모서리 받침 원기둥 지름", "개념도 짐작")
+    base_h: float = p(40.0, ESTIMATE, "모서리 받침 높이", "개념도 짐작")
+    cam_h_above_felt: float = p(750.0, ESTIMATE, "위 카메라 렌즈 높이(펠트 위)", "짐작 — 머리에 안 닿고 펠트 전체가 들어오게")
+    head_w: float = p(90.0, ESTIMATE, "카메라 머리 가로(관 방향)", "개념도 짐작")
+    head_d: float = p(70.0, ESTIMATE, "카메라 머리 세로", "개념도 짐작")
+    head_h: float = p(45.0, ESTIMATE, "카메라 머리 높이", "개념도 짐작")
+    lens_d: float = p(32.0, ESTIMATE, "렌즈 통 지름", "짐작")
+    lens_len: float = p(15.0, ESTIMATE, "렌즈 통 길이(머리 밑으로)", "짐작")
+    hfov: float = p(90.0, ESTIMATE, "위 카메라 가로 화각(핀홀)", "흔한 광각 IP 카메라 짐작 — 데이터시트로 바꿀 것")
+    vfov: float = p(70.0, ESTIMATE, "위 카메라 세로 화각(핀홀)", "짐작")
+    h_px: int = p(3840, ESTIMATE, "가로 화소", "4K 짐작")
+    v_px: int = p(2160, ESTIMATE, "세로 화소", "4K 짐작")
+    density: float = p(2.7, ESTIMATE, "아치 재료 밀도 g/cm³(알루미늄)", "짐작")
+
+
 # ---------------------------------------------------------------- 카메라
 @dataclass
 class Camera:
-    layout: str = p("center1", CHOICE, "center1 = 변 가운데 1대, two_per_side = 변마다 ±간격 2대, rim_top_angled = 테두리 윗면에서 비스듬히 내려봄", "설계 선택")
+    layout: str = p("two_per_side", CHOICE, "center1 = 변 가운데 1대, two_per_side = 변마다 ±간격 2대, rim_top_angled = 테두리 윗면에서 비스듬히 내려봄", "설계 선택(12-21 사용자: 한 변 2대)")
     board_w: float = p(38.0, ESTIMATE, "카메라 보드 가로 = 세로(흔한 USB 카메라 보드 38×38)", "흔한 규격, 모듈 확정 뒤 공개자료로")
     board_t: float = p(8.0, ESTIMATE, "보드 + 부품 두께", "짐작")
     lens_len: float = p(15.0, ESTIMATE, "렌즈 길이(보드 ~ 렌즈 끝)", "M12 렌즈 짐작")
@@ -157,10 +213,15 @@ class Camera:
 # ---------------------------------------------------------------- 화면
 @dataclass
 class Display:
-    option: str = p("corner_top_tilt", CHOICE, "corner_top_tilt = 모서리 테두리 위 낮게 기울임, corner_arm = 모서리 기둥 위, side_face_tilt = 자기 변 오른쪽 끝 바깥 면에 덧댐", "설계 선택(위치 미정)")
-    size_inch: float = p(7.0, CHOICE, "화면 대각(인치) — 원래 LCD 보다 커야 함, 7인치 이상", "사용자 요구")
-    aspect_w: float = p(16.0, ESTIMATE, "화면비 가로", "흔한 7인치 터치 화면")
-    aspect_h: float = p(9.0, ESTIMATE, "화면비 세로", "흔한 7인치 터치 화면")
+    option: str = p("side_flush", CHOICE, "side_flush = 껍데기의 비스듬한 면에 매립(개념도), corner_top_tilt = 모서리 테두리 위 낮게 기울임, corner_arm = 모서리 기둥 위, side_face_tilt = 자기 변 오른쪽 끝 바깥 면에 덧댐(box_rim 만)", "개념도 / 설계 선택")
+    size_inch: float = p(10.1, CHOICE, "화면 대각(인치) — 원래 LCD 보다 커야 함, 7인치 이상. 개념도는 변 길이 약 1/3 의 가로 화면 → 10.1, legacy 는 7", "사용자 요구 · 개념도")
+    aspect_w: float = p(16.0, ESTIMATE, "화면비 가로", "흔한 10.1인치 터치 화면 16:10")
+    aspect_h: float = p(10.0, ESTIMATE, "화면비 세로(legacy 는 9)", "흔한 10.1인치 터치 화면 16:10")
+    flush_offset: float = p(0.0, CHOICE, "side_flush 화면 중심을 변 가운데에서 플레이어 오른쪽으로 옮긴 거리(네 자리 같은 회전 방향)", "설계 선택(12-21 사용자: 변 가운데, 개념도는 약 180 오른쪽)")
+    flush_pos: float = p(0.5, ESTIMATE, "side_flush 화면 중심 위치(화면 면 위끝 0 ~ 아래끝 1)", "설계값")
+    flush_trim: float = p(6.0, ESTIMATE, "side_flush 화면 둘레 틀(트림) 폭", "설계값")
+    flush_trim_t: float = p(3.0, ESTIMATE, "side_flush 틀 두께(면과 같은 높이로 박힘)", "설계값")
+    flush_clear: float = p(0.5, ESTIMATE, "side_flush 화면 · 틀 · 주머니 틈", "설계값")
     bezel: float = p(8.0, ESTIMATE, "테두리(베젤) 폭", "짐작")
     thickness: float = p(18.0, ESTIMATE, "화면 + 뒷면 하우징 두께", "짐작")
     tilt_corner_top: float = p(35.0, ESTIMATE, "corner_top_tilt 기울기(수평에서, 0 = 눕힘, 90 = 세움)", "설계값")
@@ -181,8 +242,11 @@ class Display:
     shoulder_drop: float = p(250.0, ESTIMATE, "눈 ~ 어깨 높이 차", "짐작")
     shoulder_side: float = p(180.0, ESTIMATE, "몸 중심 ~ 오른 어깨 옆 거리", "짐작")
     reach: float = p(600.0, ESTIMATE, "앉아서 편히 닿는 팔 길이(어깨에서)", "짐작")
+    thigh_z: float = p(600.0, ESTIMATE, "앉은 허벅지 윗면 높이(바닥에서) — 다리가 탁자 밑으로 들어가는 폭을 볼 때 씀", "짐작: 의자 450 + 허벅지 150")
 
-    def tilt(self) -> float:
+    def tilt(self, face_tilt_from_vertical: float = 15.0) -> float:
+        if self.option == "side_flush":    # 껍데기 면을 따름: 수평에서 = 90 - 수직에서
+            return 90.0 - face_tilt_from_vertical
         return {"corner_top_tilt": self.tilt_corner_top,
                 "corner_arm": self.tilt_corner_arm,
                 "side_face_tilt": self.tilt_side_face}[self.option]
@@ -230,7 +294,26 @@ class Electronics:
 
 @dataclass
 class Base:
-    type: str = p("center_column", CHOICE, "center_column = 가운데 기둥 + X 발, four_legs = 네 다리 + 가로대", "설계 선택")
+    type: str = p("box_pedestal", CHOICE, "box_pedestal = 넓은 네모 속 빈 기둥 + 큰 점검 구멍 + 넓은 바닥판 · 작은 발 4개(개념도), center_column = 가운데 기둥 + X 발, four_legs = 네 다리 + 가로대", "개념도 / 설계 선택")
+    ped_column_w: float = p(380.0, ESTIMATE, "box_pedestal 기둥 바깥 가로 = 세로(탁자 폭의 약 42%)", "개념도 비율 짐작")
+    ped_column_t: float = p(3.0, ESTIMATE, "box_pedestal 기둥 벽 두께(강판)", "설계값")
+    ped_column_chamfer: float = p(25.0, ESTIMATE, "box_pedestal 기둥 세로 모서리 깎음", "개념도")
+    ped_plate_w: float = p(600.0, ESTIMATE, "box_pedestal 바닥판 가로 = 세로", "개념도 짐작 · 넘어짐 여유")
+    ped_plate_t: float = p(12.0, ESTIMATE, "box_pedestal 바닥판 두께(강판)", "설계값")
+    ped_plate_chamfer: float = p(30.0, ESTIMATE, "바닥판 평면 모서리 깎음", "개념도")
+    ped_foot_d: float = p(50.0, ESTIMATE, "작은 발 지름", "개념도")
+    ped_foot_h: float = p(15.0, ESTIMATE, "작은 발 높이", "개념도")
+    ped_foot_inset: float = p(45.0, ESTIMATE, "발 중심이 바닥판 끝에서 안쪽으로 들어간 거리", "설계값")
+    ped_flange_margin: float = p(30.0, ESTIMATE, "기둥 윗판이 볼트 자리 밖으로 더 나간 폭(윗판 = 볼트 간격 + 2×이 값)", "설계값")
+    ped_flange_t: float = p(10.0, ESTIMATE, "기둥 윗판(고리) 두께(기계 상자 밑면과 볼트 체결)", "설계값")
+    ped_open_w: float = p(240.0, ESTIMATE, "기둥 네 면 점검 구멍 가로", "개념도(안의 PoE 스위치 · 엣지 컴퓨터가 보임)")
+    ped_open_h: float = p(220.0, ESTIMATE, "점검 구멍 세로", "개념도")
+    ped_open_z: float = p(30.0, ESTIMATE, "점검 구멍 밑변 높이(바닥판 윗면에서)", "설계값")
+    ped_shelf_z: float = p(40.0, ESTIMATE, "전자 부품 선반 높이(바닥판 윗면에서)", "설계값")
+    ped_shelf_t: float = p(3.0, ESTIMATE, "전자 부품 선반 두께", "설계값")
+    steel_density: float = p(7.85, PUBLIC, "강 밀도 g/cm³", "일반 강")
+    mech_mass: float = p(32.0, MEASURE, "재사용할 기계 상자만의 질량(JP2 42kg 에서 원래 테두리 · 다리를 뺀 짐작)", "짐작 — 뜯고 잴 것")
+    elec_mass: float = p(4.0, ESTIMATE, "전자 부품 · 화면 · 카메라 · 선 질량 합", "짐작")
     top_plate_t: float = p(12.0, ESTIMATE, "윗판 두께(기계 상자 밑면과 볼트 체결)", "설계값")
     top_plate_inset: float = p(30.0, ESTIMATE, "윗판이 기계 상자 밑면보다 안쪽으로 들어간 폭", "설계값")
     column_w: float = p(260.0, ESTIMATE, "가운데 기둥 바깥 가로 = 세로(각관)", "전자 상자 탑이 들어가게 잡음")
@@ -245,7 +328,7 @@ class Base:
     bolt_pattern: float = p(500.0, MEASURE, "윗판 ~ 기계 상자 밑면 볼트 4개 정사각 간격", "짐작 — 상자 밑면 체결점 실측")
     cable_hole_d: float = p(60.0, ESTIMATE, "윗판 가운데 선 통과 구멍", "설계값")
     column_elec_z: float = p(120.0, ESTIMATE, "기둥 안 전자 상자 밑면 높이(바닥에서)", "설계값")
-    total_mass: float = p(55.0, ESTIMATE, "조립된 탁자 전체 질량(기계 상자 + 새 테두리 · 받침대)", "JP2 42kg + 추가분 짐작")
+    total_mass: float = p(55.0, ESTIMATE, "조립된 탁자 전체 질량 — box_rim(legacy) 일 때만 씀. shell 은 부피 × 밀도로 계산", "JP2 42kg + 추가분 짐작")
     lean_force: float = p(300.0, ESTIMATE, "테두리 끝에 사람이 기대는 힘(아래로)", "짐작 약 30kgf")
 
 
@@ -264,13 +347,16 @@ class Params:
     mech: MechBox = field(default_factory=MechBox)
     tiles: Tiles = field(default_factory=Tiles)
     rim: Rim = field(default_factory=Rim)
+    shell: Shell = field(default_factory=Shell)
     camera: Camera = field(default_factory=Camera)
     display: Display = field(default_factory=Display)
+    overhead: Overhead = field(default_factory=Overhead)
     elec: Electronics = field(default_factory=Electronics)
     base: Base = field(default_factory=Base)
     fast: Fasteners = field(default_factory=Fasteners)
 
     def validate(self) -> None:
+        assert self.rim.style in RIM_STYLES, self.rim.style
         assert self.camera.layout in CAMERA_LAYOUTS, self.camera.layout
         assert self.display.option in DISPLAY_OPTIONS, self.display.option
         assert self.base.type in BASE_TYPES, self.base.type
@@ -278,11 +364,34 @@ class Params:
         assert self.camera.projection in PROJECTIONS, self.camera.projection
         assert self.elec.edge_computer in EDGE_COMPUTERS, self.elec.edge_computer
         assert self.display.size_inch >= 7.0, "화면은 7인치 이상이어야 함"
+        assert self.overhead.corner in (0, 1, 2, 3), self.overhead.corner
+        if self.display.option == "side_flush":
+            assert self.rim.style == "shell", "side_flush 화면은 껍데기(rim.style=shell)의 비스듬한 면이 있어야 함"
+        if self.display.option == "side_face_tilt":
+            assert self.rim.style == "box_rim", "side_face_tilt 는 box_rim 에만(껍데기 바깥에 선반을 덧댈 수 없음)"
+
+
+def make_params(preset: str = "concept") -> Params:
+    """프리셋. concept = 개념도 구조(기본값 그대로), legacy = 12-21 첫 뼈대(상자 위 테두리 · 7인치 모서리 화면 · 가운데 기둥)."""
+    assert preset in PRESETS, preset
+    prm = Params()
+    if preset == "legacy":
+        prm.camera.layout = "center1"
+        prm.rim.style = "box_rim"
+        prm.rim.outer_w = 830.0
+        prm.rim.h_above_felt = 50.0
+        prm.display.option = "corner_top_tilt"
+        prm.display.size_inch = 7.0
+        prm.display.aspect_h = 9.0
+        prm.base.type = "center_column"
+        prm.overhead.enabled = False
+    return prm
 
 
 # ---------------------------------------------------------------- 표 찍기
 GROUP_KO = {"table": "기준 탁자", "mech": "기계 상자", "tiles": "패 · 손패", "rim": "테두리",
-            "camera": "카메라", "display": "화면", "elec": "전자 상자", "base": "받침대",
+            "shell": "껍데기", "camera": "손패 카메라", "display": "화면", "overhead": "위 카메라 아치",
+            "elec": "전자 부품", "base": "받침대",
             "fast": "체결"}
 
 
