@@ -124,7 +124,14 @@ def mlflow_setup():
     return mlflow, client
 
 
-def commit_date(server: Path, sha: str) -> str:
+def family(m: dict) -> str:
+    """등록 모델 이름 — FAMILY 에 없는 새 이름(retrain.py 가 더한 항목)은 등록부 mlflow.model_name 을 따른다."""
+    return FAMILY.get(m["name"]) or m["mlflow"]["model_name"]
+
+
+def commit_date(server: Path, sha: str | None) -> str:
+    if not sha:  # retrain.py 가 더한 항목은 병합 전까지 introduced_commit 이 null — 맨 뒤로
+        return "9999"
     r = subprocess.run(["git", "-C", str(server), "show", "-s", "--format=%cI", sha], capture_output=True, text=True)
     return r.stdout.strip() or "9999"
 
@@ -162,14 +169,14 @@ def backfill(reg_path: Path) -> None:
     models = sorted(reg["models"], key=lambda m: (commit_date(server, m["provenance"]["introduced_commit"]), m["name"]))
     for m in models:
         onnx = server / m["file"]
-        model_name = FAMILY[m["name"]]
+        model_name = family(m)
         pv = m["provenance"]
         run = find_run(client, exp.experiment_id, m["sha256"])
         if run is None:
             with mlflow.start_run(experiment_id=exp.experiment_id, run_name=m["name"]) as r:
                 mlflow.log_params({
                     "train_script": pv.get("train_script") or "null", "export_script": pv.get("export_script") or "null",
-                    "data": pv.get("data") or "null", "introduced_commit": pv["introduced_commit"], "last_commit": pv.get("last_commit") or "null",
+                    "data": pv.get("data") or "null", "introduced_commit": (pv["introduced_commit"] or "null"), "last_commit": pv.get("last_commit") or "null",
                 })
                 tags = {"sha256": m["sha256"], "file": m["file"], "status": m["status"], "bytes": str(m["bytes"]), "env": m.get("env") or "null",
                         "role": m["role"], "metrics_tables": ",".join(pv.get("metrics_tables") or []) or "null", "registered_model": model_name}
@@ -190,7 +197,7 @@ def backfill(reg_path: Path) -> None:
         if v is None:
             v = client.create_model_version(model_name, source=f"runs:/{run_id}/model", run_id=run_id,
                                             tags={"sha256": m["sha256"], "file": m["file"], "status": m["status"],
-                                                  "introduced_commit": pv["introduced_commit"]},
+                                                  "introduced_commit": (pv["introduced_commit"] or "null")},
                                             description=m["role"])
             print("  버전 등록", model_name, v.version)
         else:
@@ -199,7 +206,7 @@ def backfill(reg_path: Path) -> None:
         m["mlflow"] = {"model_name": model_name, "version": int(v.version)}
     # alias: 운영(active)이 있는 이름은 production 을 그 버전에, 없으면 지움
     for model_name in sorted(set(FAMILY.values())):
-        act = [m for m in reg["models"] if FAMILY[m["name"]] == model_name and m["status"] == "active"]
+        act = [m for m in reg["models"] if family(m) == model_name and m["status"] == "active"]
         if len(act) > 1:
             raise SystemExit(f"{model_name} 에 active 가 둘 이상: {[m['name'] for m in act]}")
         if act:

@@ -86,6 +86,10 @@ app.*.map.json
 # MLOps: MLflow 추적 저장소(sqlite)·산출물(ONNX 사본) — experiments/mlops/mlflow_backfill.py 로 다시 만듦. 평가 세트 사진은 위 *.jpg 줄로 빠짐
 /experiments/mlops/mlflow.db
 /experiments/mlops/mlartifacts/
+# MLOps 5: 재학습 실행 폴더(experiments/mlops/retrain.py — 데이터셋·캐글 출력·state.json)
+/experiments/mlops/retrain_runs/
+# MLOps 다시 돌리기(replay) 판독 캐시 · 결과(experiments/mlops/replay_history.py)
+/experiments/mlops/replay_runs/
 
 # 마블리에서 읽어 온 멤버 · 대국 기록(실명, 커밋하지 않음)
 /experiments/mavely/results/
