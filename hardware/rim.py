@@ -21,7 +21,7 @@ import numpy as np
 from build123d import (Align, Axis, Box, Cylinder, Part, Plane, Polygon, Pos, Rectangle,
                        RectangleRounded, extrude)
 
-from camera import rim_cuts_for_cameras
+from camera import camera_pods, rim_cuts_for_cameras
 from params import Params
 from table_envelope import felt_z, seat_matrix, seat_rotate
 
@@ -189,7 +189,10 @@ def build_rim(prm: Params) -> list[tuple[str, Part]]:
         import shell as shell_mod
         from base import pedestal_top_half
         body = shell_mod.shell_body(prm, pedestal_top_half(prm) + prm.shell.floor_hole_clear)
-        for c in rim_cuts_for_cameras(prm) + display_rim_cuts(prm):
+        pods = camera_pods(prm)             # 테두리 위 카메라 턱(rim_top_low) — 껍데기와 한 몸. 떼는 덮개(joined)면 받침만
+        if pods:
+            body = body + pods - rim_cuts_for_cameras(prm)
+        for c in ([] if pods else rim_cuts_for_cameras(prm)) + display_rim_cuts(prm):
             body -= c
         return shell_mod.split_shell(prm, body)
     body = rim_body(prm)

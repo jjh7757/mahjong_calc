@@ -10,6 +10,7 @@
 높이마다 모서리를 c 만큼 45° 로 깎은 팔각형을 두고 '곧은 선 잇기(ruled loft)' 로 이어 모서리에 삼각 면을 만든다.
 속은 wall_t 만큼 안으로 줄인 팔각형 잇기로 파내고, 펠트 쪽 안쪽 벽(inner_wall_t)만 남긴다.
 바닥판 가운데는 받침대 윗판이 지나가는 구멍.
+손패 카메라를 테두리 위에 낮게 얹는 배치(camera.layout = rim_top_low)면 변마다 가운데 30 cm 의 벽 · 윗띠를 낮춘다(low_notch).
 나누기: 화면 면 아래끝(D) 높이에서 위 · 아래로 가르고, rim.split = four 면 모서리 대각선으로 네 조각씩.
 """
 
@@ -18,7 +19,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from build123d import Align, Box, Part, Plane, Polygon, Pos, Rot, loft
+from build123d import Align, Box, Cylinder, Part, Plane, Polygon, Pos, Rot, extrude, loft
 
 from params import Params
 from table_envelope import box_bottom_z, felt_z, seat_matrix, seat_rotate
@@ -80,6 +81,47 @@ def _loft(lv: list[tuple[float, float, float]]) -> Part:
     return loft(secs, ruled=True)
 
 
+# ---------------------------------------------------------------- 낮춘 벽(camera.layout = rim_top_low)
+def side_prism(pts, half: float, x0: float = 0.0) -> Part:
+    """자리 0 단면 다각형 [(가운데에서 바깥 거리 h, 높이 z)] 을 변 방향으로 x0 ± half 만큼 늘인 기둥."""
+    return extrude(Plane(origin=(x0, 0, 0), x_dir=(0, -1, 0), z_dir=(-1, 0, 0)) * Polygon(*pts, align=None), half, both=True)
+
+
+def low_surface(prm: Params) -> list[tuple[float, float]]:
+    """낮춘 테두리 윗면의 단면 꺾은선 [(가운데에서 바깥 거리 h, 높이 z)]: 벽면 → 꺾이는 곳 → 윗띠 바깥 끝 A."""
+    c, fz, inner = prm.camera, felt_z(prm), prm.rim.inner_half(prm.mech)
+    T, hA, _ = levels(prm)["A"]
+    return [(inner, fz + c.notch_wall_h), (inner + c.notch_back, fz + c.notch_back_h), (hA, T)]
+
+
+def low_notch(prm: Params) -> tuple[Part, Part]:
+    """자리 0 의 낮춘 벽 (더할 살, 파낼 것). 단면의 낮춘 면은 꺾은선 (벽면, notch_wall_h) → (notch_back 뒤, notch_back_h) → 윗띠 바깥 끝 A.
+    정면에서는 사다리꼴(바닥 쪽 반폭 notch_half, 윗면 높이에서 + notch_ramp). 살은 낮춘 면 아래와 양끝 벽 바깥에 면에 수직으로 wall_t 두께."""
+    c, t = prm.camera, prm.shell.wall_t
+    inner = prm.rim.inner_half(prm.mech)
+    T, hA, _ = levels(prm)["A"]
+    surf = low_surface(prm)
+    assert surf[0][1] < surf[1][1] < T and inner < surf[1][0] < hA, "낮춘 벽 단면 순서가 꼬임 — notch_* 확인"
+    k = c.notch_ramp / (T - surf[0][1])                       # 양끝 벽: 높이 1 에 옆으로 벌어지는 폭
+    up = 20.0                                                 # 윗면 위로 넉넉히 파냄
+
+    def front(grow, z0, z1):
+        """정면 사다리꼴(양끝 벽을 grow 만큼 바깥으로)을 벽 ~ 윗띠 바깥 끝까지 늘인 기둥."""
+        x = lambda z: c.notch_half + k * (z - surf[0][1]) + grow
+        sk = Polygon((-x(z0), z0), (x(z0), z0), (x(z1), z1), (-x(z1), z1), align=None)
+        return extrude(Plane(origin=(0, 0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * sk, hA + 20)
+
+    # 낮춘 면을 아래로 t 만큼(면에 수직) 옮긴 꺾은선
+    g = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(surf, surf[1:])]
+    d = [t * math.hypot(1.0, s) for s in g]
+    hm = (surf[0][1] - d[0] - g[0] * surf[0][0] - surf[1][1] + d[1] + g[1] * surf[1][0]) / (g[1] - g[0])
+    low = [(surf[0][0], surf[0][1] - d[0]), (hm, surf[1][1] - d[1] + g[1] * (hm - surf[1][0])), (hA, T - d[1])]
+    z0 = low[0][1] - 1.0
+    fill = side_prism([(inner, T), *low, (hA, T)], 400.0) & front(t * math.hypot(1.0, k), z0, T)
+    cut = side_prism([(inner - 1, T + up), (inner - 1, surf[0][1]), *surf, (hA, T + up)], 400.0) & front(0.0, z0, T + up)
+    return fill, cut
+
+
 def shell_body(prm: Params, floor_hole_half: float) -> Part:
     s, r = prm.shell, prm.rim
     L = levels(prm)
@@ -105,6 +147,13 @@ def shell_body(prm: Params, floor_hole_half: float) -> Part:
     body = outer - cavity
     body -= Pos(0, 0, fz - 1) * Box(2 * inner, 2 * inner, T - fz + 5, align=A_MIN)  # 펠트 구멍
     body -= Pos(0, 0, zF - 1) * Box(2 * floor_hole_half, 2 * floor_hole_half, t + 2, align=A_MIN)
+    if prm.camera.layout == "rim_top_low":
+        fill, cut = low_notch(prm)
+        body = body + [seat_rotate(fill, k) for k in range(4)] - [seat_rotate(cut, k) for k in range(4)]
+    if prm.overhead.enabled:      # 위 카메라 선 구멍: 아치 받침 바로 밑 윗띠
+        import arch as arch_mod
+        bc = arch_mod.geometry(prm)["base_c"]
+        body -= Pos(bc[0], bc[1], T - t - 1) * Cylinder(prm.overhead.cable_hole_d / 2, t + 2, align=A_MIN)
     return body
 
 
@@ -128,19 +177,32 @@ def corner_pads(prm: Params, skip_corner: int | None) -> list[tuple[str, Part]]:
 
 
 # ---------------------------------------------------------------- 매립 화면(side_flush)
+def face_frame(prm: Params) -> dict:
+    """자리 0 화면 면(C~D)의 좌표 틀: top · bot(변 가운데 위 · 아래 끝), n(바깥), up(면 위쪽), right(플레이어 오른쪽),
+    flat_half(모서리 깎은 면이 시작하기 전까지의 반길이)."""
+    L = levels(prm)
+    zC, hC, cC = L["C"]
+    zD, hD, cD = L["D"]
+    top = np.array([0.0, -hC, zC])
+    bot = np.array([0.0, -hD, zD])
+    n = np.array([0.0, -(zC - zD), hD - hC]); n /= np.linalg.norm(n)
+    up = (top - bot) / np.linalg.norm(top - bot)
+    return {"top": top, "bot": bot, "n": n, "up": up, "right": np.array([1.0, 0.0, 0.0]),
+            "len": float(np.linalg.norm(top - bot)), "flat_half": min(hC - cC, hD - cD)}
+
+
+def on_face_box(F: dict, center, w: float, h: float, depth: float, off: float = 0.0) -> Part:
+    """화면 면에 나란한 상자: 바깥쪽 면이 center - n·off 에 있고 안쪽으로 depth."""
+    c = np.asarray(center, float) - F["n"] * (off + depth / 2)
+    return Plane(origin=tuple(c), x_dir=tuple(F["right"]), z_dir=tuple(F["n"])) * Box(w, h, depth)
+
+
 def flush_display_seat0(prm: Params) -> dict:
     """자리 0 화면: 화면 면(C~D)에 앞면을 맞춰 박는다. panel = LCD 모듈 상자, mount = 둘레 틀(트림),
     glass = 화면 유리 네 꼭짓점(그림용), cuts = 껍데기에서 파낼 주머니 · 틀 자리."""
     d, s = prm.display, prm.shell
-    L = levels(prm)
-    zC, hC, _ = L["C"]
-    zD, hD, _ = L["D"]
-    top = np.array([0.0, -hC, zC])
-    bot = np.array([0.0, -hD, zD])
-    n = np.array([0.0, -(zC - zD), hD - hC]); n /= np.linalg.norm(n)       # 바깥 · 위를 향함
-    up = (top - bot) / np.linalg.norm(top - bot)                          # 면 위쪽(안쪽 · 위)
-    right = np.array([1.0, 0.0, 0.0])                                     # 자리 0 플레이어 오른쪽
-    face_len = float(np.linalg.norm(top - bot))
+    F = face_frame(prm)
+    top, bot, n, up, right, face_len = F["top"], F["bot"], F["n"], F["up"], F["right"], F["len"]
     W, H = d.outer_wh
     tw, th = W + 2 * d.flush_trim, H + 2 * d.flush_trim
     assert th + 4 <= face_len, f"화면 + 틀 세로 {th:.0f}mm 가 화면 면 길이 {face_len:.0f}mm 보다 김 — shell.face_h 를 키울 것"
@@ -148,7 +210,7 @@ def flush_display_seat0(prm: Params) -> dict:
     # 화면이 면 안에 있는지(면 위 · 아래 끝, 모서리 깎은 면 시작 전)
     along = (c_front - top) @ (-up)
     assert along - th / 2 >= 2 and along + th / 2 <= face_len - 2, "화면 틀이 화면 면 위 · 아래로 넘침 — flush_pos 확인"
-    flat_half = min(hC - L["C"][2], hD - L["D"][2])
+    flat_half = F["flat_half"]
     assert abs(d.flush_offset) + tw / 2 <= flat_half - 3, \
         f"화면 틀 끝 {abs(d.flush_offset) + tw / 2:.0f}mm 가 모서리 깎은 면({flat_half:.0f}mm)에 걸림 — flush_offset 을 줄일 것"
 
@@ -190,7 +252,6 @@ def flush_display_cuts(prm: Params) -> list[Part]:
 def _quadrant(k: int) -> Part:
     big = 3000.0
     tri = Polygon((0, 0), (-big, -big), (big, -big), align=None)
-    from build123d import extrude
     return seat_rotate(Pos(0, 0, -10) * extrude(tri, 4000, dir=(0, 0, 1)), k)
 
 

@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 import build
-from params import make_params
+from params import make_params, old_wiring, wall_cam_1222
 
 HERE = Path(__file__).resolve().parent
 
@@ -51,9 +51,16 @@ def tuck(prm, gap: float = 4.0):
 
 
 def original(prm):
-    """개념도 원안(12-21 오후, Aotomo 치수 · 10.1인치 · 곧은 치마)으로 되돌린다. 12-21 저녁 기본값은 V5."""
+    """개념도 원안(12-21 오후, Aotomo 치수 · 10.1인치 · 곧은 치마)으로 되돌린다. 12-21 저녁 기본값은 V5.
+
+    비교표는 고를 때(12-21) 조건 그대로 둔다 — 화면은 안마다 베젤 8 · 두께 18 로 어림(실물 8인치 도면은 12-22 에 앎),
+    전자 부품은 옛 배선(선반의 Jetson · PoE 스위치), 손패 카메라와 손패 자리도 그때 것(벽 속 2대 · 94 mm)."""
+    old_wiring(prm)
+    wall_cam_1222(prm)
     s = prm.shell
     prm.display.size_inch = 10.1
+    prm.display.module_w = prm.display.module_h = 0.0
+    prm.display.thickness = 18.0
     prm.rim.outer_w = 980.0
     s.face_top_drop, s.face_h, s.skirt_h, s.bottom_step_in = 20.0, 185.0, 85.0, 50.0
     s.skirt_in, s.c_skirt, s.c_bottom = 0.0, -1.0, 40.0

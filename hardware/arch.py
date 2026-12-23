@@ -57,6 +57,7 @@ def build_arch(prm: Params) -> list[tuple[str, Part]]:
     tube = sweep(prof, path=path)
     bc = g["base_c"]
     base = Pos(bc[0], bc[1], g["T"]) * Cylinder(o.base_d / 2, o.base_h, align=A_MIN)
+    base -= Pos(bc[0], bc[1], g["T"] - 1) * Cylinder(o.cable_hole_d / 2, o.base_h + 2, align=A_MIN)   # 선 구멍
     u = g["u"]
     ang = math.degrees(math.atan2(u[1], u[0]))
     head = Pos(0, 0, g["head_bot"]) * Rot(0, 0, ang) * Box(o.head_w, o.head_d, o.head_h, align=A_MIN)

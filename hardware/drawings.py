@@ -41,6 +41,7 @@ from build123d import Compound, GeomType, Plane, Pos, Rectangle  # noqa: E402
 import arch as arch_mod  # noqa: E402
 import base as base_mod  # noqa: E402
 import camera as cam_mod  # noqa: E402
+import harness as har_mod  # noqa: E402
 import shell as shell_mod  # noqa: E402
 import table_envelope as te  # noqa: E402
 from params import CHOICE, ESTIMATE, MEASURE, PUBLIC, STATUS_KO, Params, make_params  # noqa: E402
@@ -48,8 +49,8 @@ from params import CHOICE, ESTIMATE, MEASURE, PUBLIC, STATUS_KO, Params, make_pa
 HERE = Path(__file__).resolve().parent
 FONT = Path("C:/Windows/Fonts/malgun.ttf")
 FONT_B = Path("C:/Windows/Fonts/malgunbd.ttf")
-DATE = "2026-12-21"
-REV = "rev 0 (실측 전)"
+DATE = "2026-12-22"
+REV = "rev 1 (실측 전)"
 PROJECT = "스마트 마작 전탁 시제품 — 1차 레이아웃"
 N_SHEETS = 5
 PAPER_W, PAPER_H = 420.0, 297.0          # A3 가로
@@ -99,6 +100,14 @@ def pstat(prm: Params, *names: str) -> str:
     return out
 
 
+def disp_src(prm: Params) -> tuple[str, ...]:
+    """화면 바깥 크기의 근거 이름 — 제품 도면(module_w · module_h)을 알면 그것, 모르면 대각 · 화면비 · 베젤 어림."""
+    d = prm.display
+    if d.module_w and d.module_h:
+        return "display.module_w", "display.module_h"
+    return "display.size_inch", "display.aspect_w", "display.bezel"
+
+
 def fmtv(v: float, nd: int = 0) -> str:
     if nd == 0:
         return f"{v:.0f}"
@@ -122,6 +131,9 @@ LAYERS = {   # 이름: (색, 굵기 mm, 점선 무늬 mm 또는 None, DXF ACI)
     "FOV": ("#1f5fbf", 0.18, (2.0, 1.0), 5),
     "DISP": ("#202020", 0.35, None, 7),
     "CABLE": ("#d9731a", 0.35, (3.5, 1.2), 30),
+    "LAN": ("#1f5fd0", 0.40, None, 5),
+    "DC12": ("#c0262d", 0.40, None, 1),
+    "DC5": ("#c98a00", 0.30, None, 40),
     "OVERHEAD": ("#2e8b57", 0.35, (4.0, 1.5), 3),
     "TILE": ("#8a7a4a", 0.25, None, 42),
     "CUT": ("#000000", 0.70, None, 7),
@@ -548,7 +560,7 @@ def _legend(sh: Sheet):
         sh.text((x0 + 17, y), desc, h, va="center")
         y -= 5.2
     sh.line([(x0 + 3, y), (x0 + 15, y)], "MECH")
-    sh.text((x0 + 17, y), "보라 점선 = 기계부(Aotomo 28mm 기본형 단품, 자리 채움 — 바깥 치수는 공급사 답)", h, va="center")
+    sh.text((x0 + 17, y), "보라 점선 = 기계부(Aotomo 28mm 기본형 단품, 자리 채움 — 바깥 치수는 공급사 답, 확인 필요)", h, va="center")
     y -= 5.0
     sh.text((x0 + 3, y), "단면 해칭: 껍데기 = 오른쪽 위 빗금, 받침대 강판 = 왼쪽 위 빗금 — 공차 · 재질 · 표면처리는 DFM 에서 정함", 1.7,
             va="center", color="#333333")
@@ -673,6 +685,13 @@ def sheet2(prm: Params, B: dict, G: dict) -> Sheet:
                  mpl_hatch="", lw=0.3)
     draw_section(sh, VA, section(d0["mount"], "x", 0.0, clip), "SOLID", 0, "#7a7a7a", fill="#9a9a9a",
                  mpl_hatch="", lw=0.3)
+    HN = B["harness"]
+    bd0 = next(s for n, s in HN["parts"] if n == "변0 화면 보드")
+    draw_section(sh, VA, section(bd0, "x", 0.0, clip), "SOLID", 0, "#2e8b57", fill="#a9d6bb", mpl_hatch="", lw=0.3)
+    for n, s in HN["trunk"]:
+        if n.startswith("이음선 변0") or n == "나가는 랜선(틀 안)":
+            col_ = LAYERS["LAN" if "랜" in n else "DC12"][0]
+            draw_section(sh, VA, section(s, "x", 0.0, clip), "SOLID", 0, col_, fill=col_, mpl_hatch="", lw=0.2)
     tile0 = _tile_at(B["hands"], 0, 0.0)
     wall0 = _tile_at(B["walls"], 0, 0.0, prefix="패산0_")
     for s in (tile0, wall0):
@@ -686,7 +705,7 @@ def sheet2(prm: Params, B: dict, G: dict) -> Sheet:
     tt0 = zb + m.turntable_bottom_above_box_bottom
     tt1 = fz - m.turntable_top_below_felt
     sh.rect(*VA((-m.turntable_r, tt0)), *VA((0, tt1)), "MECH", lw=0.2)
-    sh.text(VA((-m.outer_w / 2 + 12, zb + 30)), f"기계부(Aotomo 단품 — 바깥 {m.outer_w:.0f}×{m.outer_d:.0f}×{m.height:.0f} 공급사 답)", 2.2, color=LAYERS["MECH"][0], bold=True)
+    sh.text(VA((-m.outer_w / 2 + 12, zb + 30)), f"기계부(Aotomo 단품 — 답 {m.outer_w:.0f}×{m.outer_d:.0f}×{m.height:.0f}, 확인 필요)", 2.2, color=LAYERS["MECH"][0], bold=True)
     sh.text(VA((-m.outer_w / 2 + 12, zb + 5)), "회전판 · 올림판 자리(점선)는 짐작 — 외형도 받은 뒤 고침", 1.7, color=LAYERS["MECH"][0])
     # 중심선
     sh.line([VA((0, -30)), VA((0, 870))], "CENTER")
@@ -718,11 +737,12 @@ def sheet2(prm: Params, B: dict, G: dict) -> Sheet:
     sh.text((LX, VA.y(723)), f"= 수직에서 ≒{tilt_v:.0f}° 눕힘 →", 1.9, color=ST_COL[st_t])
     reg(sh, "화면 면 기울기(수평 기준)", f"{90 - tilt_v:.0f}°", st_t, ("shell.face_tilt",))
     # 지시선
+    st_d = pstat(prm, *disp_src(prm))
     leader(sh, VA((dc[1] + 2, dc[2] + 30)), (LX, VA.y(772)), "",
-           lines=[f"화면 {prm.display.size_inch:g}인치(16:10) 매립", f"바깥 ≒{G['disp_wh'][0]:.0f}×{G['disp_wh'][1]:.0f}, 틀 ≒{prm.display.flush_trim:.0f}"],
+           lines=[f"화면 {prm.display.size_inch:g}인치(16:10) 매립",
+                  f"바깥 {ST_MARK[st_d]}{G['disp_wh'][0]:.0f}×{G['disp_wh'][1]:.0f}×{prm.display.thickness:g}, 틀 ≒{prm.display.flush_trim:.0f}"],
            h=1.8)
-    reg(sh, "화면 바깥 크기(가로 × 세로)", f"{G['disp_wh'][0]:.0f}×{G['disp_wh'][1]:.0f}", ESTIMATE,
-        ("display.size_inch", "display.aspect_w", "display.bezel"))
+    reg(sh, "화면 바깥 크기(가로 × 세로)", f"{G['disp_wh'][0]:.0f}×{G['disp_wh'][1]:.0f}", st_d, disp_src(prm))
     leader(sh, VA((-L["E"][1] + prm.shell.wall_t / 2, (L["E"][0] + L["F"][0]) / 2)), (LX, VA.y(L["E"][0] - 40)),
            f"껍데기 두께 ≒{prm.shell.wall_t:.0f}", h=1.8, status=ESTIMATE)
     reg(sh, "껍데기 벽 두께", fmtv(prm.shell.wall_t), ESTIMATE, ("shell.wall_t",))
@@ -733,11 +753,14 @@ def sheet2(prm: Params, B: dict, G: dict) -> Sheet:
     leader(sh, VA((-prm.base.ped_column_w / 2 + 1, 350)), (LX, VA.y(260)), "",
            lines=["받침대 기둥(강판 추정)", "가운데는 점검 구멍 자리"],
            h=1.8)
-    pc = [s for n, s in B["comps"] if "PoE" in n]
+    pc = [s for n, s in B["comps"] if n == "12V 어댑터"]
     if pc:
         bbp = pc[0].bounding_box()
-        leader(sh, VA((bbp.center().Y, bbp.center().Z)), (LX, VA.y(110)), "PoE 스위치(선반 위)",
+        leader(sh, VA((bbp.center().Y, bbp.center().Z)), (LX, VA.y(110)), "12V 어댑터(선반 위)",
                h=1.8, dot=True)
+    bbd = bd0.bounding_box()
+    leader(sh, VA((bbd.center().Y, bbd.center().Z)), (LX, VA.y(690)), "화면 보드(랜으로 그림을 받음)", h=1.8, dot=True)
+    leader(sh, VA((HN["seat0"]["y_tr"], HN["seat0"]["z_dc"])), (LX, VA.y(657)), "이음선(랜 · 12V)", h=1.8, dot=True)
     if tile0 is not None:
         tb = tile0.bounding_box()
         leader(sh, VA((tb.center().Y, tb.min.Z + 8)), (VA.x(-330), VA.y(712)), "손패", h=1.8, dot=True)
@@ -864,7 +887,7 @@ def sheet3(prm: Params, B: dict, G: dict) -> Sheet:
     sh = Sheet(3, "배치도(위에서)", "1:5 (작은 그림 1:20)", projection="제3각법")
     S = 5.0
     V = View(135, 166, S)
-    m, r, t, c = prm.mech, prm.rim, prm.tiles, prm.camera
+    m, r, t, c, e = prm.mech, prm.rim, prm.tiles, prm.camera, prm.elec
     L = G["L"]
     inner = G["inner"]
     oh = G["outer_half"]
@@ -930,25 +953,30 @@ def sheet3(prm: Params, B: dict, G: dict) -> Sheet:
     hd = [u2 * a * o.head_w / 2 + nrm * b * o.head_d / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     sh.line(V.pts(hd), "OVERHEAD", closed=True, lw=0.35)
     sh.circle(V((0, 0)), o.lens_d / 2 / S, "OVERHEAD", lw=0.35)
-    # 선 길(개략): 장치 뒤에서 껍데기 속(기계 상자 바깥 틈)으로 내려감(원 안 X) → 바닥판 구멍 → 받침대 기둥 안
-    gap_r = (m.outer_w / 2 + L["D"][1] - prm.shell.wall_t) / 2      # 기계 상자 옆면과 껍데기 바깥 벽 사이
-
-    def down(p0, q):
-        p0, q = np.asarray(p0, float), np.asarray(q, float)
-        if np.linalg.norm(q - p0) > 1:
-            sh.line([V(p0), V(q)], "CABLE")
-        c_ = V(q)
-        sh.circle(c_, 1.3, "CABLE", lw=0.3)
-        sh.line([c_ + (-0.9, -0.9), c_ + (0.9, 0.9)], "CABLE", lw=0.3)
-        sh.line([c_ + (-0.9, 0.9), c_ + (0.9, -0.9)], "CABLE", lw=0.3)
-
-    for k, ps in cam_mod.all_poses(prm):
-        p0 = ps.lens[:2] - _u(ps.fwd[:2]) * (c.lens_len + c.board_t)
-        down(p0, p0 - _u(ps.fwd[:2]) * (gap_r - np.linalg.norm(p0 * _u(ps.fwd[:2]))))
-    for dd in B["disp"]:
-        cc = np.asarray(dd["center"])[:2]
-        down(cc, _u(cc) * gap_r)
-    down(bc, bc)
+    # 틀 안 부품 · 선(harness.py 의 실제 자리)
+    HN = B["harness"]
+    fills = {"랜 허브": ("#1f5fd0", "#a9c6f2"), "화면 보드": ("#2e8b57", "#a9d6bb"), "분배판": ("#c98a00", "#f3d9a4")}
+    for nm, s in HN["seat0"]["bodies"].items():
+        bb = s.bounding_box()
+        q0 = [(bb.min.X, bb.min.Y), (bb.max.X, bb.min.Y), (bb.max.X, bb.max.Y), (bb.min.X, bb.max.Y)]
+        for k in range(4):
+            q = [te.seat_matrix(k)[:2, :2] @ np.array(w) for w in q0]
+            sh.hatch([V.pts(q)], color=fills[nm][0], pattern="SOLID", fill=fills[nm][1], alpha=0.85, mpl_hatch="")
+            sh.line(V.pts(q), "THIN", closed=True, color=fills[nm][0], lw=0.25)
+    lay = {har_mod.LAN: "LAN", har_mod.DC12: "DC12", har_mod.DC5: "DC5"}
+    for w in HN["paths"]:
+        if w["group"] == "틀 밖":
+            continue
+        shift = np.zeros(2)
+        if w["group"] == "이음선" and w["kind"] == har_mod.DC12:      # 위에서 보면 랜선 바로 밑이라 안쪽으로 조금 비켜 그림
+            shift = None
+        pts = [np.asarray(q)[:2] for q in w["pts"]]
+        if shift is None:
+            pts = [q * (1 - 8.0 / max(np.linalg.norm(q), 1.0)) for q in pts]
+        sh.line(V.pts(pts), lay[w["kind"]], lw=0.18 if w["group"] == "짧은 선" else None)
+    xo = [w["pts"][0][0] for w in HN["paths"] if w.get("flat")]
+    ex = V((sum(xo) / 2, -(prm.mech.outer_d / 2)))
+    sh.circle(ex, 2.6, "CUT", lw=0.4)
     fhole = base_mod.flange_half(prm) + prm.shell.floor_hole_clear
     sh.rect(*V((-fhole, -fhole)), *V((fhole, fhole)), "CABLE", lw=0.2)
     # 자리 번호 · 플레이어
@@ -987,10 +1015,10 @@ def sheet3(prm: Params, B: dict, G: dict) -> Sheet:
     M2 = te.seat_matrix(2)
     qd2 = [(M2 @ q)[:2] for q in quad0]
     xs = sorted(q[0] for q in qd2)
-    hdim(sh, V, (xs[0], oh), (xs[-1], oh), oh + 3 * S, "화면 틀 바깥 가로", ["display.size_inch", "display.bezel",
-                                                                        "display.flush_trim"], prm)
+    hdim(sh, V, (xs[0], oh), (xs[-1], oh), oh + 3 * S, "화면 틀 바깥 가로",
+         [*disp_src(prm), "display.flush_trim"], prm)
     # 그림 제목
-    sh.text((V.x(0), 281), "배치도 — 손패 카메라 · 화면 · 위 카메라 · 선 길(위에서 봄)  1:5", 3.0, ha="center", bold=True)
+    sh.text((V.x(0), 281), "배치도 — 카메라 · 화면 · 틀 안 허브와 선(위에서 봄)  1:5", 3.0, ha="center", bold=True)
 
     # ---- 오른쪽: 기호 설명
     x0, y = 253, 197
@@ -998,9 +1026,12 @@ def sheet3(prm: Params, B: dict, G: dict) -> Sheet:
     items = [
         ("cam", f"손패 카메라 8대 — 안쪽 벽 매립, 변마다 2대(변 가운데 ±{c.two_offset:.0f} ≒), 렌즈 펠트 위 ≒{c.mount_h_above_felt:.0f}"),
         ("fov", f"손패 카메라 가로 화각 ≒{c.hfov:.0f}°(그림 길이 {R:.0f}은 표시용)"),
-        ("disp", f"화면 {prm.display.size_inch}인치 16:10 매립 4대 — 변 가운데(옮김 {prm.display.flush_offset:.0f}), 바깥 ≒{W:.0f}×{H:.0f}"),
+        ("disp", f"화면 {prm.display.size_inch:g}인치 16:10 매립 4대 — 변 가운데(옮김 {prm.display.flush_offset:.0f}), 바깥 "
+                 f"{ST_MARK[pstat(prm, *disp_src(prm))]}{W:.0f}×{H:.0f}×{prm.display.thickness:g}"),
         ("ovh", f"위 카메라 아치 — 모서리 {o.corner} 받침 Ø{o.base_d:.0f} → 관 Ø{o.tube_d:.0f} → 가운데 머리, 렌즈 펠트 위 ≒{o.cam_h_above_felt:.0f}"),
-        ("cable", "선 길(개략) — 장치 뒤 원 안 X 표시에서 껍데기 속으로 내려감 → 바닥판 구멍(주황 네모, 펠트 아래) → 받침대 기둥 안"),
+        ("inrim", f"변마다 하나씩: 랜 허브 {e.hub[0]:.0f}×{e.hub[1]:.0f}×{e.hub[2]:.0f}(파랑) · 화면 보드(초록) · 분배판(노랑)"),
+        ("wires", "선: 파랑 = 랜, 빨강 = 12V, 노랑 = 5V. 변 0 → 1 → 2 → 3 을 랜 1 + 12V 1 로 이음"),
+        ("exit", "틀 밖으로 나가는 두 가닥(랜 1 + 12V 1)이 내려가는 곳 → 바닥판 구멍(주황 네모) → 받침대"),
         ("hid", f"받침대 기둥 □{prm.base.ped_column_w:.0f}(아래, 숨은선)"),
         ("mech", "올림판 · 가운데 조작부(기계부 — 자리는 짐작, 외형도 받은 뒤 고침)"),
         ("tile", "손패 14장 · 패산 17더미 2단(28 패)"),
@@ -1018,9 +1049,15 @@ def sheet3(prm: Params, B: dict, G: dict) -> Sheet:
                      pattern="SOLID", fill="#3a3f4a", mpl_hatch="")
         elif kind == "ovh":
             sh.line([(sx, y), (sx + 6, y)], "OVERHEAD")
-        elif kind == "cable":
-            sh.line([(sx, y), (sx + 4, y)], "CABLE")
-            sh.circle((sx + 5.3, y), 1.3, "CABLE", lw=0.3)
+        elif kind == "inrim":
+            for i, (c0_, c1_) in enumerate(fills.values()):
+                sh.hatch([[(sx + 2.1 * i, y - 1.1), (sx + 2.1 * i + 1.8, y - 1.1), (sx + 2.1 * i + 1.8, y + 1.1),
+                           (sx + 2.1 * i, y + 1.1)]], color=c0_, pattern="SOLID", fill=c1_, mpl_hatch="")
+        elif kind == "wires":
+            for i, ly in enumerate(("LAN", "DC12", "DC5")):
+                sh.line([(sx, y + 1.2 - 1.2 * i), (sx + 6, y + 1.2 - 1.2 * i)], ly)
+        elif kind == "exit":
+            sh.circle((sx + 3, y), 1.6, "CUT", lw=0.4)
         elif kind == "hid":
             sh.line([(sx, y), (sx + 6, y)], "HIDDEN")
         elif kind == "mech":
@@ -1049,8 +1086,8 @@ def sheet3(prm: Params, B: dict, G: dict) -> Sheet:
     vdim(sh, VI, (fx, -fy), (fx, fy), fx + 6 * 20, "위 카메라 영상 세로 범위(펠트 높이)",
          ["overhead.vfov", "overhead.cam_h_above_felt"], prm, value=2 * fy)
     sh.text((VI.x(0), VI.y(fy) + 12.5), "작은 그림: 위 카메라 영상 범위(펠트 높이, 핀홀 "
-            f"≒{o.hfov:.0f}°×{o.vfov:.0f}°)  1:20", 2.2, ha="center", bold=True)
-    sh.text((VI.x(0), VI.y(-fy) - 2.0), f"영상 가운데 {oc['mm_per_px']:.2f} mm/화소(4K 추정) · 탁자 외곽 · 펠트 함께 그림",
+            f"≒{o.hfov:g}°×{o.vfov:g}°)  1:20", 2.2, ha="center", bold=True)
+    sh.text((VI.x(0), VI.y(-max(fy, L["D"][1])) - 2.0), f"영상 가운데 {oc['mm_per_px']:.2f} mm/화소(4K 추정) · 탁자 외곽 · 펠트 함께 그림",
             1.7, ha="center", va="top", color=ST_COL[st_o])
     return sh
 
@@ -1109,8 +1146,13 @@ def sheet4(prm: Params, B: dict, G: dict) -> Sheet:
               below=z in (zo0, b.ped_foot_h))
     sh.text((VF.x(0), 274), "정면도 (자리 0 쪽에서, 숨은선 = 점선)", 2.8, ha="center", bold=True)
     sh.text((VR.x(0), 274), "우측면도 (자리 1 쪽에서)", 2.8, ha="center", bold=True)
-    sh.text((VR.x(0), 269.5), "구멍 안 앞 = 엣지 컴퓨터(+X), 점선 = 뒤쪽 퓨즈 · 스위치(-X) · 양옆 PoE · SMPS", 1.7,
+    sh.text((VR.x(0), 269.5), "구멍 안 앞 = 미니 PC(+X), 점선 = 뒤쪽 콘센트(-X) · 양옆 어댑터 둘", 1.7,
             ha="center", color="#333333")
+    for w in B["harness"]["paths"]:                 # 틀에서 내려오는 두 가닥
+        if w["group"] == "틀 밖" or w.get("flat"):
+            ly = "LAN" if w["kind"] == har_mod.LAN else "DC12"
+            sh.line([VF((q[0], q[2])) for q in w["pts"] if q[2] <= zb + 25], ly)
+            sh.line([VR((q[1], q[2])) for q in w["pts"] if q[2] <= zb + 25], ly)
     vdim(sh, VR, (b.ped_open_w / 2, zo0), (b.ped_open_w / 2, zo1), b.ped_plate_w / 2 + 30, "점검 구멍 세로",
          ["base.ped_open_h"], prm, store=False)
 
@@ -1140,7 +1182,7 @@ def sheet4(prm: Params, B: dict, G: dict) -> Sheet:
     sh.line([VP((-330, 0)), VP((330, 0))], "CENTER")
     sh.line([VP((0, -330)), VP((0, 330))], "CENTER")
     # 부품 지시선
-    lab = {"엣지": ["엣지", "컴퓨터"], "PoE": ["PoE 스위치"], "SMPS": ["12V SMPS"], "퓨즈": ["퓨즈 ·", "스위치"]}
+    lab = {"미니 PC": ["미니 PC"], "12V 어댑터": ["12V 어댑터"], "PC 어댑터": ["PC 어댑터"], "콘센트 · 스위치": ["콘센트"]}
     comp_bb = {n: next(sv for nn, sv in B["comps"] if nn == n).bounding_box() for n, _ in e.components()}
     for n, (w_, d_, h_) in e.components():        # 이름은 부품 칸 안에, 크기는 오른쪽 글에
         bb = comp_bb[n]
@@ -1153,16 +1195,16 @@ def sheet4(prm: Params, B: dict, G: dict) -> Sheet:
     sh.text((168, ty), "선반 위 부품(가로 × 세로 × 높이)", 1.8, va="top", bold=True)
     for n, (w_, d_, h_) in e.components():
         ty -= 3.3
-        side = {"엣지": "+X 면", "PoE": "-Y 면", "SMPS": "+Y 면", "퓨즈": "-X 면"}[next(kk for kk in lab if kk in n)]
+        side = dict(zip(lab, ("+X 면", "-Y 면", "+Y 면", "-X 면")))[n]
         sh.text((170, ty), f"· {n} {w_:.0f}×{d_:.0f}×{h_:.0f} — {side} 점검 구멍 쪽", 1.7, va="top")
-    sh.text((170, ty - 3.3), "  (Jetson · PoE 스위치 TL-SG116P · SMPS LRS-150-12 는 공개 사양, 퓨즈 · 스위치는 추정)", 1.6, va="top", color="#444444")
+    sh.mtext((170, ty - 3.3), ["  (12V 어댑터 GST160A12 는 사양서 값, 나머지는 추정 —", "   미니 PC 기종은 아직 안 정함)"], h=1.6, color="#444444")
     # 평면 치수
     vdim(sh, VP, (-fp, -fp), (-fp, fp), -b.ped_plate_w / 2 - 7 * S, "발 중심 간격(가로 = 세로)",
          ["base.ped_plate_w", "base.ped_foot_inset"], prm)
     vdim(sh, VP, (-b.ped_plate_w / 2, -b.ped_plate_w / 2), (-b.ped_plate_w / 2, b.ped_plate_w / 2),
          -b.ped_plate_w / 2 - 13 * S, "받침대 바닥판(가로 = 세로)", ["base.ped_plate_w"], prm, store=False)
-    hdim(sh, VP, (-(hin - 20), -50), ((hin - 20), -50), -50, "선 통과 구멍(윗판 가운데 팔각)",
-         ["base.ped_column_w", "base.ped_column_t"], prm, label="선 통과 ", tshift=0.0)
+    hdim(sh, VP, (-(hin - 20), -50), ((hin - 20), -50), -50, "윗판 가운데 구멍(팔각)",
+         ["base.ped_column_w", "base.ped_column_t"], prm, label="윗판 구멍 ", tshift=0.0)
     hole = fh + prm.shell.floor_hole_clear
     reg(sh, "껍데기 바닥판 구멍(가로 = 세로)", fmtv(2 * hole), pstat(prm, "base.bolt_pattern", "base.ped_flange_margin",
                                                            "shell.floor_hole_clear"),
@@ -1174,11 +1216,13 @@ def sheet4(prm: Params, B: dict, G: dict) -> Sheet:
         ("base.ped_column_t", "base.ped_plate_t", "base.ped_flange_t"))
     sh.text((VP.x(0), 146), f"평면 단면 C-C (z = {zc:.0f}, 선반 위 — 위에서 봄)", 2.8, ha="center", bold=True)
     # 설명 글
-    sh.mtext((168, 113), [
+    eg = B["harness"]["exit_gap"]                    # 두 가닥이 지나는 틈
+    sh.mtext((168, 109), [
         "기호: 가상선(2점 쇄선) = 위쪽 윗판 □" + f"{2 * fh:.0f} · 볼트 {prm.fast.base_bolt} 4개",
         f"  (볼트 간격 {b.bolt_pattern:.0f} 은 실측 필요), 숨은선 = 발 Ø{b.ped_foot_d:.0f}.",
-        f"선 통과: 윗판 가운데 팔각 구멍 → 껍데기 바닥판 구멍",
-        f"  □{2 * hole:.0f}(실측 필요) → 껍데기 속 → 각 장치.",
+        "선 길: 틀에서 나오는 랜 1(파랑) · 12V 1(빨강)만 지나감.",
+        f"  납작한 선이 기계부 옆 {eg['기계부 옆']:.0f} · 밑 {eg['기계부 밑']:.0f} · 윗판 둘레 {eg['받침대 윗판 둘레']:.0f} 틈으로",
+        "  내려와 점검 구멍으로. 플러그는 못 지나감(선 먼저 깖).",
         "환기: 지금 모델은 네 면 점검 구멍이 열린 채(덮개 없음).",
         "  덮개 · 환기 구멍 · 팬은 DFM 단계에서 정함.",
         f"두께(≒): 기둥 {b.ped_column_t:.0f} · 바닥판 {b.ped_plate_t:.0f} · 윗판 {b.ped_flange_t:.0f} · 선반 {b.ped_shelf_t:.0f}",
@@ -1191,56 +1235,76 @@ def sheet4(prm: Params, B: dict, G: dict) -> Sheet:
 
 
 def _block_diagram(sh, prm, x0, y0, x1, y1):
+    """전원 · 신호 개략 — 12-22 사용자 결정(2가닥): 틀 밖(미니 PC · 12V 어댑터)과 틀 안(변마다 랜 허브 · 분배판)을 잇는 선은
+    랜 1 + 12V 1 뿐이다. reports/스마트 전탁 부품 · 예산표.md 와 같게 그린다."""
+    e, v = prm.elec, prm.table.supply_v
+    red, blue, amber, black = LAYERS["DC12"][0], LAYERS["LAN"][0], LAYERS["DC5"][0], "#000000"
     sh.rect(x0, y0, x1, y1, "THIN", lw=0.3)
-    sh.text((x0 + 1.5, y1 - 1.0), "전원 · 신호 개략(안) — 카메라 PoE", 2.2, va="top", bold=True)
-    bw, bh = 30.0, 7.5
+    sh.text((x0 + 1.5, y1 - 1.0), "전원 · 신호 개략(안) — 틀 밖으로 나가는 선은 랜 1 + 12V 1, 두 가닥", 2.2, va="top", bold=True)
 
-    def box(cx, cy, s1, s2=""):
-        sh.rect(cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2, "THIN", lw=0.3)
+    def box(cx, cy, w, h, s1, s2="", col="#000000"):
+        sh.rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, "THIN", color=col, lw=0.3)
         if s2:
-            sh.text((cx, cy + 0.4), s1, 1.7, ha="center", va="bottom")
-            sh.text((cx, cy - 0.4), s2, 1.5, ha="center", va="top", color="#444444")
+            sh.text((cx, cy + 0.35), s1, 1.6, ha="center", va="bottom")
+            sh.text((cx, cy - 0.45), s2, 1.35, ha="center", va="top", color="#444444")
         else:
-            sh.text((cx, cy), s1, 1.7, ha="center", va="center")
-        return np.array([cx, cy])
+            sh.text((cx, cy), s1, 1.6, ha="center", va="center")
+        return {"c": np.array([cx, cy]), "l": np.array([cx - w / 2, cy]), "r": np.array([cx + w / 2, cy]),
+                "t": np.array([cx, cy + h / 2]), "b": np.array([cx, cy - h / 2])}
 
-    def link(a, b_, col="#000000", lab=""):
-        a, b_ = np.asarray(a, float), np.asarray(b_, float)
-        sh.line([a, b_], "DIM", color=col)
-        arrow(sh, b_, b_ - a, col, L=1.5, W=0.35)
+    def link(pts, col, lab="", at=None, h=1.35):
+        pts = [np.asarray(q, float) for q in pts]
+        sh.line(pts, "DIM", color=col, lw=0.28)
+        arrow(sh, pts[-1], pts[-1] - pts[-2], col, L=1.3, W=0.32)
         if lab:
-            mid = (a + b_) / 2
-            sh.text(mid + np.array([0.8, 0.6]), lab, 1.4, color=col)
+            sh.text(at if at is not None else (pts[0] + pts[-1]) / 2 + (-2.4, 0.5), lab, h, color=col)
 
-    cy1, cy2, cy3 = y1 - 12, y1 - 27, y1 - 42
-    xa = x0 + 18
-    ac = box(xa, cy1, "AC 인렛", f"AC {prm.table.supply_v:.0f}V 하나")
-    fu = box(xa, cy2, "퓨즈 · 스위치")
-    sm = box(xa, cy3, "12V SMPS")
-    link(ac - (0, bh / 2), fu + (0, bh / 2))
-    link(fu - (0, bh / 2), sm + (0, bh / 2))
-    xb = x0 + 60
-    jc = box(xb, cy3, "엣지 컴퓨터", "Jetson / 미니 PC")
-    ps = box(xb, cy1, "PoE 스위치")
-    link(sm + (bw / 2, 0), jc - (bw / 2, 0), "#c0262d", "12V")
-    link(sm + (bw / 2, 2), ps - (bw / 2, 0), "#c0262d", "12V?")
-    link(ps - (0, bh / 2), jc + (0, bh / 2), "#1f4e9c", "LAN")
-    xc = x0 + 104
-    oc_ = box(xc, cy1, "위 카메라 1", "PoE(≒ IP 카메라)")
-    hc = box(xc, cy2, "손패 카메라 8", "PoE(IP 보드, 샘플 시험 뒤)")
-    dp = box(xc, cy3, "화면 4", "HDMI · USB 터치(미정)")
-    link(ps + (bw / 2, 0), oc_ - (bw / 2, 0), "#1f4e9c", "PoE")
-    link(hc - (bw / 2, 0), ps + (bw / 2, -3), "#1f4e9c", "PoE")
-    link(jc + (bw / 2, -1), dp - (bw / 2, 0), "#1f4e9c")
-    xd = x0 + 145
-    mb = box(xd, cy2, "기계부(Aotomo)", "전원 · 신호 단자(외형도 뒤)")
-    sh.text((xd - bw / 2, cy3 - 1), f"기계부: AC{prm.table.supply_v:.0f}V · {prm.table.power_w:.0f}W", 1.5, va="top", color="#444444")
-    sh.text((xd - bw / 2, cy3 - 4), "(공급사 답) — 강압 없이 바로", 1.5, va="top", color="#444444")
-    ry = y1 - 6.2                       # 첫 줄 상자 위로 돌아가는 전원선
-    sh.line([ac + (0, bh / 2), (ac[0], ry), (mb[0], ry), mb + (0, bh / 2)], "DIM", color="#c0262d")
-    arrow(sh, mb + (0, bh / 2), (0, -1), "#c0262d", L=1.5, W=0.35)
-    sh.text(((ac[0] + mb[0]) / 2, ry + 0.5), f"AC {prm.table.supply_v:.0f}V(기계부 전원)", 1.4, ha="center", color="#c0262d")
-    sh.text((x0 + 1.5, y0 + 1.5), "빨강 = 전원, 파랑 = 신호. 화면 전원 · 카메라 전원 경로는 부품 확정 뒤 정함.", 1.5,
+    yh, yd, yp = y1 - 13.0, y1 - 24.0, y1 - 35.0            # 허브 줄 · 장치 줄 · 분배판 줄
+    # 틀 밖
+    wl, xa, xb = 20.0, x0 + 12.5, x0 + 37.0
+    out = box(xa, yd, wl, 7.0, "콘센트 3구", f"AC {v:.0f}V 하나")
+    mech = box(xa, yp, wl, 7.0, "기계부", f"{v:.0f}V {prm.table.power_w:.0f}W 바로")
+    pca = box(xa, yh, wl, 7.0, "PC 어댑터", "19V")
+    pc = box(xb, yh, wl, 7.0, "미니 PC", "패 읽기 · 화면 내용")
+    ad = box(xb, yp, wl, 7.0, "12V 어댑터", f"{e.adapter12_a:g}A")
+    link([out["t"], pca["b"]], black)
+    link([out["b"], mech["t"]], black)
+    link([out["r"], (xb, yd), ad["t"]], black, f"{v:.0f}V", (xa + wl / 2 + 1.2, yd + 0.5))
+    link([pca["r"], pc["l"]], black)
+    # 경계
+    xc = x0 + 52.5
+    sh.line([(xc, y1 - 6.0), (xc, y0 + 8.2)], "HIDDEN", color="#444444", lw=0.35)
+    sh.text((xc - 0.8, yd + 1.2), "틀 밖", 1.7, ha="right", bold=True)
+    sh.text((xc + 0.8, yd + 1.2), "틀 안", 1.7, bold=True)
+    # 틀 안: 변 넷
+    w = 20.0
+    cx = [xc + 18.5 + i * 24.4 for i in range(4)]
+    hubs = [box(x, yh, w, 6.6, f"변{k} 랜 허브", "5구", blue) for k, x in enumerate(cx)]
+    devs = [box(x, yd, w, 6.6, "카메라 2 · 화면 1", "조명") for x in cx]
+    dist = [box(x, yp, w, 6.6, f"변{k} 분배판", "12V 나눔 · 5V", red) for k, x in enumerate(cx)]
+    link([pc["r"], hubs[0]["l"]], blue, "랜 1", (xc + 1.4, yh + 0.6), 1.5)
+    link([ad["r"], dist[0]["l"]], red, "12V 1", (xc + 1.4, yp + 0.6), 1.5)
+    for k in range(4):
+        if k < 3:
+            link([hubs[k]["r"], hubs[k + 1]["l"]], blue)
+            link([dist[k]["r"], dist[k + 1]["l"]], red)
+        dx = np.array([3.4, 0.0])
+        link([hubs[k]["b"], devs[k]["t"]], blue, "랜 3" if k == 0 else "", (cx[k] - 5.8, (yh + yd) / 2 - 0.6))
+        link([dist[k]["t"] - dx, devs[k]["b"] - dx], red, "12V 3" if k == 0 else "", (cx[k] - 9.8, (yd + yp) / 2 - 0.6))
+        link([dist[k]["t"] + (0, 0), devs[k]["b"] + (0, 0)], amber, "5V" if k == 0 else "", (cx[k] + 0.5, (yd + yp) / 2 - 0.6))
+        xr = cx[k] + w / 2 + 1.1                            # 허브 전원(5V): 장치 칸 오른쪽을 돌아 올라감
+        link([(cx[k] + 6.5, yp + 3.3), (cx[k] + 6.5, yp + 4.9), (xr, yp + 4.9), (xr, yh - 5.0), (cx[k] + 6.5, yh - 5.0),
+              (cx[k] + 6.5, yh - 3.3)], amber)
+    # 위 카메라: 변 3 의 허브 · 분배판에서
+    top = box(cx[3], y0 + 5.2, w, 4.6, "위 카메라 1")
+    xr = cx[3] + w / 2 + 2.6
+    link([dist[3]["b"] - (4.0, 0), top["t"] - (4.0, 0)], red)
+    link([hubs[3]["r"], (xr, yh), (xr, y0 + 5.2), top["r"]], blue)
+    n = har_mod.wire_table(prm)
+    tot = sum(a_ + b_ + c_ for _, a_, b_, c_, _ in n)
+    sh.text((x0 + 2, y0 + 5.0), f"파랑 = 랜, 빨강 = 12V, 노랑 = 5V, 검정 = {v:.0f}V. 선은 모두 {tot}가닥이고 그중 2가닥만 틀 밖으로 나감", 1.4,
+            color="#444444")
+    sh.text((x0 + 2, y0 + 2.2), "(변마다 8 + 화면과 화면 보드 사이 2, 변 사이 6, 위 카메라 2). 기계부 신호는 답이 없어 안 그림.", 1.4,
             color="#444444")
 
 
@@ -1248,8 +1312,8 @@ def _block_diagram(sh, prm, x0, y0, x1, y1):
 def sheet5(prm: Params, B: dict, G: dict) -> Sheet:
     sh = Sheet(5, "부품표(BOM 초안) · 치수 상태 · 주기", "없음", projection="제3각법")
     c, d, o, e, b, s = prm.camera, prm.display, prm.overhead, prm.elec, prm.base, prm.shell
-    jet = e.jetson
     n_pads = len(B["pads"])
+    size = lambda q: "×".join(f"{v_:.0f}" for v_ in q)  # noqa: E731
     bom = [
         ("1", "껍데기 윗조각(남 · 동 · 북 · 서)", "4", "제작", f"미정(DFM) · FRP/ABS 추정 t≒{s.wall_t:.0f}", "shell_upper_S/E/N/W.step"),
         ("2", "껍데기 아랫조각(남 · 동 · 북 · 서)", "4", "제작", "미정(DFM) · 위와 같음", "shell_lower_S/E/N/W.step"),
@@ -1261,31 +1325,39 @@ def sheet5(prm: Params, B: dict, G: dict) -> Sheet:
         ("7", "받침대 윗판(고리)", "1", "제작", f"미정(DFM) · 강판 t≒{b.ped_flange_t:.0f} 추정", "기계 상자 밑면 체결"),
         ("8", "받침대 발", "4", "구매/제작", "미정", f"Ø{b.ped_foot_d:.0f}×{b.ped_foot_h:.0f} · 수평 조절 검토"),
         ("9", "전자 부품 선반", "1", "제작", f"미정(DFM) · t≒{b.ped_shelf_t:.0f}", "electronics_shelf.step"),
-        ("10", "위 카메라 아치(받침 · 관 · 머리)", "1", "제작", f"미정(DFM) · 알루미늄 관 Ø{o.tube_d:.0f} 추정", "arch.step"),
-        ("11", "손패 카메라 모듈", "8", "구매", f"PoE IP 보드 {c.board_w:.0f}×{c.board_w:.0f} + M12 광각 ≒{c.hfov:.0f}°", "샘플 시험 뒤 확정(대안 USB)"),
-        ("12", "위 카메라", "1", "구매", f"4K PoE · ≒{o.hfov:.0f}°×{o.vfov:.0f}° 추정", "샘플 시험 뒤 확정"),
-        ("13", "화면(터치)", "4", "구매", f"{d.size_inch}인치 16:10", "모듈 미정"),
-        ("14", "엣지 컴퓨터", "1", "구매", f"Jetson Orin Nano 개발 키트 {jet[0]:.0f}×{jet[1]:.0f}", "또는 미니 PC"),
-        ("15", "PoE 스위치", "1", "구매", "PoE 9구 이상(16구)", f"≒{e.poe_switch[0]:.0f}×{e.poe_switch[1]:.0f}×{e.poe_switch[2]:.0f}"),
-        ("16", "12V SMPS", "1", "구매", "용량 미정", f"≒{e.smps[0]:.0f}×{e.smps[1]:.0f}×{e.smps[2]:.0f}"),
-        ("17", "퓨즈 · 전원 스위치 · 인렛", "1식", "구매", "규격 미정", f"≒{e.fuse_switch[0]:.0f}×{e.fuse_switch[1]:.0f}×{e.fuse_switch[2]:.0f}"),
-        ("18", "배선 하네스(카메라 · 화면 · LAN · 전원)", "1식", "제작/구매", "미정", "길이는 실측 뒤"),
-        ("19", "체결 부품 · 브래킷(껍데기 ~ 기계 상자 등)", "1식", "구매/제작", "미정(실측 뒤 설계)", f"윗판 {prm.fast.base_bolt} 자리만"),
-        ("20", f"자동 탁 기계부({prm.table.model} 기본형 단품)", "1", "구매(공급사 단품)",
+        ("10", "위 카메라 아치(받침 · 관 · 머리)", "1", "제작", f"미정(DFM) · 알루미늄 관 Ø{o.tube_d:.0f} 추정", f"arch.step · 선 구멍 Ø{o.cable_hole_d:.0f}"),
+        ("11", "손패 카메라 모듈", "8", "구매", f"랜(IP) 보드 {c.board_w:.0f}×{c.board_w:.0f} · 12V + M12 광각 ≒{c.hfov:.0f}°", "샘플 시험 뒤 확정"),
+        ("12", "위 카메라", "1", "구매", f"4K 랜(IP) · 12V · ≒{o.hfov:g}°×{o.vfov:g}° 추정", "샘플 시험 뒤 확정"),
+        ("13", "화면(터치)", "4", "구매", f"Waveshare 8-DSI-TOUCH-A {d.size_inch:g}인치 1280×800",
+         f"{d.outer_wh[0]:.0f}×{d.outer_wh[1]:.0f}×{d.thickness:g}(제조사 도면)"),
+        ("14", "화면 보드(랜으로 그림을 받아 띄움)", "4", "구매", "Waveshare ESP32-P4-WIFI6-POE-ETH", f"{size(e.disp_board)} · 화면 뒤 · 프로그램은 새로 짬"),
+        ("15", "랜 허브(기가비트 5구)", "4", "구매", "TP-Link LS1005G(5V, 팬 없음)", f"{size(e.hub)} · 변마다 1"),
+        ("16", "분배판(12V 나눔 · 5V 3A · 퓨즈)", "4", "제작/구매", f"≒{size(e.dist_board)} 추정", "변마다 1"),
+        ("17", "틀 안 선(랜 · 12V · 5V)", "1식", "구매/제작", "변마다 10 · 변 사이 6 · 위 카메라 2", "틀 밖으로는 랜 1 + 12V 1"),
+        ("18", "미니 PC(딸린 19V 어댑터 포함)", "1", "구매", "기종 미정(후보 GEEKOM A5 Pro)", f"≒{size(e.minipc)} · 패 읽기 · 화면 내용"),
+        ("19", "12V 어댑터", "1", "구매", f"Mean Well GST160A12-R7B({e.adapter12_a:g} A)", f"{size(e.adapter12)} · 틀로 가는 전원"),
+        ("20", "콘센트 3구 · 스위치", "1", "구매", "기성품(기계부 · 12V 어댑터 · PC 어댑터)", f"≒{size(e.outlet)}"),
+        ("21", f"자동 탁 기계부({prm.table.model} 기본형 단품)", "1", "구매(공급사 단품)",
          f"견본 {prm.table.mech_price_usd:.0f}달러 EXW · 천판 · 패 2세트 포함",
-         f"{prm.mech.outer_w:.0f}×{prm.mech.outer_d:.0f}×{prm.mech.height:.0f} · {prm.base.mech_mass:.0f}kg(답)"),
+         f"{prm.mech.outer_w:.0f}×{prm.mech.outer_d:.0f}×{prm.mech.height:.0f}(확인 필요) · {prm.base.mech_mass:.0f}kg(답)"),
+        ("22", "체결 부품 · 브래킷(껍데기 ~ 기계 상자 등)", "1식", "구매/제작", "미정(실측 뒤 설계)", f"윗판 {prm.fast.base_bolt} 자리만"),
+        ("23", "LED 띠", "1식", "구매", f"12V · 약 3 m({e.led_w:.0f} W)", "모델에 LED 홈 없음"),
+        ("24", "손패 카메라 렌즈 창 덮개", "8", "구매/제작", "미정 · 투명판(먼지 · 손가락 막이)", "모델에 없음 · 넣을지 검토"),
+        ("25", "받침대 점검 구멍 덮개", "4", "제작", "미정(DFM) · 바람구멍 · 잠금", "모델에 없음"),
+        ("26", "틀을 들 때 뽑는 커넥터(랜 1 · 12V 1)", "1식", "구매", "미정", "모델에 없음 · 틀 아래쪽에 둘 것"),
     ]
     cols = [("번호", 9), ("품목", 60), ("수량", 10), ("제작/구매", 24), ("공법 · 재질", 54), ("비고 · 모델 파일", 53)]
-    y, _ = _table(sh, 24, 282, "부품표(BOM 초안) — 수량은 concept 프리셋 모델 기준", cols, bom, h=1.85, rh=4.6)
+    y, _ = _table(sh, 24, 282, "부품표(BOM 초안) — 1 ~ 21 은 concept 프리셋 모델 기준, 22 ~ 26 은 모델에 아직 없거나 자리만 있는 것", cols, bom, h=1.85, rh=4.6)
     # 주기
     notes = [
         "1. 단위 mm, 각도 도(°). 이 도면은 견적 · 지원 사업 신청용 1차 레이아웃이며 제작 도면이 아님.",
-        f"2. 기계부 바깥 {prm.mech.outer_w:.0f}×{prm.mech.outer_d:.0f}×{prm.mech.height:.0f} · 천판 개구 {prm.rim.inner_half(prm.mech) * 2:.0f} 은 공급사 답(12-21). 펠트 높이 · 체결점 · 올림판 자리는 외형도 받기 전 짐작 — 네모 친 값.",
-        "   높이는 모두 펠트 높이(실측 필요)에 딸려 있어 함께 바뀜.",
+        f"2. 기계부 바깥 {prm.mech.outer_w:.0f}×{prm.mech.outer_d:.0f}×{prm.mech.height:.0f} 은 공급사 답(12-21)인데 포장 크기 답과 똑같음 — 기계부만의 크기인지 확인 필요(받침대 높이 · 껍데기 아랫단이 딸려 바뀜).",
+        f"   천판 개구 {prm.rim.inner_half(prm.mech) * 2:.0f} 도 공급사 답. 펠트 높이 · 체결점 · 올림판 자리는 외형도 받기 전 짐작이고, 높이는 모두 펠트 높이에 딸려 함께 바뀜 — 네모 친 값.",
         "3. 벽 ~ 손패 앞면 · 벽 ~ 올림판(패산) 가장자리는 12-21 사진 원근 추정(범위 80~110) — 실측으로 고칠 것.",
         "4. ≒ 값은 개념도 비율 · 흔한 부품 크기로 잡은 초안값. 공차 · 재질 · 표면처리 · 조각 이음 · 체결 브래킷은 DFM 단계에서 정함.",
         "5. 모든 치수의 단일 출처는 hardware/params.py(값마다 상태 꼬리표). 3D: out/concept/*.step(build123d).",
-        "6. 지금 모델에 없는 것: 껍데기 체결 브래킷, 조각 맞춤, 받침대 덮개 · 환기 구멍, 아치 선 출구, 화면 뒤 고정구.",
+        "6. 지금 모델에 없는 것: 패가 걸렸을 때 윗판을 여는 구조, 아치를 받칠 금속 뼈대, 껍데기 · 받침대의 바람구멍과 덮개, 껍데기 체결 브래킷, 조각 맞춤,",
+        "   화면 · 허브 · 보드 고정구, 선 묶는 자리, 뽑는 커넥터. 간섭 점검은 이것들을 넣지 않고 통과한 것임. 틀 안 열은 안 봄(허브는 40°C 까지).",
         "7. 검토 과제(report.txt): 화면 보는 각 " + f"{G['disp_view']:.1f}°(45° 권장 경계), 허벅지 높이에서 다리 들어가는 폭 " +
         f"{G['thigh_under']:.0f} mm,",
         f"   넘어짐 여유 변 가운데 {G['tip_side']:.2f} 배(질량 {G['mass']:.0f} kg 추정).",
@@ -1294,9 +1366,9 @@ def sheet5(prm: Params, B: dict, G: dict) -> Sheet:
     y = sh.mtext((24, y), notes, h=1.85, gap=1.6)
     sh.text((24, y - 2.5), "확인 목록(기계부 외형도 · 실물 받은 뒤 — 전체 목록은 hardware/README.md):", 1.85, va="top",
             bold=True)
-    left = ["□ 기계부 바깥 치수(답 814×814×300) · 모서리 반지름", "□ 천판 75cm 가 펠트 면인지, 천판 아래 여유 15.5cm 뜻",
+    left = ["□ 포장을 뺀 기계부만의 크기(답 814×814×300 은 포장과 같음) · 모서리 반지름", "□ 천판 75cm 가 펠트 면인지, 천판 아래 여유 15.5cm 뜻",
             "□ 올림판 4개 길이 · 폭 · 중심 거리 · 구동부 깊이", "□ 손패 앞면 ~ 안쪽 벽 거리(대국 사진 여러 장)",
-            "□ 전원 인렛 · 스위치 · 신호 단자 위치", "□ Jetson 방열판 · 팬 높이(실물)"]
+            "□ 전원 인렛 · 스위치 · 신호 단자 위치", "□ 카메라 보드 두께 · 선 나오는 쪽, 허브 전원 단자 쪽(샘플)"]
     right = ["□ 바닥 ~ 펠트 윗면 높이", "□ 껍데기 · 받침대를 붙일 체결점 위치 · 나사 · 방향",
              "□ 가운데 조작부 지름 · 높이, 회전판 부피", "□ 상자 밑면 체결점 · 볼트 · 밑 돌출(모터)",
              "□ 기계부 무게(답 45kg) · 무게중심"]
@@ -1622,9 +1694,9 @@ def crosscheck(txt: str) -> list[str]:
 def make_drawings(prm: Params, B: dict, out: Path, report_txt: str) -> list[Path]:
     """도면 5장을 out/drawings/ 에 만든다. report_txt = 같은 prm · B 로 만든 점검 보고서 글(대조 · 검토 과제용)."""
     ok = (prm.rim.style == "shell" and prm.display.option == "side_flush" and prm.base.type == "box_pedestal"
-          and prm.overhead.enabled and prm.camera.layout in ("two_per_side", "center1"))
+          and prm.overhead.enabled and prm.camera.layout in ("two_per_side", "center1") and prm.elec.wiring == "two_wire")
     if not ok:
-        raise SystemExit("도면은 개념도 구조(shell · side_flush · box_pedestal · 아치 있음 · 벽 카메라)에서만 만든다 — "
+        raise SystemExit("도면은 개념도 구조(shell · side_flush · box_pedestal · 아치 있음 · 벽 카메라 · two_wire)에서만 만든다 — "
                          "지금 선택지는 도면 배치가 맞지 않음")
     REG.clear()
     t0 = time.time()
